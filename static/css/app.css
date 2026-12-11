@@ -1,0 +1,173 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("../fonts/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --night: #022b3b;
+  --forest: #034e49;
+  --pin: #f1602a;
+  --pin-light: #fd8c44;
+  --glow: #e4ef8f;
+  --mist: #eef3f1;
+  --ink: #12302f;
+
+  --font: "Overpass", system-ui, sans-serif;
+  --step-0: 1.0625rem;
+  --step-1: 1.333rem;
+  --step-2: 1.777rem;
+  --step-4: clamp(2.6rem, 9vw, 4.2rem);
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 34rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--mist);
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pin);
+  outline-offset: 3px;
+}
+
+/* App bar */
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem var(--gutter);
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  background: var(--night);
+  color: var(--mist);
+}
+
+.app-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.app-bar__brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Home hero: the dashed trail from the logo, drawn once on load */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 8vw, 5rem) var(--gutter) clamp(7rem, 18vw, 10rem);
+  background: linear-gradient(180deg, var(--night), var(--forest));
+  color: var(--mist);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure);
+}
+
+.hero__logo {
+  width: clamp(7rem, 26vw, 10rem);
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--mist) 85%, transparent);
+}
+
+.hero__trail {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: clamp(7rem, 18vw, 10rem);
+}
+
+.hero__trail path {
+  fill: none;
+  stroke: var(--mist);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 16 14;
+  animation: trail-walk 2.4s ease-out both;
+}
+
+.hero__trail circle {
+  fill: var(--pin);
+  stroke: var(--glow);
+  stroke-width: 4;
+}
+
+@keyframes trail-walk {
+  from {
+    stroke-dashoffset: 300;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__trail path {
+    animation: none;
+  }
+}
+

@@ -31,12 +31,13 @@
 }
 
 html {
+  height: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   font-family: var(--font);
@@ -48,6 +49,8 @@ body {
 
 main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 img,
@@ -91,16 +94,24 @@ a {
   height: 2.25rem;
 }
 
-/* Home hero: the dashed trail from the logo, drawn once on load */
+/* Home hero: the dashed trail from the logo, drawn once on load.
+   Sized against the small viewport height (svh) as well as the width, so it fits
+   one phone screen without scrolling. */
 
 .hero {
+  --trail-h: clamp(4.5rem, 15svh, 10rem);
+
+  flex: 1;
   position: relative;
   overflow: hidden;
-  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(2.5rem, 8vw, 5rem) var(--gutter) clamp(7rem, 18vw, 10rem);
+  padding:
+    calc(env(safe-area-inset-top) + clamp(1.25rem, 5svh, 4rem))
+    calc(env(safe-area-inset-right) + var(--gutter))
+    calc(env(safe-area-inset-bottom) + var(--trail-h))
+    calc(env(safe-area-inset-left) + var(--gutter));
   background: linear-gradient(180deg, var(--night), var(--forest));
   color: var(--mist);
 }
@@ -112,14 +123,14 @@ a {
 }
 
 .hero__logo {
-  width: clamp(7rem, 26vw, 10rem);
+  width: clamp(4.5rem, min(26vw, 17svh), 10rem);
   height: auto;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.75rem, 2.5svh, 1.5rem);
 }
 
 .hero h1 {
-  margin: 0 0 1rem;
-  font-size: var(--step-4);
+  margin: 0 0 clamp(0.5rem, 1.8svh, 1rem);
+  font-size: clamp(2rem, min(10vw, 7svh), 4.2rem);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -127,16 +138,22 @@ a {
 
 .hero p {
   margin: 0;
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   line-height: 1.45;
   color: color-mix(in srgb, var(--mist) 85%, transparent);
 }
 
+@media (min-width: 30rem) and (min-height: 40rem) {
+  .hero p {
+    font-size: var(--step-1);
+  }
+}
+
 .hero__trail {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: auto 0 env(safe-area-inset-bottom) 0;
   width: 100%;
-  height: clamp(7rem, 18vw, 10rem);
+  height: var(--trail-h);
 }
 
 .hero__trail path {

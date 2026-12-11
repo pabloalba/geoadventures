@@ -24,3 +24,7 @@ HTMX and Leaflet are vendored in `static/vendor/`; there is no JS build step.
 | `DJANGO_DEBUG`         | `1`                   | Set to `0` in production.     |
 | `DJANGO_SECRET_KEY`    | dev key if debug on   | Required when debug is off.   |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated.              |
+
+## Deployment
+
+See [docs/deployment.md](docs/deployment.md) (gunicorn + systemd behind nginx, HTTPS with certbot).

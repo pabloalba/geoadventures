@@ -1,0 +1,16 @@
+# /etc/systemd/system/geoadventures.service
+# Replace YOUR_USER with the user that owns the code in /home/YOUR_USER/geoadventures.
+[Unit]
+Description=GeoAdventures (gunicorn)
+After=network.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/geoadventures
+EnvironmentFile=/home/YOUR_USER/geoadventures.env
+ExecStart=/home/YOUR_USER/geoadventures/.venv/bin/gunicorn geoadventures.wsgi:application \
+    --bind 127.0.0.1:8001 --workers 3 --access-logfile -
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

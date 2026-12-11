@@ -70,7 +70,7 @@ sed "s/YOUR_USER/$USER/g" ~/geoadventures/deploy/geoadventures.service \
   | sudo tee /etc/systemd/system/geoadventures.service > /dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now geoadventures
-curl -I -H "Host: geoadventures.example.com" http://127.0.0.1:8001/
+curl -I -H "Host: geoadventures.example.com" http://127.0.0.1:8051/
 ```
 
 The `curl` must return `200 OK`. If not, see `sudo journalctl -u geoadventures -n 50`.

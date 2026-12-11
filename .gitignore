@@ -226,6 +226,7 @@ __marimo__/
 # AI
 .agents/
 CLAUDE.md
+docs/progress.md
 
 # Django collected static files
 staticfiles/

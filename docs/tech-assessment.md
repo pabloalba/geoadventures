@@ -10,6 +10,7 @@ The player walks to a point and, once within its radius, can answer its question
 
 | Topic        | Decision                                                            |
 |--------------|---------------------------------------------------------------------|
+| Platform     | **Mobile first.** It must work flawlessly on phones (iOS Safari, Android Chrome, installed PWA). Desktop is secondary. |
 | Connectivity | Online only. No offline play.                                       |
 | Cheating     | Not a concern. Location and answers are not hardened.               |
 | Test types   | Multiple choice and free text.                                      |

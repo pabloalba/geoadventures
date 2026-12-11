@@ -1,6 +1,7 @@
 # GeoAdventures
 
 Create and play adventures: a series of geo-positioned points, each with a question.
+A mobile-first PWA, made to be played on a phone.
 See [docs/tech-assessment.md](docs/tech-assessment.md) for the stack and design decisions.
 
 ## Development

@@ -18,6 +18,19 @@ The app is at http://localhost:8000.
 
 HTMX and Leaflet are vendored in `static/vendor/`; there is no JS build step.
 
+## Translations
+
+The app is in English and Spanish; the language follows the browser's (English otherwise).
+Every user-visible text must be translatable: `{% translate %}` / `{% blocktranslate %}` in
+templates, `gettext` / `gettext_lazy` in Python. After changing texts, update and compile the
+Spanish catalog (needs GNU gettext) and commit both `django.po` and `django.mo`:
+
+```sh
+uv run manage.py makemessages -l es --ignore=.venv --ignore=staticfiles -e html,webmanifest,js,py
+# translate the new entries in locale/es/LC_MESSAGES/django.po
+uv run manage.py compilemessages --ignore=.venv
+```
+
 ## Configuration
 
 | Variable               | Default               | Notes                         |

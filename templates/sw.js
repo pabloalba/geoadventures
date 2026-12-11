@@ -1,6 +1,6 @@
 // The app is online-only: the service worker exists to make it installable and to show
 // an offline page instead of the browser's error when the network is unavailable.
-const CACHE = "geoadventures-v1";
+const CACHE = "geoadventures-v2";
 const OFFLINE_URL = "{% url 'offline' %}";
 
 self.addEventListener("install", (event) => {

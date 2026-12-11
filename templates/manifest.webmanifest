@@ -1,7 +1,8 @@
-{% load static %}{
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}{
   "name": "GeoAdventures",
   "short_name": "GeoAdventures",
-  "description": "Create and play geo-positioned adventures.",
+  "description": "{% translate "Create and play geo-positioned adventures." %}",
+  "lang": "{{ LANGUAGE_CODE }}",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -52,8 +52,7 @@ coverage.xml
 .pytest_cache/
 cover/
 
-# Translations
-*.mo
+# Translations (compiled .mo files are committed, so servers need no gettext)
 *.pot
 
 # Django stuff:

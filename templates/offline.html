@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>No connection · GeoAdventures</title>
+  <title>{% translate "No connection" %} · GeoAdventures</title>
   <meta name="theme-color" content="#022b3b">
   <style>
     body {
@@ -36,9 +36,9 @@
 </head>
 <body>
   <main>
-    <h1>No connection</h1>
-    <p>GeoAdventures needs an internet connection. Check your mobile data or Wi-Fi, then try again.</p>
-    <button type="button" onclick="location.reload()">Try again</button>
+    <h1>{% translate "No connection" %}</h1>
+    <p>{% translate "GeoAdventures needs an internet connection. Check your mobile data or Wi-Fi, then try again." %}</p>
+    <button type="button" onclick="location.reload()">{% translate "Try again" %}</button>
   </main>
 </body>
 </html>

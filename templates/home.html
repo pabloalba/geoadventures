@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block app_bar %}{% endblock %}
 
@@ -8,7 +8,7 @@
   <div class="hero__content">
     <img class="hero__logo" src="{% static 'icons/logo-320.png' %}" alt="" width="160" height="160">
     <h1>GeoAdventures</h1>
-    <p>Walk to each point on the map and answer its question. Create adventures of your own for others to play.</p>
+    <p>{% translate "Walk to each point on the map and answer its question. Create adventures of your own for others to play." %}</p>
   </div>
   <svg class="hero__trail" viewBox="0 0 1000 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <path d="M -20 145 C 180 155, 260 80, 460 105 S 760 150, 880 85"/>

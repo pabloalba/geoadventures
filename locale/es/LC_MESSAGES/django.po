@@ -1,0 +1,54 @@
+# Spanish translation of GeoAdventures.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GeoAdventures\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 13:01+0000\n"
+"PO-Revision-Date: 2026-12-11 12:54+0000\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+
+#: accounts/admin.py:12
+msgid "Personal info"
+msgstr ""
+
+#: accounts/models.py:11
+msgid "name"
+msgstr "nombre"
+
+#: accounts/models.py:14
+msgid "language"
+msgstr "idioma"
+
+#: templates/home.html:11
+msgid ""
+"Walk to each point on the map and answer its question. Create adventures of "
+"your own for others to play."
+msgstr ""
+"Camina hasta cada punto del mapa y responde a su pregunta. Crea tus propias "
+"aventuras para que otros las jueguen."
+
+#: templates/manifest.webmanifest:4
+msgid "Create and play geo-positioned adventures."
+msgstr "Crea y juega aventuras geolocalizadas."
+
+#: templates/offline.html:6 templates/offline.html:39
+msgid "No connection"
+msgstr "Sin conexión"
+
+#: templates/offline.html:40
+msgid ""
+"GeoAdventures needs an internet connection. Check your mobile data or Wi-Fi, "
+"then try again."
+msgstr ""
+"GeoAdventures necesita conexión a internet. Revisa tus datos móviles o el "
+"wifi y vuelve a intentarlo."
+
+#: templates/offline.html:41
+msgid "Try again"
+msgstr "Reintentar"

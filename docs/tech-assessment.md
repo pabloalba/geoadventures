@@ -92,7 +92,9 @@ The proximity check is client-side only (cheating is not a concern).
 ## 4. Data model
 
 ```
-User                      Django built-in, populated by allauth
+User                      custom (accounts.User, AbstractUser), populated by allauth
+  name          text       display name
+  language      "en" | "es" | blank (blank: use the browser's language)
 
 Adventure
   owner         → User

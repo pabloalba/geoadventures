@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 14:11+0000\n"
+"POT-Creation-Date: 2026-12-14 14:56+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -459,19 +459,16 @@ msgid "Map key"
 msgstr "Leyenda del mapa"
 
 #: templates/adventures.html:47
-msgctxt "adventures on the map"
-msgid "Yours"
-msgstr "Tuyas"
+msgid "Adventures You're Playing"
+msgstr "Aventuras que estás jugando"
 
 #: templates/adventures.html:48
-msgctxt "adventures on the map"
-msgid "By others"
-msgstr "De otros"
+msgid "Adventures to Play"
+msgstr "Aventuras para jugar"
 
 #: templates/adventures.html:49
-msgctxt "adventures on the map"
-msgid "Playing"
-msgstr "Jugando"
+msgid "Adventures You've Created"
+msgstr "Aventuras que has creado"
 
 #: templates/adventures.html:53 templates/adventures.html:59
 msgid "Map type"
@@ -781,6 +778,18 @@ msgstr ""
 #: templates/waypoints.html:90
 msgid "Go back"
 msgstr "Volver"
+
+#~ msgctxt "adventures on the map"
+#~ msgid "Yours"
+#~ msgstr "Tuyas"
+
+#~ msgctxt "adventures on the map"
+#~ msgid "By others"
+#~ msgstr "De otros"
+
+#~ msgctxt "adventures on the map"
+#~ msgid "Playing"
+#~ msgstr "Jugando"
 
 #~ msgid "Tap the map to place the waypoint. Drag the pin to adjust it."
 #~ msgstr ""

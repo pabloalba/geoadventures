@@ -59,7 +59,7 @@ layerMenu.addEventListener("beforetoggle", (event) => {
 });
 
 // The adventures, each at its first waypoint: the ones the player has started on a light
-// pin with a play sign, the player's own on a dark pin with a star, the others' on the
+// pin with footprints, the player's own on a dark pin with a star, the others' on the
 // orange pin with a flag. Tapping one shows its popup, rendered by the
 // page in a <template> (its image loads only then).
 const mapElement = document.getElementById("map");

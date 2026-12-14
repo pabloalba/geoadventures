@@ -73,6 +73,7 @@ a {
 .app-bar {
   --bar-h: 3rem;
 
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -95,6 +96,28 @@ a {
 .app-bar__brand img {
   width: 2.25rem;
   height: 2.25rem;
+}
+
+/* Centred on the whole bar, not on the space left between logo and menu. */
+.app-bar__title {
+  position: absolute;
+  top: max(0.5rem, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+  transform: translateX(-50%);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 19rem) {
+  .app-bar__title {
+    display: none;
+  }
 }
 
 .app-bar__menu-button {

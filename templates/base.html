@@ -19,6 +19,7 @@
     <a class="app-bar__brand" href="{% url 'home' %}" aria-label="GeoAdventures">
       <img src="{% static 'icons/logo-128.png' %}" alt="" width="36" height="36">
     </a>
+    <span class="app-bar__title" aria-hidden="true">GeoAdventures</span>
     {% if user.is_authenticated %}
     <button class="app-bar__menu-button" type="button" popovertarget="app-menu" aria-label="{% translate 'Menu' %}">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

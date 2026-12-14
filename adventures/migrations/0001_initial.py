@@ -23,7 +23,7 @@ class Migration(migrations.Migration):
                 ('description', models.TextField(blank=True, verbose_name='description')),
                 ('image', models.ImageField(blank=True, upload_to=adventures.models.adventure_image_path, verbose_name='image')),
                 ('visibility', models.CharField(choices=[('public', 'Public'), ('private', 'Private')], default='public', max_length=10, verbose_name='visibility')),
-                ('estimated_time', models.CharField(choices=[('0-30', '0–30 min'), ('31-45', '31–45 min'), ('46-60', '46–60 min'), ('61-120', '61–120 min'), ('120+', '120+ min')], max_length=10, verbose_name='estimated time')),
+                ('estimated_time', models.CharField(choices=[('0-30', '0–30 min'), ('31-60', '31–60 min'), ('61-120', '61–120 min'), ('120+', '120+ min')], default='31-60', max_length=10, verbose_name='estimated time')),
                 ('tags', models.JSONField(blank=True, default=list, verbose_name='tags')),
                 ('is_sequential', models.BooleanField(default=False, verbose_name='sequential')),
                 ('unlock_distance_m', models.PositiveIntegerField(choices=[(10, '10 m'), (50, '50 m'), (100, '100 m'), (1000, '1 km'), (0, 'Any distance')], default=50, verbose_name='distance to unlock a point')),

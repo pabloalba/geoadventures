@@ -106,8 +106,7 @@ class Adventure(models.Model):
 
     class EstimatedTime(models.TextChoices):
         UP_TO_30 = "0-30", _("0–30 min")
-        UP_TO_45 = "31-45", _("31–45 min")
-        UP_TO_60 = "46-60", _("46–60 min")
+        UP_TO_60 = "31-60", _("31–60 min")
         UP_TO_120 = "61-120", _("61–120 min")
         OVER_120 = "120+", _("120+ min")
 
@@ -132,7 +131,10 @@ class Adventure(models.Model):
         verbose_name=_("created by"),
     )
     estimated_time = models.CharField(
-        _("estimated time"), max_length=10, choices=EstimatedTime
+        _("estimated time"),
+        max_length=10,
+        choices=EstimatedTime,
+        default=EstimatedTime.UP_TO_60,
     )
     # A list of slugs from TAGS.
     tags = models.JSONField(_("tags"), default=list, blank=True)

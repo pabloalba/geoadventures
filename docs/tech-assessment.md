@@ -101,7 +101,7 @@ Adventure
   name, description
   image         file in MEDIA_ROOT, optional; its thumbnail is <name>_th.jpg beside it
   visibility    "public" | "private" (private: only invited people)
-  estimated_time "0-30" | "31-45" | "46-60" | "61-120" | "120+" (minutes)
+  estimated_time "0-30" | "31-60" | "61-120" | "120+" (minutes), default "31-60"
   tags          JSON list of slugs (fixed list in adventures/models.py)
   is_sequential bool       points must be reached in order
   unlock_distance_m int    10 | 50 | 100 | 1000 | 0 (any distance), default 50

@@ -24,16 +24,21 @@
 <form class="settings waypoint-form" method="post" enctype="multipart/form-data" novalidate>
   {% csrf_token %}
 
-  <div class="field">
+  <div class="field position-field" id="position-field">
     <span class="field__label" id="position-label">{% translate "Position" %}</span>
-    <div class="mini-map mini-map--picker" id="position-map" role="region" aria-labelledby="position-label"
-         aria-describedby="position-help{% if form.lat.errors or form.lng.errors %} position-error{% endif %}"
+    {# A preview: the position is chosen in the full-screen picker below. #}
+    <div class="mini-map mini-map--preview" id="position-map"
          {% if form.lat.errors or form.lng.errors %}data-invalid{% endif %}></div>
     {{ map_data|json_script:"map-data" }}
     <input type="hidden" name="{{ form.lat.html_name }}" id="id_lat" value="{{ form.lat.value|default_if_none:''|stringformat:'s' }}">
     <input type="hidden" name="{{ form.lng.html_name }}" id="id_lng" value="{{ form.lng.value|default_if_none:''|stringformat:'s' }}">
-    <p class="field__help" id="position-help">{% translate "Tap the map to place the waypoint. Drag the pin to adjust it." %}</p>
-    {% if form.lat.errors or form.lng.errors %}<p class="field__error" id="position-error">{% translate "Tap the map to place the waypoint." %}</p>{% endif %}
+    <button class="button button--secondary position-button" type="button" id="position-open"
+            {% if form.lat.errors or form.lng.errors %}aria-describedby="position-error"{% endif %}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      <span class="when-unset">{% translate "Choose on the map" %}</span>
+      <span class="when-set">{% translate "Change position" %}</span>
+    </button>
+    {% if form.lat.errors or form.lng.errors %}<p class="field__error" id="position-error">{% translate "Choose the waypoint's position on the map." %}</p>{% endif %}
   </div>
 
   <div class="field">
@@ -58,6 +63,11 @@
   <section class="form-section" aria-labelledby="quest-heading">
     <h2 id="quest-heading">{% translate "Quest" %}</h2>
     <p class="form-section__intro">{% translate "What players do when they reach the waypoint." %}</p>
+
+    <div class="field">
+      <span class="field__label" id="quest-image-label">{% translate "Quest image" %}</span>
+      {% include "includes/image_picker.html" with field=form.quest_image image=form.initial.quest_image label_id="quest-image-label" clearable=True %}
+    </div>
 
     <fieldset class="field">
       <legend class="field__label">{% translate "Type of quest" %}</legend>
@@ -111,17 +121,38 @@
         {% translate "Add option" %}
       </button>
     </fieldset>
-
-    <div class="field">
-      <span class="field__label" id="quest-image-label">{% translate "Quest image" %}</span>
-      {% include "includes/image_picker.html" with field=form.quest_image image=form.initial.quest_image label_id="quest-image-label" clearable=True %}
-    </div>
   </section>
 
   <div class="form-actions">
     <button class="button" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add waypoint" %}{% endif %}</button>
   </div>
 </form>
+
+{# Position picker: the pin stays in the centre and the map moves under it. #}
+<dialog class="picker" id="position-picker" aria-labelledby="picker-title">
+  <div class="picker__bar">
+    <button class="picker__close" type="button" id="picker-cancel" aria-label="{% translate 'Cancel' %}">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 class="picker__title" id="picker-title">{% translate "Waypoint position" %}</h2>
+  </div>
+  <div class="picker__map-wrap">
+    <div class="picker__map" id="picker-map"></div>
+    <span class="pin picker__pin" aria-hidden="true"><span class="pin__number">{{ number }}</span></span>
+    <button class="map-button picker__locate" type="button" id="picker-locate"
+            aria-label="{% translate 'Go to my location' %}" title="{% translate 'Go to my location' %}">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <circle class="map-button__line" cx="12" cy="12" r="7"/>
+        <path class="map-button__line" d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+        <circle class="map-button__dot" cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+  <div class="picker__footer">
+    <p class="picker__hint">{% translate "Move the map until the pin is on the place." %}</p>
+    <button class="button" type="button" id="picker-confirm">{% translate "Confirm position" %}</button>
+  </div>
+</dialog>
 
 {% if waypoint.pk %}
 <form class="delete-form" method="post" action="{% url 'waypoint-delete' adventure.pk waypoint.pk %}"

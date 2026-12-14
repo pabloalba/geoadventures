@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:36+0000\n"
+"POT-Creation-Date: 2026-12-14 11:51+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -336,7 +336,7 @@ msgid "Waypoints"
 msgstr "Puntos"
 
 #: templates/adventure_edit.html:22 templates/settings.html:12
-#: templates/waypoint_edit.html:40
+#: templates/waypoint_edit.html:45
 msgid "Name"
 msgstr "Nombre"
 
@@ -344,11 +344,11 @@ msgstr "Nombre"
 msgid "Enter a name for the adventure."
 msgstr "Escribe un nombre para la aventura."
 
-#: templates/adventure_edit.html:30 templates/waypoint_edit.html:48
+#: templates/adventure_edit.html:30 templates/waypoint_edit.html:53
 msgid "Description"
 msgstr "Descripción"
 
-#: templates/adventure_edit.html:36 templates/waypoint_edit.html:54
+#: templates/adventure_edit.html:36 templates/waypoint_edit.html:59
 msgid "Image"
 msgstr "Imagen"
 
@@ -406,7 +406,7 @@ msgid "Tags"
 msgstr "Etiquetas"
 
 #: templates/adventure_edit.html:124 templates/settings.html:30
-#: templates/waypoint_edit.html:122
+#: templates/waypoint_edit.html:127
 msgid "Save changes"
 msgstr "Guardar cambios"
 
@@ -563,7 +563,7 @@ msgid "Changes saved."
 msgstr "Cambios guardados."
 
 #: templates/waypoint_edit.html:4 templates/waypoint_edit.html:21
-#: templates/waypoint_edit.html:122 templates/waypoints.html:86
+#: templates/waypoint_edit.html:127 templates/waypoints.html:86
 msgid "Add waypoint"
 msgstr "Añadir punto"
 
@@ -575,71 +575,97 @@ msgstr "Editar punto"
 msgid "Position"
 msgstr "Posición"
 
-#: templates/waypoint_edit.html:35
-msgid "Tap the map to place the waypoint. Drag the pin to adjust it."
-msgstr "Toca el mapa para colocar el punto. Arrastra el marcador para ajustarlo."
+#: templates/waypoint_edit.html:38
+msgid "Choose on the map"
+msgstr "Elegir en el mapa"
 
-#: templates/waypoint_edit.html:36
-msgid "Tap the map to place the waypoint."
-msgstr "Toca el mapa para colocar el punto."
+#: templates/waypoint_edit.html:39
+msgid "Change position"
+msgstr "Cambiar la posición"
 
-#: templates/waypoint_edit.html:44
+#: templates/waypoint_edit.html:41
+msgid "Choose the waypoint's position on the map."
+msgstr "Elige la posición del punto en el mapa."
+
+#: templates/waypoint_edit.html:49
 msgid "Enter a name for the waypoint."
 msgstr "Escribe un nombre para el punto."
 
-#: templates/waypoint_edit.html:59
+#: templates/waypoint_edit.html:64
 msgid "Quest"
 msgstr "Reto"
 
-#: templates/waypoint_edit.html:60
+#: templates/waypoint_edit.html:65
 msgid "What players do when they reach the waypoint."
 msgstr "Lo que hacen los jugadores al llegar al punto."
 
-#: templates/waypoint_edit.html:63
-msgid "Type of quest"
-msgstr "Tipo de reto"
-
-#: templates/waypoint_edit.html:77
-msgid "Question"
-msgstr "Pregunta"
-
-#: templates/waypoint_edit.html:78
-msgid "Task"
-msgstr "Tarea"
-
-#: templates/waypoint_edit.html:83
-msgid "For example: find the oldest tree in the square and touch its bark."
-msgstr "Por ejemplo: encuentra el árbol más viejo de la plaza y toca su corteza."
-
-#: templates/waypoint_edit.html:88
-msgid "Accepted answers"
-msgstr "Respuestas aceptadas"
-
-#: templates/waypoint_edit.html:92
-msgid "One per line. Capital letters, accents and extra spaces don't matter."
-msgstr "Una por línea. No importan las mayúsculas, las tildes ni los espacios de más."
-
-#: templates/waypoint_edit.html:97
-msgid "Options"
-msgstr "Opciones"
-
-#: templates/waypoint_edit.html:98
-msgid "Each option needs a text, an image or both. Mark the correct one."
-msgstr "Cada opción necesita un texto, una imagen o ambos. Marca la correcta."
-
-#: templates/waypoint_edit.html:111
-msgid "Add option"
-msgstr "Añadir opción"
-
-#: templates/waypoint_edit.html:116
+#: templates/waypoint_edit.html:68
 msgid "Quest image"
 msgstr "Imagen del reto"
 
-#: templates/waypoint_edit.html:128
+#: templates/waypoint_edit.html:73
+msgid "Type of quest"
+msgstr "Tipo de reto"
+
+#: templates/waypoint_edit.html:87
+msgid "Question"
+msgstr "Pregunta"
+
+#: templates/waypoint_edit.html:88
+msgid "Task"
+msgstr "Tarea"
+
+#: templates/waypoint_edit.html:93
+msgid "For example: find the oldest tree in the square and touch its bark."
+msgstr ""
+"Por ejemplo: encuentra el árbol más viejo de la plaza y toca su corteza."
+
+#: templates/waypoint_edit.html:98
+msgid "Accepted answers"
+msgstr "Respuestas aceptadas"
+
+#: templates/waypoint_edit.html:102
+msgid "One per line. Capital letters, accents and extra spaces don't matter."
+msgstr ""
+"Una por línea. No importan las mayúsculas, las tildes ni los espacios de más."
+
+#: templates/waypoint_edit.html:107
+msgid "Options"
+msgstr "Opciones"
+
+#: templates/waypoint_edit.html:108
+msgid "Each option needs a text, an image or both. Mark the correct one."
+msgstr "Cada opción necesita un texto, una imagen o ambos. Marca la correcta."
+
+#: templates/waypoint_edit.html:121
+msgid "Add option"
+msgstr "Añadir opción"
+
+#: templates/waypoint_edit.html:134
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/waypoint_edit.html:137
+msgid "Waypoint position"
+msgstr "Posición del punto"
+
+#: templates/waypoint_edit.html:143
+msgid "Go to my location"
+msgstr "Ir a mi ubicación"
+
+#: templates/waypoint_edit.html:152
+msgid "Move the map until the pin is on the place."
+msgstr "Mueve el mapa hasta que el marcador quede sobre el lugar."
+
+#: templates/waypoint_edit.html:153
+msgid "Confirm position"
+msgstr "Confirmar posición"
+
+#: templates/waypoint_edit.html:159
 msgid "Delete this waypoint? Its quest and images are deleted too."
 msgstr "¿Borrar este punto? También se borran su reto y sus imágenes."
 
-#: templates/waypoint_edit.html:131
+#: templates/waypoint_edit.html:162
 msgid "Delete waypoint"
 msgstr "Borrar punto"
 
@@ -688,7 +714,16 @@ msgstr "No se pudo guardar el orden. Recarga la página y vuelve a intentarlo."
 msgid ""
 "No waypoints yet. Add the places players will walk to, each with a quest to "
 "solve there."
-msgstr "Todavía no hay puntos. Añade los lugares a los que caminarán los jugadores, cada uno con un reto que resolver allí."
+msgstr ""
+"Todavía no hay puntos. Añade los lugares a los que caminarán los jugadores, "
+"cada uno con un reto que resolver allí."
+
+#~ msgid "Tap the map to place the waypoint. Drag the pin to adjust it."
+#~ msgstr ""
+#~ "Toca el mapa para colocar el punto. Arrastra el marcador para ajustarlo."
+
+#~ msgid "Tap the map to place the waypoint."
+#~ msgstr "Toca el mapa para colocar el punto."
 
 #~ msgid "31–45 min"
 #~ msgstr "31–45 min"

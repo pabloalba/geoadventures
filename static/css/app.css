@@ -871,8 +871,13 @@ a.segmented__option {
   font-family: var(--font);
 }
 
-.mini-map--picker.leaflet-grab {
-  cursor: crosshair;
+/* The waypoint form's map is a still preview: tapping it opens the position picker. */
+.mini-map--preview {
+  height: clamp(11rem, 28svh, 16rem);
+}
+
+.mini-map--preview.leaflet-container {
+  cursor: pointer;
 }
 
 .mini-map[data-invalid] {
@@ -1164,6 +1169,178 @@ a.segmented__option {
   display: none;
 }
 
+.position-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.position-field .when-set,
+.position-field[data-set] .when-unset {
+  display: none;
+}
+
+.position-field[data-set] .when-set {
+  display: inline;
+}
+
+/* Position picker: a full-screen dialog. The pin stays in the centre of the map, its tip
+   on the chosen point, and the map moves under it. */
+.picker {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--mist);
+}
+
+.picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker::backdrop {
+  background: var(--night);
+}
+
+body:has(.picker[open]) {
+  overflow: hidden;
+}
+
+.picker__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 4rem;
+  padding: 0.5rem calc(env(safe-area-inset-right) + var(--gutter)) 0.5rem
+    calc(env(safe-area-inset-left) + var(--gutter) - 0.6rem);
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  color: var(--mist);
+  background: var(--night);
+}
+
+.picker__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.picker__close:active {
+  background: color-mix(in srgb, var(--mist) 15%, transparent);
+}
+
+.picker__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.picker__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.picker__map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  isolation: isolate;
+}
+
+.picker__map {
+  position: absolute;
+  inset: 0;
+  background: #dfe7e4;
+  font-family: var(--font);
+}
+
+.picker__map .leaflet-left {
+  left: env(safe-area-inset-left);
+}
+
+.picker__map .leaflet-right {
+  right: env(safe-area-inset-right);
+}
+
+/* Above Leaflet's panes and controls. The tip of the pin is 43px below its top left
+   corner and 18px right of it (as on the maps, see map-pins.js). */
+.picker__pin {
+  position: absolute;
+  z-index: 1001;
+  top: calc(50% - 43px);
+  left: calc(50% - 18px);
+  pointer-events: none;
+  transition: transform 0.15s ease-out;
+}
+
+/* The exact point, seen under the pin while it is lifted. */
+.picker__map-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.picker--moving .picker__pin {
+  transform: translateY(-10px);
+}
+
+.picker--moving .picker__map-wrap::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker__pin,
+  .picker__map-wrap::after {
+    transition: none;
+  }
+}
+
+.picker__locate {
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+  bottom: 2.25rem;
+}
+
+.picker__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem calc(env(safe-area-inset-right) + var(--gutter))
+    calc(env(safe-area-inset-bottom) + 0.75rem) calc(env(safe-area-inset-left) + var(--gutter));
+}
+
+.page .picker__hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
 .page .options-help {
   margin: 0 0 0.25rem;
 }
@@ -1371,7 +1548,8 @@ body.full-screen {
 
 /* Larger zoom buttons for thumbs. */
 .map.leaflet-touch .leaflet-bar a,
-.mini-map.leaflet-touch .leaflet-bar a {
+.mini-map.leaflet-touch .leaflet-bar a,
+.picker__map.leaflet-touch .leaflet-bar a {
   width: 2.75rem;
   height: 2.75rem;
   line-height: 2.75rem;

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 14:56+0000\n"
+"POT-Creation-Date: 2026-12-14 15:01+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -459,16 +459,19 @@ msgid "Map key"
 msgstr "Leyenda del mapa"
 
 #: templates/adventures.html:47
-msgid "Adventures You're Playing"
-msgstr "Aventuras que estás jugando"
+msgctxt "adventures on the map"
+msgid "You're playing"
+msgstr "Jugando"
 
 #: templates/adventures.html:48
-msgid "Adventures to Play"
-msgstr "Aventuras para jugar"
+msgctxt "adventures on the map"
+msgid "To play"
+msgstr "Por jugar"
 
 #: templates/adventures.html:49
-msgid "Adventures You've Created"
-msgstr "Aventuras que has creado"
+msgctxt "adventures on the map"
+msgid "Created by you"
+msgstr "Creadas por ti"
 
 #: templates/adventures.html:53 templates/adventures.html:59
 msgid "Map type"
@@ -778,6 +781,12 @@ msgstr ""
 #: templates/waypoints.html:90
 msgid "Go back"
 msgstr "Volver"
+
+#~ msgid "Adventures to Play"
+#~ msgstr "Aventuras para jugar"
+
+#~ msgid "Adventures You've Created"
+#~ msgstr "Aventuras que has creado"
 
 #~ msgctxt "adventures on the map"
 #~ msgid "Yours"

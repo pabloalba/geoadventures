@@ -58,7 +58,7 @@ layerMenu.addEventListener("beforetoggle", (event) => {
   layerMenu.style.right = `${document.documentElement.clientWidth - rect.right}px`;
 });
 
-// The adventures, each at its first waypoint: the ones the player has started on a light
+// The adventures, each at its first waypoint: the ones the player has started on a green
 // pin with footprints, the player's own on a dark pin with a star, the others' on the
 // orange pin with a flag. Tapping one shows its popup, rendered by the
 // page in a <template> (its image loads only then).

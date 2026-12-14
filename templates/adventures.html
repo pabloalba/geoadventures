@@ -44,9 +44,9 @@
 {% endfor %}
 {% if markers %}
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
-  {% if played %}<li><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "Adventures You're Playing" %}</li>{% endif %}
-  <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "Adventures to Play" %}</li>
-  <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Adventures You've Created" %}</li>
+  {% if played %}<li><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "You're playing" context "adventures on the map" %}</li>{% endif %}
+  <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "To play" context "adventures on the map" %}</li>
+  <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
 </ul>
 {% endif %}
 <button class="map-button map-button--layers" type="button" popovertarget="map-layers"

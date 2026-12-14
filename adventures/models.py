@@ -313,6 +313,34 @@ class Playthrough(models.Model):
         return f"{self.user} · {self.adventure}"
 
 
+class Attempt(models.Model):
+    """An answer given to a waypoint's quest during a playthrough. Every attempt is kept:
+    a waypoint is done once it has a correct one."""
+
+    playthrough = models.ForeignKey(
+        Playthrough,
+        on_delete=models.CASCADE,
+        related_name="attempts",
+        verbose_name=_("playthrough"),
+    )
+    waypoint = models.ForeignKey(
+        Waypoint,
+        on_delete=models.CASCADE,
+        related_name="attempts",
+        verbose_name=_("waypoint"),
+    )
+    given = models.TextField(_("answer given"), blank=True)
+    is_correct = models.BooleanField(_("correct"), default=False)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("attempt")
+        verbose_name_plural = _("attempts")
+
+    def __str__(self):
+        return f"{self.playthrough} · {self.waypoint}"
+
+
 # Django never deletes a file by itself. These remove the images and their thumbnails when
 # a model stops using them, once the database change is committed, so a failed save never
 # loses a file. Deleting an adventure deletes its waypoints and options one by one, so

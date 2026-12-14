@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Adventure, Option, Playthrough, Waypoint
+from .models import Adventure, Attempt, Option, Playthrough, Waypoint
 
 
 @admin.register(Adventure)
@@ -27,3 +27,9 @@ class WaypointAdmin(admin.ModelAdmin):
 class PlaythroughAdmin(admin.ModelAdmin):
     list_display = ("adventure", "user", "started_at", "finished_at")
     search_fields = ("adventure__name", "user__name", "user__email")
+
+
+@admin.register(Attempt)
+class AttemptAdmin(admin.ModelAdmin):
+    list_display = ("waypoint", "playthrough", "is_correct", "created_at")
+    list_filter = ("is_correct",)

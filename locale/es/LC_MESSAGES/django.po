@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:01+0000\n"
+"POT-Creation-Date: 2026-12-14 15:24+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -297,7 +297,7 @@ msgstr "imagen del reto"
 msgid "accepted answers"
 msgstr "respuestas aceptadas"
 
-#: adventures/models.py:254 adventures/models.py:268
+#: adventures/models.py:254 adventures/models.py:268 adventures/models.py:330
 msgid "waypoint"
 msgstr "punto"
 
@@ -309,7 +309,7 @@ msgstr "puntos"
 msgid "text"
 msgstr "texto"
 
-#: adventures/models.py:273
+#: adventures/models.py:273 adventures/models.py:333
 msgid "correct"
 msgstr "correcta"
 
@@ -333,7 +333,7 @@ msgstr "empezada el"
 msgid "finished at"
 msgstr "terminada el"
 
-#: adventures/models.py:309
+#: adventures/models.py:309 adventures/models.py:324
 msgid "playthrough"
 msgstr "partida"
 
@@ -341,12 +341,28 @@ msgstr "partida"
 msgid "playthroughs"
 msgstr "partidas"
 
+#: adventures/models.py:332
+msgid "answer given"
+msgstr "respuesta dada"
+
+#: adventures/models.py:334
+msgid "created at"
+msgstr "creado el"
+
+#: adventures/models.py:337
+msgid "attempt"
+msgstr "intento"
+
+#: adventures/models.py:338
+msgid "attempts"
+msgstr "intentos"
+
 #: templates/adventure_edit.html:4 templates/adventure_edit.html:11
 #: templates/adventure_edit.html:124 templates/my_adventures.html:17
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:39
+#: templates/adventure_edit.html:11 templates/adventures.html:40
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -430,64 +446,106 @@ msgstr "Etiquetas"
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: templates/adventure_play.html:10 templates/adventures.html:14
-msgid "Map"
-msgstr "Mapa"
-
-#: templates/adventure_play.html:18
-msgid "Playing adventures is coming soon. For now you can look around the map."
-msgstr "Pronto podrás jugar las aventuras. Por ahora puedes explorar el mapa."
-
-#: templates/adventure_play.html:22
+#: templates/adventure_play.html:16 templates/waypoint_quest.html:22
 msgid "Back to the map"
 msgstr "Volver al mapa"
+
+#: templates/adventure_play.html:22
+msgid "Map of the points"
+msgstr "Mapa de los puntos"
+
+#: templates/adventure_play.html:25
+msgid "Location unavailable"
+msgstr "Ubicación no disponible"
+
+#: templates/adventure_play.html:40
+#, python-format
+msgid "Point %(number)s:"
+msgstr "Punto %(number)s:"
+
+#: templates/adventure_play.html:50
+msgid "Completed"
+msgstr "Completado"
+
+#: templates/adventure_play.html:55
+#, python-format
+msgid "Complete point %(number)s first"
+msgstr "Completa antes el punto %(number)s"
+
+#: templates/adventure_play.html:60
+msgid "You're close enough to play it"
+msgstr "Estás lo bastante cerca para jugarlo"
+
+#: templates/adventure_play.html:66
+msgid "See this quest"
+msgstr "Ver este reto"
+
+#: templates/adventure_play.html:69
+msgid "Directions in your maps app"
+msgstr "Cómo llegar con tu app de mapas"
+
+#: templates/adventure_play.html:76
+msgid "Close"
+msgstr "Cerrar"
+
+#: templates/adventure_play.html:84 templates/adventures.html:47
+msgid "Map key"
+msgstr "Leyenda del mapa"
+
+#: templates/adventure_play.html:85
+msgctxt "points on the map"
+msgid "To do"
+msgstr "Por hacer"
+
+#: templates/adventure_play.html:88
+msgctxt "points on the map"
+msgid "Close enough to play"
+msgstr "Al alcance para jugar"
+
+#: templates/adventure_play.html:90
+msgctxt "points on the map"
+msgid "Completed"
+msgstr "Completado"
+
+#: templates/adventure_play.html:91
+msgctxt "points on the map"
+msgid "Locked"
+msgstr "Bloqueado"
+
+#: templates/adventure_play.html:96 templates/adventures.html:55
+msgid "Center on me"
+msgstr "Centrar en mí"
 
 #: templates/adventures.html:4
 msgid "Adventures"
 msgstr "Aventuras"
 
-#: templates/adventures.html:35
+#: templates/adventures.html:15
+msgid "Map"
+msgstr "Mapa"
+
+#: templates/adventures.html:36
 msgid "Continue this adventure"
 msgstr "Continuar esta aventura"
 
-#: templates/adventures.html:35
+#: templates/adventures.html:36
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:46
-msgid "Map key"
-msgstr "Leyenda del mapa"
-
-#: templates/adventures.html:47
+#: templates/adventures.html:48
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:48
+#: templates/adventures.html:49
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:49
+#: templates/adventures.html:50
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"
-
-#: templates/adventures.html:53 templates/adventures.html:59
-msgid "Map type"
-msgstr "Tipo de mapa"
-
-#: templates/adventures.html:60
-msgid "Standard"
-msgstr "Estándar"
-
-#: templates/adventures.html:61
-msgid "Humanitarian"
-msgstr "Humanitario"
-
-#: templates/adventures.html:66
-msgid "Center on me"
-msgstr "Centrar en mí"
 
 #: templates/base.html:24 templates/base.html:29
 msgid "Menu"
@@ -547,6 +605,18 @@ msgstr "Cambiar imagen"
 #: templates/includes/image_picker.html:33
 msgid "Remove the image"
 msgstr "Quitar la imagen"
+
+#: templates/includes/map_layers.html:2 templates/includes/map_layers.html:8
+msgid "Map type"
+msgstr "Tipo de mapa"
+
+#: templates/includes/map_layers.html:9
+msgid "Standard"
+msgstr "Estándar"
+
+#: templates/includes/map_layers.html:10
+msgid "Humanitarian"
+msgstr "Humanitario"
 
 #: templates/includes/option_form.html:9
 msgid "Option image"
@@ -727,6 +797,13 @@ msgstr "¿Borrar este punto? También se borran su reto y sus imágenes."
 #: templates/waypoint_edit.html:177
 msgid "Delete waypoint"
 msgstr "Borrar punto"
+
+#: templates/waypoint_quest.html:18
+msgid ""
+"Quests are coming soon. For now you can look around the adventure's map."
+msgstr ""
+"Pronto podrás resolver los retos. Por ahora puedes explorar el mapa de la "
+"aventura."
 
 #: templates/waypoints.html:20
 msgid "Adventure saved."

@@ -5,6 +5,7 @@
 {% block head %}
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/map-layers.js' %}" defer></script>
   <script src="{% static 'js/adventures-map.js' %}" defer></script>
 {% endblock %}
 {% block body_class %}full-screen{% endblock %}
@@ -49,19 +50,7 @@
   <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
 </ul>
 {% endif %}
-<button class="map-button map-button--layers" type="button" popovertarget="map-layers"
-        aria-label="{% translate 'Map type' %}" title="{% translate 'Map type' %}">
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-    <path class="map-button__line" d="M12 3 2.5 8 12 13l9.5-5Z"/>
-    <path class="map-button__line" d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>
-  </svg>
-</button>
-<div class="app-menu map-layers" id="map-layers" popover role="group" aria-label="{% translate 'Map type' %}">
-  <button class="app-menu__item" type="button" data-layer="standard" aria-pressed="false">{% translate "Standard" %}</button>
-  <button class="app-menu__item" type="button" data-layer="humanitarian" aria-pressed="false">{% translate "Humanitarian" %}</button>
-  <button class="app-menu__item" type="button" data-layer="cyclosm" aria-pressed="false">CyclOSM</button>
-  <button class="app-menu__item" type="button" data-layer="opentopomap" aria-pressed="false">OpenTopoMap</button>
-</div>
+{% include "includes/map_layers.html" %}
 <button class="map-button map-button--center" id="center-on-me" type="button" hidden
         aria-label="{% translate 'Center on me' %}" title="{% translate 'Center on me' %}">
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

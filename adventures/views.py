@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, WaypointForm, option_formset
-from .models import TAG_ICONS, Adventure, Playthrough, Waypoint
+from .models import TAG_ICONS, Adventure, Attempt, Playthrough, Waypoint
 
 
 def playable(user):
@@ -48,12 +48,53 @@ def adventures_map(request):
 @login_required
 def adventure_play(request, pk):
     """Play an adventure: a public one or one of the user's own. POST starts it (or
-    continues it, if already started). Play mode is not built yet: the page says so."""
+    continues it, if already started). GET shows the map of its waypoints, each done
+    (its quest answered right), blocked (in sequential adventures, every waypoint after
+    the first one not done) or available."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
     if request.method == "POST":
         Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
         return redirect("adventure-play", adventure.pk)
-    return render(request, "adventure_play.html", {"adventure": adventure})
+    done = set(
+        Attempt.objects.filter(
+            playthrough__user=request.user, playthrough__adventure=adventure, is_correct=True
+        ).values_list("waypoint_id", flat=True)
+    )
+    waypoints = list(adventure.waypoints.all())
+    # The number of the waypoint to complete before the blocked ones.
+    next_number = None
+    for number, waypoint in enumerate(waypoints, 1):
+        waypoint.number = number
+        if waypoint.pk in done:
+            waypoint.state = "done"
+        elif next_number:
+            waypoint.state = "blocked"
+        else:
+            waypoint.state = "available"
+            if adventure.is_sequential:
+                next_number = number
+    return render(
+        request,
+        "adventure_play.html",
+        {
+            "adventure": adventure,
+            "waypoints": waypoints,
+            "next_number": next_number,
+            "states": {waypoint.state for waypoint in waypoints},
+            "points": [
+                {**marker(waypoint, waypoint.number), "state": waypoint.state}
+                for waypoint in waypoints
+            ],
+        },
+    )
+
+
+@login_required
+def waypoint_quest(request, pk, waypoint_pk):
+    """A waypoint's quest, from play mode. Not built yet: the page says so."""
+    adventure = get_object_or_404(playable(request.user), pk=pk)
+    waypoint = get_object_or_404(adventure.waypoints, pk=waypoint_pk)
+    return render(request, "waypoint_quest.html", {"adventure": adventure, "waypoint": waypoint})
 
 
 @login_required

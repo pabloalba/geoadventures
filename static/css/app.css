@@ -904,7 +904,8 @@ a.segmented__option {
 }
 
 /* In sequential adventures, the logo's dashed trail joins the pins in order. */
-.mini-map .waypoint-trail {
+.mini-map .waypoint-trail,
+.map .waypoint-trail {
   fill: none;
   stroke: var(--night);
   stroke-opacity: 0.75;
@@ -1887,6 +1888,396 @@ body.full-screen {
   --border: 2px;
   /* Room for the rotated tip and the shadow. */
   margin: 2px 2px 4px;
+}
+
+/* Play mode: below the app bar, a bar with the way back and the adventure's name, then
+   the full-screen map of its points. */
+
+.play-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 3rem;
+  padding: 0.125rem calc(env(safe-area-inset-right) + var(--gutter)) 0.125rem
+    calc(env(safe-area-inset-left) + var(--gutter) - 0.75rem);
+  background: #fff;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--night) 14%, transparent);
+}
+
+.map-area {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.play-bar__back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--forest);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.play-bar__back:active {
+  background: var(--mist);
+}
+
+.play-bar__back svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play-bar__name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* A point of the adventure: a white-ringed circle with its number. Available: orange.
+   Done: green with a check badge. Blocked: muted with a lock badge. The badges tell the
+   states apart in sunlight and without colour. Sized in px: the marker's icon size must
+   match (play-map.js). */
+.point {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--pin);
+  color: #fff;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--night) 40%, transparent);
+  font: 800 15px/1 var(--font);
+  letter-spacing: -0.02em;
+}
+
+.point__number {
+  position: relative;
+  padding-top: 0.12em;
+}
+
+.point--done {
+  background: var(--forest);
+  color: var(--glow);
+}
+
+.point--blocked {
+  background: color-mix(in srgb, var(--night) 42%, #fff);
+}
+
+.point--done::after,
+.point--blocked::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--glow) center / 11px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='%23034e49' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.point--blocked::after {
+  background-color: var(--night);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='10.5' width='15' height='11' rx='2' fill='%23fff'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+/* An available point the player is close enough to: an orange star in a pulsing glow,
+   the one thing on the map that moves. */
+.point--near {
+  isolation: isolate;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.point--near svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--night) 45%, transparent));
+}
+
+.point--near path {
+  fill: var(--pin);
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.point--near .point__number {
+  padding-top: 0.35em;
+}
+
+.point--near::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glow) 85%, transparent);
+  animation: star-glow 1.8s ease-out infinite;
+}
+
+@keyframes star-glow {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point--near::before {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* The tapped point: larger, with a dark ring. */
+.point-marker--selected {
+  z-index: 2000 !important;
+}
+
+.point-marker--selected .point {
+  transform: scale(1.2);
+}
+
+.point-marker--selected .point:not(.point--near) {
+  box-shadow:
+    0 0 0 3px var(--night),
+    0 2px 8px color-mix(in srgb, var(--night) 50%, transparent);
+}
+
+.point-marker--selected .point--near path {
+  stroke: var(--night);
+}
+
+/* The tapped point's card, at the bottom of the map in the thumb's reach. */
+.point-card-slot {
+  position: absolute;
+  z-index: 1000;
+  left: calc(env(safe-area-inset-left) + 0.75rem);
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+  bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.point-card {
+  position: relative;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--night) 35%, transparent);
+  animation: card-rise 0.18s ease-out;
+}
+
+@keyframes card-rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point-card {
+    animation: none;
+  }
+}
+
+.point-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-right: 2.25rem;
+}
+
+.point-card__media {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--forest) 10%, #fff);
+}
+
+.point-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.point-card__text {
+  min-width: 0;
+}
+
+.point-card__name {
+  display: -webkit-box;
+  margin: 0.1rem 0 0.3rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.point-card__line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+.point-card__line[hidden] {
+  display: none;
+}
+
+.point-card__line svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.point-card__line--done {
+  color: var(--forest);
+}
+
+.point-card__line--near {
+  color: var(--ink);
+}
+
+.point-card__line--near svg {
+  fill: var(--pin);
+  stroke: var(--pin);
+}
+
+.point-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.point-card__actions .button:first-child {
+  flex: 1;
+}
+
+.point-card__directions {
+  flex: none;
+  width: 3.25rem;
+  padding: 0;
+}
+
+.point-card__directions .filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+.point-card__close {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.point-card__close:active {
+  background: var(--mist);
+}
+
+.point-card__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.map--card-open ~ .map-legend,
+.map--card-open ~ .map-button--center {
+  visibility: hidden;
+}
+
+/* The legend's points: small, without a number, their badges scaled down. */
+.map-legend .point {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--night) 40%, transparent);
+}
+
+.map-legend .point::after {
+  top: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-width: 1.5px;
+  background-size: 7px;
+}
+
+.legend-star {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 -1px;
+}
+
+.legend-star svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.legend-star path {
+  fill: var(--pin);
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
 
 /* Home hero: the dashed trail from the logo, drawn once on load.

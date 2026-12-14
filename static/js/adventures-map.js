@@ -93,4 +93,4 @@ map.on("locationfound", (event) => {
 
 map.on("locationerror", stopLocating);
 
-map.locate({ watch: true, enableHighAccuracy: true });
+map.locate({ watch: true, enableHighAccuracy: true, maximumAge: 30000 });

@@ -136,9 +136,16 @@ document.addEventListener("keydown", (event) => {
 
 // The player's position, followed while the page is open: a dot, and a halo as wide as
 // the GPS accuracy. The map stays on the points; the centre button brings it to the
-// player. Every fix updates which points are near and the card's distance.
+// player. Every fix updates which points are near and the card's distance. Until the
+// first fix or a failure, a panel veils the map, so points do not turn into stars a
+// moment after it shows. With "any distance" nothing waits on the position: no panel.
 let dot = null;
 let accuracy = null;
+const locating = document.getElementById("map-locating");
+
+function stopLocating() {
+  locating?.classList.add("map-locating--done");
+}
 
 centerButton.addEventListener("click", () => {
   map.setView(player, Math.max(map.getZoom(), 16));
@@ -170,6 +177,9 @@ map.on("locationfound", (event) => {
     }
   }
   updateCard();
+  stopLocating();
 });
 
-map.locate({ watch: true, enableHighAccuracy: true });
+map.on("locationerror", stopLocating);
+
+map.locate({ watch: true, enableHighAccuracy: true, maximumAge: 30000 });

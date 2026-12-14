@@ -1714,7 +1714,7 @@ body.full-screen {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--night) 20%, transparent);
 }
 
-/* Covers the world view while the first position is found: the player's dot, pulsing. */
+/* Veils the map while the first position is found: the player's dot, pulsing. */
 .map-locating {
   position: absolute;
   z-index: 1001;
@@ -1724,7 +1724,7 @@ body.full-screen {
   justify-items: center;
   gap: 1rem;
   padding: var(--gutter);
-  background: var(--mist);
+  background: color-mix(in srgb, var(--mist) 75%, transparent);
   font-weight: 700;
   color: var(--ink);
   transition:

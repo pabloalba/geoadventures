@@ -52,7 +52,7 @@ if ("geolocation" in navigator) {
       if (challenge && unlockDistance > 0) setNear(distance <= unlockDistance);
     },
     unavailable,
-    { enableHighAccuracy: true },
+    { enableHighAccuracy: true, maximumAge: 30000 },
   );
 } else {
   unavailable();

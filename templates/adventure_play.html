@@ -23,6 +23,12 @@
      data-sequential="{{ adventure.is_sequential|yesno:'true,false' }}"
      data-unlock-distance="{{ adventure.unlock_distance_m }}"
      data-unavailable="{% translate 'Location unavailable' %}"></div>
+{% if adventure.unlock_distance_m %}
+<div class="map-locating" id="map-locating" role="status">
+  <span class="map-locating__dot" aria-hidden="true"></span>
+  <p>{% translate "Finding your location…" %}</p>
+</div>
+{% endif %}
 {{ points|json_script:"play-points" }}
 {% for quest in quests %}
 <template id="point-card-{{ quest.pk }}">

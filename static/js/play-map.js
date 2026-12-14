@@ -180,6 +180,20 @@ map.on("locationfound", (event) => {
   stopLocating();
 });
 
+map.on("locationfound", (event) => {
+  savePosition(event.latlng.lat, event.latlng.lng, event.accuracy, event.timestamp);
+});
+
 map.on("locationerror", stopLocating);
+
+// A recent position from the previous page stands in until the first fresh fix.
+const kept = lastPosition();
+if (kept) {
+  map.fire("locationfound", {
+    latlng: L.latLng(kept.lat, kept.lng),
+    accuracy: kept.accuracy,
+    timestamp: kept.timestamp,
+  });
+}
 
 map.locate({ watch: true, enableHighAccuracy: true, maximumAge: 30000 });

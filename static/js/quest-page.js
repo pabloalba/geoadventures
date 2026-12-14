@@ -44,12 +44,22 @@ function unavailable() {
   distanceText.textContent = page.dataset.unavailable;
 }
 
+function showPosition(coords) {
+  const distance = distanceTo(coords);
+  distanceText.textContent = formatDistance(distance);
+  if (challenge && unlockDistance > 0) setNear(distance <= unlockDistance);
+}
+
+// A recent position from the previous page stands in until the first fresh fix.
+const kept = lastPosition();
+if (kept) showPosition({ latitude: kept.lat, longitude: kept.lng });
+
 if ("geolocation" in navigator) {
   navigator.geolocation.watchPosition(
     (position) => {
-      const distance = distanceTo(position.coords);
-      distanceText.textContent = formatDistance(distance);
-      if (challenge && unlockDistance > 0) setNear(distance <= unlockDistance);
+      const { latitude, longitude, accuracy } = position.coords;
+      savePosition(latitude, longitude, accuracy, position.timestamp);
+      showPosition(position.coords);
     },
     unavailable,
     { enableHighAccuracy: true, maximumAge: 30000 },

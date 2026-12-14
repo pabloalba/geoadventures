@@ -28,10 +28,13 @@
       </div>
     </div>
     <div class="adventure-popup__actions">
-      <a class="button button--wide" href="{% url 'adventure-play' adventure.pk %}">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
-        {% translate "Play this adventure" %}
-      </a>
+      <form method="post" action="{% url 'adventure-play' adventure.pk %}">
+        {% csrf_token %}
+        <button class="button button--wide" type="submit">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+          {% if adventure.pk in played %}{% translate "Continue this adventure" %}{% else %}{% translate "Play this adventure" %}{% endif %}
+        </button>
+      </form>
       {% if adventure.created_by_id == user.pk %}
       <a class="button button--secondary button--wide" href="{% url 'adventure-edit' adventure.pk %}">{% translate "Edit adventure" %}</a>
       {% endif %}
@@ -43,6 +46,7 @@
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
   <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Yours" context "adventures on the map" %}</li>
   <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "By others" context "adventures on the map" %}</li>
+  {% if played %}<li><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "Playing" context "adventures on the map" %}</li>{% endif %}
 </ul>
 {% endif %}
 <button class="map-button map-button--layers" type="button" popovertarget="map-layers"

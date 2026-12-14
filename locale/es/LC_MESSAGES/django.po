@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:59+0000\n"
+"POT-Creation-Date: 2026-12-14 14:11+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -249,7 +249,7 @@ msgstr "secuencial"
 msgid "distance to unlock a point"
 msgstr "distancia para desbloquear un punto"
 
-#: adventures/models.py:193 adventures/models.py:230
+#: adventures/models.py:193 adventures/models.py:230 adventures/models.py:300
 msgid "adventure"
 msgstr "aventura"
 
@@ -321,12 +321,32 @@ msgstr "opción"
 msgid "options"
 msgstr "opciones"
 
+#: adventures/models.py:294
+msgid "user"
+msgstr "usuario"
+
+#: adventures/models.py:302
+msgid "started at"
+msgstr "empezada el"
+
+#: adventures/models.py:303
+msgid "finished at"
+msgstr "terminada el"
+
+#: adventures/models.py:309
+msgid "playthrough"
+msgstr "partida"
+
+#: adventures/models.py:310
+msgid "playthroughs"
+msgstr "partidas"
+
 #: templates/adventure_edit.html:4 templates/adventure_edit.html:11
 #: templates/adventure_edit.html:124 templates/my_adventures.html:17
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:36
+#: templates/adventure_edit.html:11 templates/adventures.html:39
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -426,54 +446,63 @@ msgstr "Volver al mapa"
 msgid "Adventures"
 msgstr "Aventuras"
 
-#: templates/adventures.html:33
+#: templates/adventures.html:35
+msgid "Continue this adventure"
+msgstr "Continuar esta aventura"
+
+#: templates/adventures.html:35
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:43
+#: templates/adventures.html:46
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
-#: templates/adventures.html:44
+#: templates/adventures.html:47
 msgctxt "adventures on the map"
 msgid "Yours"
 msgstr "Tuyas"
 
-#: templates/adventures.html:45
+#: templates/adventures.html:48
 msgctxt "adventures on the map"
 msgid "By others"
 msgstr "De otros"
 
-#: templates/adventures.html:49 templates/adventures.html:55
+#: templates/adventures.html:49
+msgctxt "adventures on the map"
+msgid "Playing"
+msgstr "Jugando"
+
+#: templates/adventures.html:53 templates/adventures.html:59
 msgid "Map type"
 msgstr "Tipo de mapa"
 
-#: templates/adventures.html:56
+#: templates/adventures.html:60
 msgid "Standard"
 msgstr "Estándar"
 
-#: templates/adventures.html:57
+#: templates/adventures.html:61
 msgid "Humanitarian"
 msgstr "Humanitario"
 
-#: templates/adventures.html:62
+#: templates/adventures.html:66
 msgid "Center on me"
 msgstr "Centrar en mí"
 
-#: templates/base.html:23 templates/base.html:28
+#: templates/base.html:24 templates/base.html:29
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/base.html:29 templates/my_adventures.html:4
+#: templates/base.html:30 templates/my_adventures.html:4
 #: templates/my_adventures.html:8 templates/my_adventures.html:9
 msgid "My adventures"
 msgstr "Mis aventuras"
 
-#: templates/base.html:32 templates/settings.html:4 templates/settings.html:8
+#: templates/base.html:33 templates/settings.html:4 templates/settings.html:8
 msgid "Settings"
 msgstr "Ajustes"
 
-#: templates/base.html:36
+#: templates/base.html:37
 msgid "Log out"
 msgstr "Cerrar sesión"
 

@@ -21,7 +21,7 @@
 {% if adventures and tab == "created" %}
   {% include "includes/adventure_list.html" with link="edit" %}
 {% elif adventures %}
-  {% include "includes/adventure_list.html" %}
+  {% include "includes/adventure_list.html" with link="play" %}
 {% elif tab == "created" %}
 <p class="empty">{% translate "You haven't created any adventures yet." %}</p>
 {% else %}

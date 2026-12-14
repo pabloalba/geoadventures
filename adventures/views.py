@@ -9,17 +9,24 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, WaypointForm, option_formset
-from .models import TAG_ICONS, Adventure, Waypoint
+from .models import TAG_ICONS, Adventure, Playthrough, Waypoint
+
+
+def playable(user):
+    """The adventures the user can play: the public ones and their own."""
+    return Adventure.objects.filter(Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=user))
 
 
 @login_required
 def adventures_map(request):
     """The map of adventures: the public ones and the user's own (also private), each at
     its first waypoint. Adventures without waypoints have no place on the map yet."""
-    adventures = Adventure.objects.filter(
-        Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=request.user)
-    ).prefetch_related("waypoints")
+    adventures = playable(request.user).prefetch_related("waypoints")
     adventures = [adventure for adventure in adventures if adventure.waypoints.all()]
+    # The ones on the map the user has started.
+    played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
+        adventure.pk for adventure in adventures
+    }
     markers = [
         {
             "id": adventure.pk,
@@ -27,22 +34,25 @@ def adventures_map(request):
             "lat": adventure.waypoints.all()[0].lat,
             "lng": adventure.waypoints.all()[0].lng,
             "mine": adventure.created_by_id == request.user.pk,
+            "played": adventure.pk in played,
         }
         for adventure in adventures
     ]
-    return render(request, "adventures.html", {"adventures": adventures, "markers": markers})
+    return render(
+        request,
+        "adventures.html",
+        {"adventures": adventures, "markers": markers, "played": played},
+    )
 
 
 @login_required
 def adventure_play(request, pk):
-    """Play an adventure: a public one or one of the user's own. Play mode is not built
-    yet: the page says so."""
-    adventure = get_object_or_404(
-        Adventure.objects.filter(
-            Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=request.user)
-        ),
-        pk=pk,
-    )
+    """Play an adventure: a public one or one of the user's own. POST starts it (or
+    continues it, if already started). Play mode is not built yet: the page says so."""
+    adventure = get_object_or_404(playable(request.user), pk=pk)
+    if request.method == "POST":
+        Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
+        return redirect("adventure-play", adventure.pk)
     return render(request, "adventure_play.html", {"adventure": adventure})
 
 
@@ -55,8 +65,13 @@ def my_adventures(request):
             key=lambda adventure: sort_key(adventure.name),
         )
     else:
-        # Nothing can be played yet.
-        adventures = Adventure.objects.none()
+        # The most recently started first.
+        adventures = (
+            playable(request.user)
+            .filter(playthroughs__user=request.user)
+            .order_by("-playthroughs__started_at")
+            .prefetch_related("waypoints")
+        )
     return render(request, "my_adventures.html", {"tab": tab, "adventures": adventures})
 
 

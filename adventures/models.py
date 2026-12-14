@@ -283,6 +283,36 @@ class Option(ImagesModel):
         return self.text or f"#{self.order + 1}"
 
 
+class Playthrough(models.Model):
+    """A user's play of an adventure, created when they start it. One per user and
+    adventure: playing again continues it."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="playthroughs",
+        verbose_name=_("user"),
+    )
+    adventure = models.ForeignKey(
+        Adventure,
+        on_delete=models.CASCADE,
+        related_name="playthroughs",
+        verbose_name=_("adventure"),
+    )
+    started_at = models.DateTimeField(_("started at"), auto_now_add=True)
+    finished_at = models.DateTimeField(_("finished at"), null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "adventure"], name="unique_playthrough")
+        ]
+        verbose_name = _("playthrough")
+        verbose_name_plural = _("playthroughs")
+
+    def __str__(self):
+        return f"{self.user} · {self.adventure}"
+
+
 # Django never deletes a file by itself. These remove the images and their thumbnails when
 # a model stops using them, once the database change is committed, so a failed save never
 # loses a file. Deleting an adventure deletes its waypoints and options one by one, so

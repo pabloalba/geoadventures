@@ -58,16 +58,18 @@ layerMenu.addEventListener("beforetoggle", (event) => {
   layerMenu.style.right = `${document.documentElement.clientWidth - rect.right}px`;
 });
 
-// The adventures, each at its first waypoint: the player's own on a dark pin with a star,
-// the others' on the orange pin with a flag. Tapping one shows its popup, rendered by the
+// The adventures, each at its first waypoint: the ones the player has started on a light
+// pin with a play sign, the player's own on a dark pin with a star, the others' on the
+// orange pin with a flag. Tapping one shows its popup, rendered by the
 // page in a <template> (its image loads only then).
 const mapElement = document.getElementById("map");
 const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
 
-function adventureIcon(mine) {
+function adventureIcon(adventure) {
+  const kind = adventure.played ? "played" : adventure.mine ? "mine" : "";
   return L.divIcon({
-    className: mine ? "adventure-marker adventure-marker--mine" : "adventure-marker",
-    html: `<span class="adventure-pin${mine ? " adventure-pin--mine" : ""}"></span>`,
+    className: "adventure-marker",
+    html: `<span class="adventure-pin${kind ? ` adventure-pin--${kind}` : ""}"></span>`,
     iconSize: [36, 36],
     // The tip of the pin: the bottom corner of the rotated square.
     iconAnchor: [18, 43],
@@ -82,10 +84,10 @@ function adventurePopup(id) {
 
 for (const adventure of adventures) {
   const marker = L.marker([adventure.lat, adventure.lng], {
-    icon: adventureIcon(adventure.mine),
+    icon: adventureIcon(adventure),
     title: adventure.name,
-    // The player's own stay on top where pins overlap.
-    zIndexOffset: adventure.mine ? 1000 : 0,
+    // Where pins overlap, the started ones stay on top, then the player's own.
+    zIndexOffset: adventure.played ? 2000 : adventure.mine ? 1000 : 0,
   }).addTo(map);
   marker.bindPopup(() => adventurePopup(adventure.id), {
     closeButton: false,

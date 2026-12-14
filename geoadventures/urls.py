@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
-from accounts.views import home
+from accounts.views import home, user_settings
 
 urlpatterns = [
     path("", home, name="home"),
@@ -12,6 +12,7 @@ urlpatterns = [
         login_required(TemplateView.as_view(template_name="adventures.html")),
         name="adventures",
     ),
+    path("settings/", user_settings, name="settings"),
     path(
         "manifest.webmanifest",
         TemplateView.as_view(

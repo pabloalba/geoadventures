@@ -27,6 +27,7 @@
     </button>
     <nav class="app-menu" id="app-menu" popover aria-label="{% translate 'Menu' %}">
       <p class="app-menu__user">{{ user }}</p>
+      <a class="app-menu__item" href="{% url 'settings' %}">{% translate "Settings" %}</a>
       <hr class="app-menu__separator">
       <form method="post" action="{% url 'account_logout' %}">
         {% csrf_token %}

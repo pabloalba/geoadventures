@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Settings" %} · GeoAdventures{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<h1>{% translate "Settings" %}</h1>
+<form class="settings" method="post" novalidate>
+  {% csrf_token %}
+  <div class="field">
+    <label class="field__label" for="{{ form.name.id_for_label }}">{% translate "Name" %}</label>
+    <input class="field__input" type="text" name="{{ form.name.html_name }}" id="{{ form.name.id_for_label }}"
+           value="{{ form.name.value|default:'' }}" maxlength="150" autocomplete="name" required
+           {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+    {% if form.name.errors %}<p class="field__error" id="name-error">{% translate "Enter your name." %}</p>{% endif %}
+  </div>
+  <fieldset class="field">
+    <legend class="field__label">{% translate "Language" %}</legend>
+    <div class="segmented">
+      {% for choice in form.language %}
+      <label class="segmented__option" lang="{{ choice.data.value }}">
+        <input type="radio" name="{{ choice.data.name }}" value="{{ choice.data.value }}"
+               {% if choice.data.selected %}checked{% endif %}>
+        <span>{{ choice.choice_label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <button class="button" type="submit">{% translate "Save changes" %}</button>
+  {% if saved %}<p class="settings__status" role="status">{% translate "Changes saved." %}</p>{% endif %}
+</form>
+{% endblock %}

@@ -36,30 +36,31 @@ async function shrink(file) {
   }
 }
 
-for (const input of document.querySelectorAll(".image-picker input[type=file]")) {
+// Delegated, so pickers added to the page later (options of a quest) work too.
+document.addEventListener("change", async (event) => {
+  const input = event.target;
+  if (!input.matches(".image-picker input[type=file]")) return;
   const preview = input.closest(".image-picker").querySelector(".image-picker__preview");
   const submit = input.form.querySelector("[type=submit]");
 
-  input.addEventListener("change", async () => {
-    const original = input.files[0];
-    if (!original) return;
-    // Not sent until the shrunk photo has replaced the original.
-    submit.disabled = true;
-    let file = original;
-    try {
-      file = await shrink(original);
-      if (file !== original) {
-        const files = new DataTransfer();
-        files.items.add(file);
-        input.files = files.files;
-      }
-    } catch {
-      file = original;
-    } finally {
-      submit.disabled = false;
+  const original = input.files[0];
+  if (!original) return;
+  // Not sent until the shrunk photo has replaced the original.
+  submit.disabled = true;
+  let file = original;
+  try {
+    file = await shrink(original);
+    if (file !== original) {
+      const files = new DataTransfer();
+      files.items.add(file);
+      input.files = files.files;
     }
-    if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
-    preview.src = URL.createObjectURL(file);
-    preview.hidden = false;
-  });
-}
+  } catch {
+    file = original;
+  } finally {
+    submit.disabled = false;
+  }
+  if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+});

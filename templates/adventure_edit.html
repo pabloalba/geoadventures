@@ -9,6 +9,12 @@
 
 {% block content %}
 <h1>{% if adventure.pk %}{% translate "Edit adventure" %}{% else %}{% translate "Create adventure" %}{% endif %}</h1>
+{% if adventure.pk %}
+<a class="button button--secondary page-action" href="{% url 'waypoints' adventure.pk %}">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+  {% translate "Waypoints" %}
+</a>
+{% endif %}
 <form class="settings" method="post" enctype="multipart/form-data" novalidate>
   {% csrf_token %}
 
@@ -28,29 +34,7 @@
 
   <div class="field">
     <span class="field__label" id="image-label">{% translate "Image" %}</span>
-    {# JPEG, PNG and WebP only: iOS then converts HEIC photos to JPEG before uploading. #}
-    <label class="image-picker">
-      <input type="file" name="{{ form.image.html_name }}" accept="image/jpeg,image/png,image/webp"
-             aria-labelledby="image-label"
-             {% if form.image.errors %}aria-invalid="true" aria-describedby="image-error"{% endif %}>
-      <img class="image-picker__preview" alt=""{% if adventure.image %} src="{{ adventure.image.url }}"{% else %} hidden{% endif %}>
-      <span class="image-picker__action">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2.5"/>
-          <circle cx="9" cy="10" r="1.75"/>
-          <path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/>
-        </svg>
-        <span class="image-picker__add">{% translate "Add an image" %}</span>
-        <span class="image-picker__change">{% translate "Change image" %}</span>
-      </span>
-    </label>
-    {% if form.image.errors %}<p class="field__error" id="image-error">{{ form.image.errors.0 }}</p>{% endif %}
-    {% if adventure.image %}
-    <label class="check">
-      <input type="checkbox" name="{{ form.image.html_name }}-clear">
-      <span>{% translate "Remove the image" %}</span>
-    </label>
-    {% endif %}
+    {% include "includes/image_picker.html" with field=form.image image=form.initial.image label_id="image-label" clearable=True %}
   </div>
 
   <fieldset class="field">
@@ -138,7 +122,6 @@
 
   <div class="form-actions">
     <button class="button" type="submit">{% if adventure.pk %}{% translate "Save changes" %}{% else %}{% translate "Create adventure" %}{% endif %}</button>
-    {% if saved %}<p class="settings__status" role="status">{% translate "Changes saved." %}</p>{% endif %}
   </div>
 </form>
 {% endblock %}

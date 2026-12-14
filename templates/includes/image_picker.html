@@ -1,0 +1,35 @@
+{% load i18n %}
+{% comment %}
+Image picker: the frame opens the phone's photo picker and shows the chosen photo
+(static/js/image-picker.js shrinks it before upload).
+  field: the form's image field.
+  image: the image stored now (a FieldFile, may be empty).
+  label_id: id of the element that labels the picker.
+  clearable: show "Remove the image" when there is an image.
+  small: a small square picker, with an icon and no text.
+{% endcomment %}
+{# JPEG, PNG and WebP only: iOS then converts HEIC photos to JPEG before uploading. #}
+<label class="image-picker{% if small %} image-picker--small{% endif %}">
+  <input type="file" name="{{ field.html_name }}" accept="image/jpeg,image/png,image/webp"
+         aria-labelledby="{{ label_id }}"
+         {% if field.errors %}aria-invalid="true" aria-describedby="{{ label_id }}-error"{% endif %}>
+  <img class="image-picker__preview" alt=""{% if image %} src="{{ image.url }}"{% else %} hidden{% endif %}>
+  <span class="image-picker__action">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+      <circle cx="9" cy="10" r="1.75"/>
+      <path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/>
+    </svg>
+    {% if not small %}
+    <span class="image-picker__add">{% translate "Add an image" %}</span>
+    <span class="image-picker__change">{% translate "Change image" %}</span>
+    {% endif %}
+  </span>
+</label>
+{% if field.errors %}<p class="field__error" id="{{ label_id }}-error">{{ field.errors.0 }}</p>{% endif %}
+{% if image and clearable %}
+<label class="check">
+  <input type="checkbox" name="{{ field.html_name }}-clear">
+  <span>{% translate "Remove the image" %}</span>
+</label>
+{% endif %}

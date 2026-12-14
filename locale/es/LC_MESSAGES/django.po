@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 10:59+0000\n"
+"POT-Creation-Date: 2026-12-14 11:36+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -17,13 +17,37 @@ msgstr ""
 msgid "Personal info"
 msgstr ""
 
-#: accounts/models.py:11 adventures/models.py:121
+#: accounts/models.py:11 adventures/models.py:160 adventures/models.py:234
 msgid "name"
 msgstr "nombre"
 
 #: accounts/models.py:14
 msgid "language"
 msgstr "idioma"
+
+#: adventures/forms.py:53
+msgid "The position is outside the map."
+msgstr "La posición está fuera del mapa."
+
+#: adventures/forms.py:58
+msgid "Write the question."
+msgstr "Escribe la pregunta."
+
+#: adventures/forms.py:62
+msgid "Write at least one accepted answer."
+msgstr "Escribe al menos una respuesta aceptada."
+
+#: adventures/forms.py:79
+msgid "Write a text or add an image."
+msgstr "Escribe un texto o añade una imagen."
+
+#: adventures/forms.py:108
+msgid "Add at least two options."
+msgstr "Añade al menos dos opciones."
+
+#: adventures/forms.py:110
+msgid "Mark the correct option."
+msgstr "Marca la opción correcta."
 
 #: adventures/models.py:15
 msgid "Animals"
@@ -149,92 +173,156 @@ msgstr "Viaje"
 msgid "Wildlife"
 msgstr "Vida salvaje"
 
-#: adventures/models.py:104
+#: adventures/models.py:143
 msgid "Public"
 msgstr "Pública"
 
-#: adventures/models.py:105
+#: adventures/models.py:144
 msgid "Private"
 msgstr "Privada"
 
-#: adventures/models.py:108
+#: adventures/models.py:147
 msgid "0–30 min"
 msgstr "0–30 min"
 
-#: adventures/models.py:109
+#: adventures/models.py:148
 msgid "31–60 min"
 msgstr "31–60 min"
 
-#: adventures/models.py:110
+#: adventures/models.py:149
 msgid "61–120 min"
 msgstr "61–120 min"
 
-#: adventures/models.py:111
+#: adventures/models.py:150
 msgid "120+ min"
 msgstr "120+ min"
 
-#: adventures/models.py:115
+#: adventures/models.py:154
 msgid "10 m"
 msgstr "10 m"
 
-#: adventures/models.py:116
+#: adventures/models.py:155
 msgid "50 m"
 msgstr "50 m"
 
-#: adventures/models.py:117
+#: adventures/models.py:156
 msgid "100 m"
 msgstr "100 m"
 
-#: adventures/models.py:118
+#: adventures/models.py:157
 msgid "1 km"
 msgstr "1 km"
 
-#: adventures/models.py:119
+#: adventures/models.py:158
 msgid "Any distance"
 msgstr "Cualquier distancia"
 
-#: adventures/models.py:122
+#: adventures/models.py:161 adventures/models.py:237
 msgid "description"
 msgstr "descripción"
 
-#: adventures/models.py:123
+#: adventures/models.py:162 adventures/models.py:238 adventures/models.py:272
 msgid "image"
 msgstr "imagen"
 
-#: adventures/models.py:125
+#: adventures/models.py:164
 msgid "visibility"
 msgstr "visibilidad"
 
-#: adventures/models.py:131
+#: adventures/models.py:170
 msgid "created by"
 msgstr "creada por"
 
-#: adventures/models.py:134
+#: adventures/models.py:173
 msgid "estimated time"
 msgstr "tiempo estimado"
 
-#: adventures/models.py:140
+#: adventures/models.py:179
 msgid "tags"
 msgstr "etiquetas"
 
-#: adventures/models.py:142
+#: adventures/models.py:181
 msgid "sequential"
 msgstr "secuencial"
 
-#: adventures/models.py:144
+#: adventures/models.py:183
 msgid "distance to unlock a point"
 msgstr "distancia para desbloquear un punto"
 
-#: adventures/models.py:152
+#: adventures/models.py:193 adventures/models.py:230
 msgid "adventure"
 msgstr "aventura"
 
-#: adventures/models.py:153
+#: adventures/models.py:194
 msgid "adventures"
 msgstr "aventuras"
 
+#: adventures/models.py:222
+msgid "Free response"
+msgstr "Respuesta libre"
+
+#: adventures/models.py:223
+msgid "Multiple choice"
+msgstr "Opción múltiple"
+
+#: adventures/models.py:224
+msgid "Mark as complete"
+msgstr "Marcar como hecho"
+
+#: adventures/models.py:233 adventures/models.py:270
+msgid "order"
+msgstr "orden"
+
+#: adventures/models.py:235
+msgid "latitude"
+msgstr "latitud"
+
+#: adventures/models.py:236
+msgid "longitude"
+msgstr "longitud"
+
+#: adventures/models.py:240
+msgid "type of quest"
+msgstr "tipo de reto"
+
+#: adventures/models.py:243
+msgid "quest"
+msgstr "reto"
+
+#: adventures/models.py:245
+msgid "quest image"
+msgstr "imagen del reto"
+
+#: adventures/models.py:248
+msgid "accepted answers"
+msgstr "respuestas aceptadas"
+
+#: adventures/models.py:254 adventures/models.py:268
+msgid "waypoint"
+msgstr "punto"
+
+#: adventures/models.py:255
+msgid "waypoints"
+msgstr "puntos"
+
+#: adventures/models.py:271
+msgid "text"
+msgstr "texto"
+
+#: adventures/models.py:273
+msgid "correct"
+msgstr "correcta"
+
+#: adventures/models.py:279
+msgid "option"
+msgstr "opción"
+
+#: adventures/models.py:280
+msgid "options"
+msgstr "opciones"
+
 #: templates/adventure_edit.html:4 templates/adventure_edit.html:11
-#: templates/adventure_edit.html:140 templates/my_adventures.html:17
+#: templates/adventure_edit.html:124 templates/my_adventures.html:17
 msgid "Create adventure"
 msgstr "Crear aventura"
 
@@ -242,94 +330,85 @@ msgstr "Crear aventura"
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
-#: templates/adventure_edit.html:16 templates/settings.html:12
+#: templates/adventure_edit.html:15 templates/waypoint_edit.html:17
+#: templates/waypoints.html:4 templates/waypoints.html:19
+msgid "Waypoints"
+msgstr "Puntos"
+
+#: templates/adventure_edit.html:22 templates/settings.html:12
+#: templates/waypoint_edit.html:40
 msgid "Name"
 msgstr "Nombre"
 
-#: templates/adventure_edit.html:20
+#: templates/adventure_edit.html:26
 msgid "Enter a name for the adventure."
 msgstr "Escribe un nombre para la aventura."
 
-#: templates/adventure_edit.html:24
+#: templates/adventure_edit.html:30 templates/waypoint_edit.html:48
 msgid "Description"
 msgstr "Descripción"
 
-#: templates/adventure_edit.html:30
+#: templates/adventure_edit.html:36 templates/waypoint_edit.html:54
 msgid "Image"
 msgstr "Imagen"
 
-#: templates/adventure_edit.html:43
-msgid "Add an image"
-msgstr "Añadir una imagen"
-
-#: templates/adventure_edit.html:44
-msgid "Change image"
-msgstr "Cambiar imagen"
-
-#: templates/adventure_edit.html:51
-msgid "Remove the image"
-msgstr "Quitar la imagen"
-
-#: templates/adventure_edit.html:57
+#: templates/adventure_edit.html:41
 msgid "Visibility"
 msgstr "Visibilidad"
 
-#: templates/adventure_edit.html:67
+#: templates/adventure_edit.html:51
 msgid "Public: anyone can see it. Private: only the people you invite."
 msgstr ""
 "Pública: cualquiera puede verla. Privada: solo las personas que invites."
 
-#: templates/adventure_edit.html:71 templates/includes/adventure_list.html:19
+#: templates/adventure_edit.html:55 templates/includes/adventure_list.html:19
 msgid "Estimated time"
 msgstr "Tiempo estimado"
 
-#: templates/adventure_edit.html:81
+#: templates/adventure_edit.html:65
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:85 templates/includes/adventure_list.html:35
+#: templates/adventure_edit.html:69 templates/includes/adventure_list.html:35
 #: templates/includes/adventure_list.html:39
 msgid "Order of the points"
 msgstr "Orden de los puntos"
 
-#: templates/adventure_edit.html:94
+#: templates/adventure_edit.html:78
 msgid "Any order"
 msgstr "Cualquier orden"
 
-#: templates/adventure_edit.html:95
+#: templates/adventure_edit.html:79
 msgid "Players visit the points in the order they like."
 msgstr "Los jugadores visitan los puntos en el orden que quieran."
 
-#: templates/adventure_edit.html:106
+#: templates/adventure_edit.html:90
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: templates/adventure_edit.html:107
+#: templates/adventure_edit.html:91
 msgid "Players must reach the points in order: each one unlocks the next."
 msgstr ""
 "Los jugadores deben llegar a los puntos en orden: cada uno desbloquea el "
 "siguiente."
 
-#: templates/adventure_edit.html:113
+#: templates/adventure_edit.html:97
 msgid "Distance to unlock a point"
 msgstr "Distancia para desbloquear un punto"
 
-#: templates/adventure_edit.html:123
+#: templates/adventure_edit.html:107
 msgid "How close players must be to a point to unlock it."
 msgstr ""
 "A qué distancia de un punto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:127 templates/includes/adventure_list.html:46
+#: templates/adventure_edit.html:111 templates/includes/adventure_list.html:46
 msgid "Tags"
 msgstr "Etiquetas"
 
-#: templates/adventure_edit.html:140 templates/settings.html:30
+#: templates/adventure_edit.html:124 templates/settings.html:30
+#: templates/waypoint_edit.html:122
 msgid "Save changes"
 msgstr "Guardar cambios"
-
-#: templates/adventure_edit.html:141 templates/settings.html:31
-msgid "Changes saved."
-msgstr "Cambios guardados."
 
 #: templates/adventures.html:4
 msgid "Adventures"
@@ -402,6 +481,35 @@ msgctxt "adventure card"
 msgid "Any order"
 msgstr "Sin orden"
 
+#: templates/includes/image_picker.html:24
+msgid "Add an image"
+msgstr "Añadir una imagen"
+
+#: templates/includes/image_picker.html:25
+msgid "Change image"
+msgstr "Cambiar imagen"
+
+#: templates/includes/image_picker.html:33
+msgid "Remove the image"
+msgstr "Quitar la imagen"
+
+#: templates/includes/option_form.html:9
+msgid "Option image"
+msgstr "Imagen de la opción"
+
+#: templates/includes/option_form.html:13
+msgid "Option text"
+msgstr "Texto de la opción"
+
+#: templates/includes/option_form.html:19
+msgid "Correct answer"
+msgstr "Respuesta correcta"
+
+#: templates/includes/option_form.html:22
+#: templates/includes/option_form.html:25
+msgid "Remove option"
+msgstr "Quitar la opción"
+
 #: templates/manifest.webmanifest:4
 msgid "Create and play geo-positioned adventures."
 msgstr "Crea y juega aventuras geolocalizadas."
@@ -449,6 +557,138 @@ msgstr "Escribe tu nombre."
 #: templates/settings.html:19
 msgid "Language"
 msgstr "Idioma"
+
+#: templates/settings.html:31
+msgid "Changes saved."
+msgstr "Cambios guardados."
+
+#: templates/waypoint_edit.html:4 templates/waypoint_edit.html:21
+#: templates/waypoint_edit.html:122 templates/waypoints.html:86
+msgid "Add waypoint"
+msgstr "Añadir punto"
+
+#: templates/waypoint_edit.html:21
+msgid "Edit waypoint"
+msgstr "Editar punto"
+
+#: templates/waypoint_edit.html:28
+msgid "Position"
+msgstr "Posición"
+
+#: templates/waypoint_edit.html:35
+msgid "Tap the map to place the waypoint. Drag the pin to adjust it."
+msgstr "Toca el mapa para colocar el punto. Arrastra el marcador para ajustarlo."
+
+#: templates/waypoint_edit.html:36
+msgid "Tap the map to place the waypoint."
+msgstr "Toca el mapa para colocar el punto."
+
+#: templates/waypoint_edit.html:44
+msgid "Enter a name for the waypoint."
+msgstr "Escribe un nombre para el punto."
+
+#: templates/waypoint_edit.html:59
+msgid "Quest"
+msgstr "Reto"
+
+#: templates/waypoint_edit.html:60
+msgid "What players do when they reach the waypoint."
+msgstr "Lo que hacen los jugadores al llegar al punto."
+
+#: templates/waypoint_edit.html:63
+msgid "Type of quest"
+msgstr "Tipo de reto"
+
+#: templates/waypoint_edit.html:77
+msgid "Question"
+msgstr "Pregunta"
+
+#: templates/waypoint_edit.html:78
+msgid "Task"
+msgstr "Tarea"
+
+#: templates/waypoint_edit.html:83
+msgid "For example: find the oldest tree in the square and touch its bark."
+msgstr "Por ejemplo: encuentra el árbol más viejo de la plaza y toca su corteza."
+
+#: templates/waypoint_edit.html:88
+msgid "Accepted answers"
+msgstr "Respuestas aceptadas"
+
+#: templates/waypoint_edit.html:92
+msgid "One per line. Capital letters, accents and extra spaces don't matter."
+msgstr "Una por línea. No importan las mayúsculas, las tildes ni los espacios de más."
+
+#: templates/waypoint_edit.html:97
+msgid "Options"
+msgstr "Opciones"
+
+#: templates/waypoint_edit.html:98
+msgid "Each option needs a text, an image or both. Mark the correct one."
+msgstr "Cada opción necesita un texto, una imagen o ambos. Marca la correcta."
+
+#: templates/waypoint_edit.html:111
+msgid "Add option"
+msgstr "Añadir opción"
+
+#: templates/waypoint_edit.html:116
+msgid "Quest image"
+msgstr "Imagen del reto"
+
+#: templates/waypoint_edit.html:128
+msgid "Delete this waypoint? Its quest and images are deleted too."
+msgstr "¿Borrar este punto? También se borran su reto y sus imágenes."
+
+#: templates/waypoint_edit.html:131
+msgid "Delete waypoint"
+msgstr "Borrar punto"
+
+#: templates/waypoints.html:20
+msgid "Adventure saved."
+msgstr "Aventura guardada."
+
+#: templates/waypoints.html:23
+msgid "Map of the waypoints"
+msgstr "Mapa de los puntos"
+
+#: templates/waypoints.html:28
+msgid "Drag a waypoint by its handle to change the order."
+msgstr "Arrastra un punto por su asa para cambiar el orden."
+
+#: templates/waypoints.html:40
+msgid "Waypoint"
+msgstr "Punto"
+
+#: templates/waypoints.html:46
+#, python-format
+msgid "Multiple choice, %(counter)s option"
+msgid_plural "Multiple choice, %(counter)s options"
+msgstr[0] "Opción múltiple, %(counter)s opción"
+msgstr[1] "Opción múltiple, %(counter)s opciones"
+msgstr[2] "Opción múltiple, %(counter)s opciones"
+
+#: templates/waypoints.html:58
+#, python-format
+msgid "Move %(name)s"
+msgstr "Mover %(name)s"
+
+#: templates/waypoints.html:70
+msgid "Use the up and down arrow keys to move it."
+msgstr "Usa las flechas arriba y abajo para moverlo."
+
+#: templates/waypoints.html:72
+msgid "Order saved."
+msgstr "Orden guardado."
+
+#: templates/waypoints.html:73
+msgid "The order could not be saved. Reload the page and try again."
+msgstr "No se pudo guardar el orden. Recarga la página y vuelve a intentarlo."
+
+#: templates/waypoints.html:80
+msgid ""
+"No waypoints yet. Add the places players will walk to, each with a quest to "
+"solve there."
+msgstr "Todavía no hay puntos. Añade los lugares a los que caminarán los jugadores, cada uno con un reto que resolver allí."
 
 #~ msgid "31–45 min"
 #~ msgstr "31–45 min"

@@ -744,6 +744,594 @@ a.segmented__option {
   background: var(--mist);
 }
 
+/* Buttons and links that lead back or to a related page */
+
+.button svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A quieter button, for actions beside the main one. */
+.button--secondary {
+  color: var(--forest);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--forest) 35%, transparent);
+}
+
+.button--secondary:active {
+  background: var(--mist);
+}
+
+.button--danger {
+  color: #b3360b;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #b3360b 45%, transparent);
+}
+
+.button--danger:active {
+  background: color-mix(in srgb, #b3360b 10%, #fff);
+}
+
+.page-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  text-decoration: none;
+}
+
+/* Back to the parent page, above the title. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin: -0.75rem 0 0.25rem -0.35rem;
+  padding-right: 0.5rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.back-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.back-link svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Waypoints */
+
+/* The numbered pin: the logo's orange pin with the waypoint's number. The same pin marks
+   the waypoint on the maps, on its card and on its form. Sized in px: on the maps its
+   tip must match the marker's anchor (map-pins.js). */
+.pin {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pin);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--night) 40%, transparent);
+  transform: rotate(-45deg);
+}
+
+.pin__number {
+  position: relative;
+  padding-top: 0.12em;
+  font: 800 15px/1 var(--font);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* Other waypoints, shown as context on the position picker: smaller and muted. Scaled
+   from the tip, so it stays on its position. */
+.pin-marker--other .pin {
+  transform: scale(0.8);
+  transform-origin: 18px 43px;
+}
+
+.pin-marker--other .pin::before {
+  background: color-mix(in srgb, var(--night) 70%, #fff);
+}
+
+/* A small map inside a page, framed as a card. Its own stacking context keeps Leaflet's
+   panes and controls under the sticky save bar. */
+.mini-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: clamp(14rem, 38svh, 22rem);
+  border-radius: 1rem;
+  background: #dfe7e4;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--night) 12%, transparent);
+  font-family: var(--font);
+}
+
+.mini-map--picker.leaflet-grab {
+  cursor: crosshair;
+}
+
+.mini-map[data-invalid] {
+  box-shadow: 0 0 0 2px var(--pin);
+}
+
+/* In sequential adventures, the logo's dashed trail joins the pins in order. */
+.mini-map .waypoint-trail {
+  fill: none;
+  stroke: var(--night);
+  stroke-opacity: 0.75;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.page .list-help {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.waypoint-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Waypoint cards: pin (on the photo, if any), name and quest, and the drag handle on
+   the right. The whole card links to the waypoint's form, except the handle. */
+.waypoint-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 0.25rem 0.6rem 0.6rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--night) 8%, transparent),
+    0 0.6rem 1.25rem -0.8rem color-mix(in srgb, var(--night) 40%, transparent);
+}
+
+.waypoint-card:has(a:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.waypoint-card:has(a:active) {
+  background: color-mix(in srgb, var(--mist) 60%, #fff);
+}
+
+.waypoint-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.7rem;
+  background: var(--mist);
+}
+
+.waypoint-card__media img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* Without a photo the pin stands in the middle; its tip makes it look low, so it is
+   raised a little. */
+.waypoint-card__media > .pin {
+  margin-top: -0.4rem;
+}
+
+.waypoint-card__media--photo > .pin {
+  position: absolute;
+  top: -0.3rem;
+  left: -0.3rem;
+  margin: 0;
+  transform: scale(0.8);
+  transform-origin: top left;
+}
+
+.waypoint-card__main {
+  min-width: 0;
+}
+
+.waypoint-card__name {
+  display: -webkit-box;
+  margin: 0 0 0.3rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.waypoint-card__name a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.waypoint-card__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.page .waypoint-card__quest {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.waypoint-card__quest svg {
+  flex: none;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waypoint-card__quest svg .filled {
+  fill: var(--forest);
+}
+
+/* Above the card's link, so dragging never opens the waypoint. */
+.waypoint-card__handle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.waypoint-card__handle:active {
+  cursor: grabbing;
+  background: var(--mist);
+}
+
+.waypoint-card__handle svg {
+  fill: currentColor;
+}
+
+.waypoint-card--chosen {
+  box-shadow: 0 0.9rem 2rem -0.6rem color-mix(in srgb, var(--night) 55%, transparent);
+}
+
+/* Where the dragged card will land. */
+.waypoint-card--ghost {
+  opacity: 0.45;
+  outline: 2px dashed var(--forest);
+  outline-offset: -2px;
+}
+
+/* The card of the pin just tapped on the map. */
+.waypoint-card--found {
+  animation: card-found 1.6s ease-out;
+}
+
+@keyframes card-found {
+  from {
+    box-shadow: 0 0 0 4px var(--pin);
+  }
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+.page .order-status {
+  min-height: 1.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.page .order-status--error {
+  color: #b3360b;
+}
+
+/* No waypoints yet: the dashed trail waiting for its first pin. */
+.empty-trail {
+  margin-top: 1.25rem;
+}
+
+.empty-trail svg {
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.empty-trail path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--forest) 55%, transparent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 10;
+}
+
+.empty-trail circle {
+  fill: var(--pin);
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.page .empty-trail p {
+  margin: 0;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+/* Waypoint form */
+
+/* The pin's tip hangs below the title's line. */
+.page .waypoint-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.form-section h2 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.page .form-section__intro {
+  margin: -1.25rem 0 0;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+/* Three types of quest: labels may wrap onto two lines on narrow phones. */
+.segmented--wrap .segmented__option {
+  padding: 0.45rem 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Parts of the quest that depend on its type, shown and hidden by the chosen type. */
+.waypoint-form .when-free,
+.waypoint-form .when-choice,
+.waypoint-form .when-task {
+  display: none;
+}
+
+.waypoint-form:has([name="quest_type"][value="free"]:checked) .when-free,
+.waypoint-form:has([name="quest_type"][value="choice"]:checked) .when-choice,
+.waypoint-form:has([name="quest_type"][value="complete"]:checked) .when-task {
+  display: revert;
+}
+
+.waypoint-form:has([name="quest_type"][value="complete"]:checked) .when-question {
+  display: none;
+}
+
+.page .options-help {
+  margin: 0 0 0.25rem;
+}
+
+.page .options-error {
+  margin: 0.5rem 0 0;
+}
+
+.option-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An option: its image on the left, the text and "correct answer" beside it, and the
+   remove button on the right. The correct option is outlined in forest green. */
+.option {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  grid-template-areas:
+    "image text remove"
+    "image correct correct"
+    "error error error";
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  padding: 0.6rem 0.4rem 0.6rem 0.6rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.option:has(.option__correct input:checked) {
+  background: color-mix(in srgb, var(--forest) 6%, #fff);
+  box-shadow: inset 0 0 0 2px var(--forest);
+}
+
+.option:has(.option__remove input:checked) {
+  display: none;
+}
+
+.option > .image-picker {
+  grid-area: image;
+}
+
+.option__text {
+  grid-area: text;
+  min-height: 2.75rem;
+  padding-block: 0.4rem;
+}
+
+.image-picker--small {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+}
+
+.image-picker--small .image-picker__action {
+  min-height: 0;
+  padding: 0.5rem;
+}
+
+.image-picker--small:has(.image-picker__preview:not([hidden])) .image-picker__action {
+  margin: 0.25rem;
+  padding: 0.2rem;
+}
+
+.image-picker--small:has(.image-picker__preview:not([hidden])) svg {
+  width: 16px;
+  height: 16px;
+}
+
+.option__correct {
+  position: relative;
+  grid-area: correct;
+  justify-self: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option__correct input,
+.option__remove input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option__correct span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.option__correct svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.35;
+}
+
+.option__correct input:checked + span {
+  color: #fff;
+  background: var(--forest);
+  box-shadow: none;
+}
+
+.option__correct input:checked + span svg {
+  opacity: 1;
+}
+
+.option__correct input:focus-visible + span,
+.option__remove:has(input:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.option__remove {
+  position: relative;
+  grid-area: remove;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option__remove:active {
+  background: var(--mist);
+}
+
+.option__remove svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.page .option__error {
+  grid-area: error;
+  margin: 0;
+}
+
+.add-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.delete-form {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
 /* Full-screen pages: exactly one screen tall, the page itself never scrolls.
    dvh follows the browser's toolbars as they show and hide on phones. */
 
@@ -782,7 +1370,8 @@ body.full-screen {
 }
 
 /* Larger zoom buttons for thumbs. */
-.map.leaflet-touch .leaflet-bar a {
+.map.leaflet-touch .leaflet-bar a,
+.mini-map.leaflet-touch .leaflet-bar a {
   width: 2.75rem;
   height: 2.75rem;
   line-height: 2.75rem;

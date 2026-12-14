@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% if waypoint.pk %}{{ waypoint.name }}{% else %}{% translate "Add waypoint" %}{% endif %} · GeoAdventures{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/map-pins.js' %}" defer></script>
+  <script src="{% static 'js/image-picker.js' %}" defer></script>
+  <script src="{% static 'js/waypoint-edit.js' %}" defer></script>
+{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'waypoints' adventure.pk %}">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+  <span>{% translate "Waypoints" %}</span>
+</a>
+<h1 class="waypoint-title">
+  <span class="pin" aria-hidden="true"><span class="pin__number">{{ number }}</span></span>
+  {% if waypoint.pk %}{% translate "Edit waypoint" %}{% else %}{% translate "Add waypoint" %}{% endif %}
+</h1>
+
+<form class="settings waypoint-form" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+
+  <div class="field">
+    <span class="field__label" id="position-label">{% translate "Position" %}</span>
+    <div class="mini-map mini-map--picker" id="position-map" role="region" aria-labelledby="position-label"
+         aria-describedby="position-help{% if form.lat.errors or form.lng.errors %} position-error{% endif %}"
+         {% if form.lat.errors or form.lng.errors %}data-invalid{% endif %}></div>
+    {{ map_data|json_script:"map-data" }}
+    <input type="hidden" name="{{ form.lat.html_name }}" id="id_lat" value="{{ form.lat.value|default_if_none:''|stringformat:'s' }}">
+    <input type="hidden" name="{{ form.lng.html_name }}" id="id_lng" value="{{ form.lng.value|default_if_none:''|stringformat:'s' }}">
+    <p class="field__help" id="position-help">{% translate "Tap the map to place the waypoint. Drag the pin to adjust it." %}</p>
+    {% if form.lat.errors or form.lng.errors %}<p class="field__error" id="position-error">{% translate "Tap the map to place the waypoint." %}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="id_name">{% translate "Name" %}</label>
+    <input class="field__input" type="text" name="{{ form.name.html_name }}" id="id_name"
+           value="{{ form.name.value|default:'' }}" maxlength="120" autocomplete="off" required
+           {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+    {% if form.name.errors %}<p class="field__error" id="name-error">{% translate "Enter a name for the waypoint." %}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="id_description">{% translate "Description" %}</label>
+    <textarea class="field__input field__input--area" name="{{ form.description.html_name }}"
+              id="id_description" rows="4">{{ form.description.value|default:'' }}</textarea>
+  </div>
+
+  <div class="field">
+    <span class="field__label" id="image-label">{% translate "Image" %}</span>
+    {% include "includes/image_picker.html" with field=form.image image=form.initial.image label_id="image-label" clearable=True %}
+  </div>
+
+  <section class="form-section" aria-labelledby="quest-heading">
+    <h2 id="quest-heading">{% translate "Quest" %}</h2>
+    <p class="form-section__intro">{% translate "What players do when they reach the waypoint." %}</p>
+
+    <fieldset class="field">
+      <legend class="field__label">{% translate "Type of quest" %}</legend>
+      <div class="segmented segmented--wrap">
+        {% for choice in form.quest_type %}
+        <label class="segmented__option">
+          <input type="radio" name="{{ choice.data.name }}" value="{{ choice.data.value }}"
+                 {% if choice.data.selected %}checked{% endif %}>
+          <span>{{ choice.choice_label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="field__label" for="id_quest_text">
+        <span class="when-question">{% translate "Question" %}</span>
+        <span class="when-task">{% translate "Task" %}</span>
+      </label>
+      <textarea class="field__input field__input--area" name="{{ form.quest_text.html_name }}"
+                id="id_quest_text" rows="3"
+                {% if form.quest_text.errors %}aria-invalid="true" aria-describedby="quest-text-error"{% endif %}>{{ form.quest_text.value|default:'' }}</textarea>
+      <p class="field__help when-task">{% translate "For example: find the oldest tree in the square and touch its bark." %}</p>
+      {% if form.quest_text.errors %}<p class="field__error" id="quest-text-error">{{ form.quest_text.errors.0 }}</p>{% endif %}
+    </div>
+
+    <div class="field when-free">
+      <label class="field__label" for="id_accepted_answers">{% translate "Accepted answers" %}</label>
+      <textarea class="field__input field__input--area" name="{{ form.accepted_answers.html_name }}"
+                id="id_accepted_answers" rows="3" aria-describedby="answers-help{% if form.accepted_answers.errors %} answers-error{% endif %}"
+                {% if form.accepted_answers.errors %}aria-invalid="true"{% endif %}>{{ form.accepted_answers.value|default:'' }}</textarea>
+      <p class="field__help" id="answers-help">{% translate "One per line. Capital letters, accents and extra spaces don't matter." %}</p>
+      {% if form.accepted_answers.errors %}<p class="field__error" id="answers-error">{{ form.accepted_answers.errors.0 }}</p>{% endif %}
+    </div>
+
+    <fieldset class="field when-choice">
+      <legend class="field__label">{% translate "Options" %}</legend>
+      <p class="field__help options-help">{% translate "Each option needs a text, an image or both. Mark the correct one." %}</p>
+      {{ options.management_form }}
+      {% if options.non_form_errors %}<p class="field__error options-error">{{ options.non_form_errors.0 }}</p>{% endif %}
+      <ol class="option-list" id="option-list">
+        {% for option_form in options %}
+          {% include "includes/option_form.html" with form=option_form correct=options.correct %}
+        {% endfor %}
+      </ol>
+      <template id="option-template">
+        {% include "includes/option_form.html" with form=options.empty_form %}
+      </template>
+      <button class="button button--secondary add-option" type="button" id="add-option">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        {% translate "Add option" %}
+      </button>
+    </fieldset>
+
+    <div class="field">
+      <span class="field__label" id="quest-image-label">{% translate "Quest image" %}</span>
+      {% include "includes/image_picker.html" with field=form.quest_image image=form.initial.quest_image label_id="quest-image-label" clearable=True %}
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button class="button" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add waypoint" %}{% endif %}</button>
+  </div>
+</form>
+
+{% if waypoint.pk %}
+<form class="delete-form" method="post" action="{% url 'waypoint-delete' adventure.pk waypoint.pk %}"
+      data-confirm="{% translate 'Delete this waypoint? Its quest and images are deleted too.' %}"
+      onsubmit="return confirm(this.dataset.confirm)">
+  {% csrf_token %}
+  <button class="button button--danger" type="submit">{% translate "Delete waypoint" %}</button>
+</form>
+{% endif %}
+{% endblock %}

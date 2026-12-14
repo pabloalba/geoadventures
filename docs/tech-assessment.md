@@ -107,20 +107,24 @@ Adventure
   unlock_distance_m int    10 | 50 | 100 | 1000 | 0 (any distance), default 50
   created_at, updated_at
 
-Point
+Waypoint
   adventure     → Adventure
-  order         int        (unique per adventure)
+  order         int        (not unique: reordering rewrites them all)
+  name
   lat, lng      float
-  radius_m      int        default 30
-  clue          text       shown on the map before arriving
-  question      text
-  kind          "choice" | "text"
-  accepted_answers text    one per line, kind=text only
+  description
+  image         optional, same rules as the adventure's
+  quest_type    "free" | "choice" | "complete"
+  quest_text    text       the question (free, choice; required) or the task (complete)
+  quest_image   optional
+  accepted_answers text    one per line, quest_type=free only
 
-Choice
-  point         → Point
-  text
-  is_correct    bool
+Option                     multiple choice only
+  waypoint      → Waypoint
+  order         int
+  text          optional, but an option needs a text or an image
+  image         optional
+  is_correct    bool       exactly one per waypoint
 
 Playthrough
   user          → User
@@ -130,7 +134,7 @@ Playthrough
 
 Attempt
   playthrough   → Playthrough
-  point         → Point
+  waypoint      → Waypoint
   given         text
   is_correct    bool
   created_at

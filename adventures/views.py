@@ -1,16 +1,21 @@
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.views.decorators.http import require_POST
 
-from .forms import AdventureForm
-from .models import TAG_ICONS, Adventure
+from .forms import AdventureForm, WaypointForm, option_formset
+from .models import TAG_ICONS, Adventure, Waypoint
 
 
 @login_required
 def my_adventures(request):
     tab = "created" if request.GET.get("tab") == "created" else "played"
     if tab == "created":
-        adventures = request.user.adventures.order_by("-updated_at")
+        adventures = request.user.adventures.order_by("-updated_at").prefetch_related(
+            "waypoints"
+        )
     else:
         # Nothing can be played yet.
         adventures = Adventure.objects.none()
@@ -29,7 +34,7 @@ def adventure_edit(request, pk=None):
         form = AdventureForm(request.POST, request.FILES, instance=adventure)
         if form.is_valid():
             adventure = form.save()
-            return redirect(reverse("adventure-edit", args=[adventure.pk]) + "?saved=1")
+            return redirect(reverse("waypoints", args=[adventure.pk]) + "?saved=1")
     else:
         form = AdventureForm(instance=adventure)
 
@@ -45,6 +50,118 @@ def adventure_edit(request, pk=None):
             "adventure": adventure,
             "tags": tags,
             "selected_tags": form["tags"].value() or [],
+        },
+    )
+
+
+def own_adventure(request, pk):
+    return get_object_or_404(Adventure, pk=pk, created_by=request.user)
+
+
+def marker(waypoint, number):
+    return {"id": waypoint.pk, "lat": waypoint.lat, "lng": waypoint.lng, "number": number}
+
+
+@login_required
+def waypoints(request, pk):
+    adventure = own_adventure(request, pk)
+    waypoints = adventure.waypoints.prefetch_related("options")
+    return render(
+        request,
+        "waypoints.html",
+        {
+            "adventure": adventure,
+            "waypoints": waypoints,
+            "markers": [marker(w, n) for n, w in enumerate(waypoints, 1)],
             "saved": "saved" in request.GET,
         },
     )
+
+
+@login_required
+@require_POST
+def waypoint_order(request, pk):
+    """Stores a new order of the adventure's waypoints: every waypoint id, in order."""
+    adventure = own_adventure(request, pk)
+    ids = request.POST.getlist("ids")
+    waypoints = {str(w.pk): w for w in adventure.waypoints.all()}
+    if sorted(ids) != sorted(waypoints):
+        return HttpResponseBadRequest()
+    for order, waypoint_id in enumerate(ids):
+        waypoints[waypoint_id].order = order
+    Waypoint.objects.bulk_update(waypoints.values(), ["order"])
+    return HttpResponse(status=204)
+
+
+@login_required
+def waypoint_edit(request, pk, waypoint_pk=None):
+    """Create a waypoint (without waypoint_pk) or edit one, with its quest's options."""
+    adventure = own_adventure(request, pk)
+    others = list(adventure.waypoints.all())
+    if waypoint_pk is None:
+        waypoint = Waypoint(adventure=adventure)
+        number = len(others) + 1
+    else:
+        waypoint = get_object_or_404(Waypoint, pk=waypoint_pk, adventure=adventure)
+        number = others.index(waypoint) + 1
+    # A quest without options starts with two empty ones.
+    OptionFormSet = option_formset(extra=0 if waypoint.pk and waypoint.options.exists() else 2)
+
+    if request.method == "POST":
+        form = WaypointForm(request.POST, request.FILES, instance=waypoint)
+        options = OptionFormSet(request.POST, request.FILES, instance=waypoint, prefix="options")
+        is_choice = form.data.get("quest_type") == Waypoint.QuestType.CHOICE
+        # Options only matter (and are only checked) in multiple choice quests.
+        if form.is_valid() and (not is_choice or options.is_valid()):
+            with transaction.atomic():
+                save_waypoint(form, options if is_choice else None)
+            return redirect("waypoints", adventure.pk)
+    else:
+        form = WaypointForm(instance=waypoint)
+        options = OptionFormSet(instance=waypoint, prefix="options")
+
+    return render(
+        request,
+        "waypoint_edit.html",
+        {
+            "adventure": adventure,
+            "waypoint": waypoint,
+            "number": number,
+            "form": form,
+            "options": options,
+            "map_data": {
+                "number": number,
+                "others": [marker(w, n) for n, w in enumerate(others, 1) if w != waypoint],
+            },
+        },
+    )
+
+
+def save_waypoint(form, options):
+    """Saves the waypoint and, for a multiple choice quest, its options (options is None
+    for other quests: their options are deleted)."""
+    waypoint = form.save(commit=False)
+    if waypoint.pk is None:
+        last = waypoint.adventure.waypoints.order_by("-order").first()
+        waypoint.order = last.order + 1 if last else 0
+    waypoint.save()
+    if options is None:
+        waypoint.options.all().delete()
+        return
+    for option_form in options.deleted_forms:
+        if option_form.instance.pk:
+            option_form.instance.delete()
+    for order, option_form in enumerate(options.kept_forms()):
+        option = option_form.save(commit=False)
+        option.waypoint = waypoint
+        option.order = order
+        option.is_correct = option_form.prefix == options.correct
+        option.save()
+
+
+@login_required
+@require_POST
+def waypoint_delete(request, pk, waypoint_pk):
+    adventure = own_adventure(request, pk)
+    get_object_or_404(Waypoint, pk=waypoint_pk, adventure=adventure).delete()
+    return redirect("waypoints", adventure.pk)

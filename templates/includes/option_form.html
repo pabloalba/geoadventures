@@ -1,0 +1,28 @@
+{% load i18n %}
+{% comment %}
+One option of a multiple choice quest, in the options formset.
+  form: the option's form (or the formset's empty form, the template for new ones).
+  correct: prefix of the correct option's form.
+{% endcomment %}
+<li class="option">
+  {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  <span class="visually-hidden" id="{{ form.prefix }}-image-label">{% translate "Option image" %}</span>
+  {% include "includes/image_picker.html" with field=form.image image=form.initial.image label_id=form.prefix|add:"-image-label" small=True %}
+  <input class="field__input option__text" type="text" name="{{ form.text.html_name }}"
+         value="{{ form.text.value|default:'' }}" maxlength="200" autocomplete="off"
+         placeholder="{% translate 'Option text' %}" aria-label="{% translate 'Option text' %}"
+         {% if form.non_field_errors %}aria-invalid="true" aria-describedby="{{ form.prefix }}-error"{% endif %}>
+  <label class="option__correct">
+    <input type="radio" name="correct" value="{{ form.prefix }}"{% if correct == form.prefix %} checked{% endif %}>
+    <span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9.5"/></svg>
+      {% translate "Correct answer" %}
+    </span>
+  </label>
+  <label class="option__remove" title="{% translate 'Remove option' %}">
+    <input type="checkbox" name="{{ form.DELETE.html_name }}"{% if form.DELETE.value %} checked{% endif %}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+    <span class="visually-hidden">{% translate "Remove option" %}</span>
+  </label>
+  {% if form.non_field_errors %}<p class="field__error option__error" id="{{ form.prefix }}-error">{{ form.non_field_errors.0 }}</p>{% endif %}
+</li>

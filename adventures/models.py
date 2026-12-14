@@ -1,4 +1,5 @@
 from io import BytesIO
+from math import asin, cos, radians, sin, sqrt
 from pathlib import PurePosixPath
 from uuid import uuid4
 
@@ -6,7 +7,6 @@ from django.conf import settings
 from django.core.files.base import ContentFile
 from django.db import models, transaction
 from django.db.models.signals import post_delete, pre_save
-from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
 from PIL import Image, ImageOps
 
@@ -49,7 +49,8 @@ TAG_LABELS = {slug: label for slug, _icon, label in TAGS}
 TAG_CHOICES = [(slug, label) for slug, _icon, label in TAGS]
 
 
-def adventure_image_path(adventure, filename):
+def adventure_image_path(instance, filename):
+    # Used by every image of the app (adventures, waypoints, options).
     # A random name: uploads never collide and the user's file name is not published.
     # Always .jpg: every stored image is a JPEG (see process_image).
     return f"adventures/{uuid4().hex}.jpg"
@@ -64,7 +65,7 @@ def thumbnail_name(image_name):
 # Longest side of stored images; static/js/image-picker.js shrinks photos to the same size
 # before uploading them.
 IMAGE_MAX_SIDE = 1600
-# Square, the size of the adventure cards' photo (96 CSS px) on 3x phone screens.
+# Square, the size of the cards' photo (96 CSS px) on 3x phone screens.
 THUMBNAIL_SIDE = 288
 
 
@@ -99,7 +100,45 @@ def process_image(image_file):
     return converted, to_jpeg(thumbnail, quality=80)
 
 
-class Adventure(models.Model):
+class ImagesModel(models.Model):
+    """A model whose image fields (named in image_fields) are processed on upload: each
+    image is stored as a JPEG (see process_image) with a square thumbnail beside it.
+    Replaced, removed or deleted images are deleted from disk (see the signals below)."""
+
+    image_fields = ()
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        # A new upload (not stored yet) is replaced by its converted JPEG, if it needed
+        # one. The thumbnail is named after the image, whose final name is known only once
+        # it is stored.
+        thumbnails = {}
+        for name in self.image_fields:
+            image = getattr(self, name)
+            if image and not image._committed:
+                converted, thumbnails[name] = process_image(image)
+                if converted:
+                    setattr(self, name, ContentFile(converted, name="image"))
+        super().save(*args, **kwargs)
+        for name, thumbnail in thumbnails.items():
+            image = getattr(self, name)
+            image.storage.save(thumbnail_name(image.name), ContentFile(thumbnail))
+
+    @property
+    def thumbnail_url(self):
+        return self.image.storage.url(thumbnail_name(self.image.name)) if self.image else ""
+
+
+def distance_m(a, b):
+    """Great-circle distance between two waypoints, in metres (haversine)."""
+    lat1, lng1, lat2, lng2 = map(radians, (a.lat, a.lng, b.lat, b.lng))
+    h = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lng2 - lng1) / 2) ** 2
+    return 2 * 6_371_000 * asin(sqrt(h))
+
+
+class Adventure(ImagesModel):
     class Visibility(models.TextChoices):
         PUBLIC = "public", _("Public")
         PRIVATE = "private", _("Private")
@@ -148,29 +187,14 @@ class Adventure(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    image_fields = ("image",)
+
     class Meta:
         verbose_name = _("adventure")
         verbose_name_plural = _("adventures")
 
     def __str__(self):
         return self.name
-
-    def save(self, *args, **kwargs):
-        # A new upload (not stored yet) is replaced by its converted JPEG, if it needed one.
-        # The thumbnail is named after the image, whose final name is known only once it
-        # is stored.
-        thumbnail = None
-        if self.image and not self.image._committed:
-            converted, thumbnail = process_image(self.image)
-            if converted:
-                self.image = ContentFile(converted, name="image")
-        super().save(*args, **kwargs)
-        if thumbnail:
-            self.image.storage.save(thumbnail_name(self.image.name), ContentFile(thumbnail))
-
-    @property
-    def thumbnail_url(self):
-        return self.image.storage.url(thumbnail_name(self.image.name)) if self.image else ""
 
     def tag_list(self):
         """The tags' icons and labels, in alphabetical order in the user's language."""
@@ -181,14 +205,88 @@ class Adventure(models.Model):
         ]
         return sorted(tags, key=lambda tag: str(tag["label"]).casefold())
 
-    # Placeholders until adventures have points.
-    distance_km = 0
-    point_count = 0
+    # Both read waypoints.all(), so a list of adventures can prefetch them.
+    @property
+    def point_count(self):
+        return len(self.waypoints.all())
+
+    @property
+    def distance_km(self):
+        """Length of the straight lines joining the waypoints in order."""
+        waypoints = list(self.waypoints.all())
+        return sum(distance_m(a, b) for a, b in zip(waypoints, waypoints[1:])) / 1000
 
 
-# Django never deletes a file by itself. These remove the image and its thumbnail when the
-# adventure stops using them, once the database change is committed, so a failed save
-# never loses a file.
+class Waypoint(ImagesModel):
+    class QuestType(models.TextChoices):
+        FREE = "free", _("Free response")
+        CHOICE = "choice", _("Multiple choice")
+        COMPLETE = "complete", _("Mark as complete")
+
+    adventure = models.ForeignKey(
+        Adventure,
+        on_delete=models.CASCADE,
+        related_name="waypoints",
+        verbose_name=_("adventure"),
+    )
+    # Not unique: reordering rewrites every waypoint's order at once.
+    order = models.PositiveIntegerField(_("order"), default=0)
+    name = models.CharField(_("name"), max_length=120)
+    lat = models.FloatField(_("latitude"))
+    lng = models.FloatField(_("longitude"))
+    description = models.TextField(_("description"), blank=True)
+    image = models.ImageField(_("image"), upload_to=adventure_image_path, blank=True)
+    quest_type = models.CharField(
+        _("type of quest"), max_length=10, choices=QuestType, default=QuestType.FREE
+    )
+    # The question (free response, multiple choice) or the task (mark as complete).
+    quest_text = models.TextField(_("quest"), blank=True)
+    quest_image = models.ImageField(
+        _("quest image"), upload_to=adventure_image_path, blank=True
+    )
+    # Free response only: one accepted answer per line.
+    accepted_answers = models.TextField(_("accepted answers"), blank=True)
+
+    image_fields = ("image", "quest_image")
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = _("waypoint")
+        verbose_name_plural = _("waypoints")
+
+    def __str__(self):
+        return self.name
+
+
+class Option(ImagesModel):
+    """An option of a multiple choice quest: a text, an image or both."""
+
+    waypoint = models.ForeignKey(
+        Waypoint,
+        on_delete=models.CASCADE,
+        related_name="options",
+        verbose_name=_("waypoint"),
+    )
+    order = models.PositiveIntegerField(_("order"), default=0)
+    text = models.CharField(_("text"), max_length=200, blank=True)
+    image = models.ImageField(_("image"), upload_to=adventure_image_path, blank=True)
+    is_correct = models.BooleanField(_("correct"), default=False)
+
+    image_fields = ("image",)
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = _("option")
+        verbose_name_plural = _("options")
+
+    def __str__(self):
+        return self.text or f"#{self.order + 1}"
+
+
+# Django never deletes a file by itself. These remove the images and their thumbnails when
+# a model stops using them, once the database change is committed, so a failed save never
+# loses a file. Deleting an adventure deletes its waypoints and options one by one, so
+# their images go too.
 
 
 def delete_image_on_commit(storage, name):
@@ -199,16 +297,23 @@ def delete_image_on_commit(storage, name):
     transaction.on_commit(delete)
 
 
-@receiver(pre_save, sender=Adventure)
-def delete_replaced_image(sender, instance, **kwargs):
+def delete_replaced_images(sender, instance, **kwargs):
     if instance.pk is None:
         return
-    old = sender.objects.filter(pk=instance.pk).values_list("image", flat=True).first()
-    if old and old != instance.image.name:
-        delete_image_on_commit(instance.image.storage, old)
+    old = sender.objects.filter(pk=instance.pk).values(*sender.image_fields).first() or {}
+    for name in sender.image_fields:
+        image = getattr(instance, name)
+        if old.get(name) and old[name] != image.name:
+            delete_image_on_commit(image.storage, old[name])
 
 
-@receiver(post_delete, sender=Adventure)
-def delete_image(sender, instance, **kwargs):
-    if instance.image:
-        delete_image_on_commit(instance.image.storage, instance.image.name)
+def delete_images(sender, instance, **kwargs):
+    for name in sender.image_fields:
+        image = getattr(instance, name)
+        if image:
+            delete_image_on_commit(image.storage, image.name)
+
+
+for model in (Adventure, Waypoint, Option):
+    pre_save.connect(delete_replaced_images, sender=model)
+    post_delete.connect(delete_images, sender=model)

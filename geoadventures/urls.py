@@ -6,7 +6,14 @@ from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
 from accounts.views import home, user_settings
-from adventures.views import adventure_edit, my_adventures
+from adventures.views import (
+    adventure_edit,
+    my_adventures,
+    waypoint_delete,
+    waypoint_edit,
+    waypoint_order,
+    waypoints,
+)
 
 urlpatterns = [
     path("", home, name="home"),
@@ -18,6 +25,19 @@ urlpatterns = [
     path("my-adventures/", my_adventures, name="my-adventures"),
     path("adventures/new/", adventure_edit, name="adventure-create"),
     path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),
+    path("adventures/<int:pk>/waypoints/", waypoints, name="waypoints"),
+    path("adventures/<int:pk>/waypoints/order/", waypoint_order, name="waypoint-order"),
+    path("adventures/<int:pk>/waypoints/new/", waypoint_edit, name="waypoint-create"),
+    path(
+        "adventures/<int:pk>/waypoints/<int:waypoint_pk>/edit/",
+        waypoint_edit,
+        name="waypoint-edit",
+    ),
+    path(
+        "adventures/<int:pk>/waypoints/<int:waypoint_pk>/delete/",
+        waypoint_delete,
+        name="waypoint-delete",
+    ),
     path("settings/", user_settings, name="settings"),
     path(
         "manifest.webmanifest",

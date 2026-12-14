@@ -639,8 +639,8 @@ a.segmented__option {
 .adventure-card {
   position: relative;
   display: grid;
-  grid-template-columns: 6rem 1fr;
-  gap: 0.75rem 0.9rem;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem 0.85rem;
   padding: 0.75rem;
   border-radius: 1rem;
   background: #fff;
@@ -659,8 +659,8 @@ a.segmented__option {
 }
 
 .adventure-card__image {
-  width: 6rem;
-  height: 6rem;
+  width: 5.5rem;
+  height: 5.5rem;
   border-radius: 0.7rem;
   object-fit: cover;
   background: var(--mist);
@@ -697,21 +697,23 @@ a.segmented__option {
   border-radius: inherit;
 }
 
+/* Always two by two: time and distance, then points and order. */
 .adventure-card__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0.25rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .adventure-card__facts li {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   white-space: nowrap;
 }
 

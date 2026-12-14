@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 10:44+0000\n"
+"POT-Creation-Date: 2026-12-14 10:59+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -213,23 +213,23 @@ msgstr "creada por"
 msgid "estimated time"
 msgstr "tiempo estimado"
 
-#: adventures/models.py:137
+#: adventures/models.py:140
 msgid "tags"
 msgstr "etiquetas"
 
-#: adventures/models.py:139
+#: adventures/models.py:142
 msgid "sequential"
 msgstr "secuencial"
 
-#: adventures/models.py:141
+#: adventures/models.py:144
 msgid "distance to unlock a point"
 msgstr "distancia para desbloquear un punto"
 
-#: adventures/models.py:149
+#: adventures/models.py:152
 msgid "adventure"
 msgstr "aventura"
 
-#: adventures/models.py:150
+#: adventures/models.py:153
 msgid "adventures"
 msgstr "aventuras"
 
@@ -287,7 +287,8 @@ msgstr "Tiempo estimado"
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:85
+#: templates/adventure_edit.html:85 templates/includes/adventure_list.html:35
+#: templates/includes/adventure_list.html:39
 msgid "Order of the points"
 msgstr "Orden de los puntos"
 
@@ -315,9 +316,10 @@ msgstr "Distancia para desbloquear un punto"
 
 #: templates/adventure_edit.html:123
 msgid "How close players must be to a point to unlock it."
-msgstr "A qué distancia de un punto deben estar los jugadores para desbloquearlo."
+msgstr ""
+"A qué distancia de un punto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:127 templates/includes/adventure_list.html:35
+#: templates/adventure_edit.html:127 templates/includes/adventure_list.html:46
 msgid "Tags"
 msgstr "Etiquetas"
 
@@ -389,6 +391,16 @@ msgstr "Distancia"
 #: templates/includes/adventure_list.html:29
 msgid "Points"
 msgstr "Puntos"
+
+#: templates/includes/adventure_list.html:36
+msgctxt "adventure card"
+msgid "In order"
+msgstr "En orden"
+
+#: templates/includes/adventure_list.html:40
+msgctxt "adventure card"
+msgid "Any order"
+msgstr "Sin orden"
 
 #: templates/manifest.webmanifest:4
 msgid "Create and play geo-positioned adventures."

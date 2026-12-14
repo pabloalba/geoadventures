@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 09:08+0000\n"
+"POT-Creation-Date: 2026-12-14 09:21+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -33,7 +33,19 @@ msgstr "Aventuras"
 msgid "Map"
 msgstr "Mapa"
 
-#: templates/adventures.html:16
+#: templates/adventures.html:16 templates/adventures.html:22
+msgid "Map type"
+msgstr "Tipo de mapa"
+
+#: templates/adventures.html:23
+msgid "Standard"
+msgstr "Estándar"
+
+#: templates/adventures.html:24
+msgid "Humanitarian"
+msgstr "Humanitario"
+
+#: templates/adventures.html:29
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -41,7 +53,7 @@ msgstr "Centrar en mí"
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/base.html:31
+#: templates/base.html:33
 msgid "Log out"
 msgstr "Cerrar sesión"
 

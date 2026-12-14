@@ -266,7 +266,7 @@ body.full-screen {
 }
 
 /* Round buttons floating over the map, in the thumb's reach (bottom right), above
-   the attribution and clear of the home indicator. */
+   the attribution (even when it wraps to two lines) and clear of the home indicator. */
 .map-button {
   position: absolute;
   z-index: 1000;
@@ -292,13 +292,37 @@ body.full-screen {
   background: var(--mist);
 }
 
+.map-button--layers {
+  top: 0.75rem;
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+}
+
+/* Map type menu: the header menu's look, placed below its button by the script.
+   The current type is marked with a dot, like the player on the map. */
+.map-layers .app-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.map-layers .app-menu__item[aria-pressed="true"]::after {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--night) 20%, transparent);
+}
+
 .map-button--center {
   right: calc(env(safe-area-inset-right) + 0.75rem);
-  bottom: calc(env(safe-area-inset-bottom) + 2rem);
+  bottom: calc(env(safe-area-inset-bottom) + 3rem);
 }
 
 /* The icon echoes the player's dot on the map. */
-.map-button__ring {
+.map-button__line {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;

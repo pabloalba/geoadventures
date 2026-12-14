@@ -97,10 +97,14 @@ User                      custom (accounts.User, AbstractUser), populated by all
   language      "en" | "es" | blank (blank: use the browser's language)
 
 Adventure
-  owner         → User
-  title, description
-  is_ordered    bool
-  is_published  bool
+  created_by    → User
+  name, description
+  image         file in MEDIA_ROOT, optional; its thumbnail is <name>_th.jpg beside it
+  visibility    "public" | "private" (private: only invited people)
+  estimated_time "0-30" | "31-45" | "46-60" | "61-120" | "120+" (minutes)
+  tags          JSON list of slugs (fixed list in adventures/models.py)
+  is_sequential bool       points must be reached in order
+  unlock_distance_m int    10 | 50 | 100 | 1000 | 0 (any distance), default 50
   created_at, updated_at
 
 Point

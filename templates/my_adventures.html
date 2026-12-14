@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My adventures" %} · GeoAdventures{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<h1>{% translate "My adventures" %}</h1>
+<nav class="segmented tabs" aria-label="{% translate 'My adventures' %}">
+  <a class="segmented__option" href="{% url 'my-adventures' %}"{% if tab == "played" %} aria-current="page"{% endif %}>{% translate "Played" %}</a>
+  <a class="segmented__option" href="{% url 'my-adventures' %}?tab=created"{% if tab == "created" %} aria-current="page"{% endif %}>{% translate "Created" %}</a>
+</nav>
+
+{% if tab == "created" %}
+<a class="button button--create" href="{% url 'adventure-create' %}">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  {% translate "Create adventure" %}
+</a>
+{% endif %}
+
+{% if adventures and tab == "created" %}
+  {% include "includes/adventure_list.html" with link="edit" %}
+{% elif adventures %}
+  {% include "includes/adventure_list.html" %}
+{% elif tab == "created" %}
+<p class="empty">{% translate "You haven't created any adventures yet." %}</p>
+{% else %}
+<p class="empty">{% translate "You haven't played any adventures yet." %} <a href="{% url 'adventures' %}">{% translate "Find one on the map." %}</a></p>
+{% endif %}
+{% endblock %}

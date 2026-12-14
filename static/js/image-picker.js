@@ -1,0 +1,65 @@
+// Image picker: shows the chosen photo and shrinks it before it is uploaded. Phone photos
+// are often 5-10 MB; resized to MAX_SIDE they are a few hundred KB, which matters on mobile
+// data. Re-encoding also drops the photo's metadata (EXIF), including its GPS position.
+// If anything fails, the original file is uploaded as is.
+// The server also limits stored images to this size (IMAGE_MAX_SIDE in adventures/models.py).
+const MAX_SIDE = 1600;
+const QUALITY = 0.85;
+// Smaller photos are uploaded as they are: they are already light, and the server converts
+// any image that is not a JPEG within its size limit.
+const MAX_UNTOUCHED_BYTES = 1024 * 1024;
+
+async function shrink(file) {
+  const image = new Image();
+  image.src = URL.createObjectURL(file);
+  try {
+    // Browsers apply the photo's EXIF rotation when decoding, so the canvas gets it upright.
+    await image.decode();
+    const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
+    if (scale === 1 && file.size <= MAX_UNTOUCHED_BYTES) return file;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext("2d");
+    // JPEG has no transparency: transparent areas become white, not black.
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", QUALITY));
+    if (!blob || blob.size >= file.size) return file;
+    const name = file.name.replace(/\.[^.]*$/, "") + ".jpg";
+    return new File([blob], name, { type: "image/jpeg", lastModified: Date.now() });
+  } finally {
+    URL.revokeObjectURL(image.src);
+  }
+}
+
+for (const input of document.querySelectorAll(".image-picker input[type=file]")) {
+  const preview = input.closest(".image-picker").querySelector(".image-picker__preview");
+  const submit = input.form.querySelector("[type=submit]");
+
+  input.addEventListener("change", async () => {
+    const original = input.files[0];
+    if (!original) return;
+    // Not sent until the shrunk photo has replaced the original.
+    submit.disabled = true;
+    let file = original;
+    try {
+      file = await shrink(original);
+      if (file !== original) {
+        const files = new DataTransfer();
+        files.items.add(file);
+        input.files = files.files;
+      }
+    } catch {
+      file = original;
+    } finally {
+      submit.disabled = false;
+    }
+    if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+  });
+}

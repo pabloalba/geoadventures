@@ -278,13 +278,19 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Tabs are links styled as a segmented control. */
+a.segmented__option {
+  text-decoration: none;
+}
+
 .segmented__option input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.segmented__option:has(input:checked) {
+.segmented__option:has(input:checked),
+.segmented__option[aria-current="page"] {
   color: var(--mist);
   background: var(--night);
 }
@@ -311,10 +317,427 @@ a {
   background: var(--night);
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.field__input--area {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.page .field__help {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+/* Image picker: the whole frame opens the phone's photo picker. Empty, it is a dashed
+   drop area; with a photo, the photo fills it and the action sits on top. */
+.image-picker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.image-picker:has(.image-picker__preview:not([hidden])) {
+  border: 0;
+}
+
+.image-picker:has(input:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.image-picker:has(input[aria-invalid="true"]) {
+  border-color: var(--pin);
+}
+
+.image-picker input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-picker__preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-picker__preview[hidden] {
+  display: none;
+}
+
+.image-picker__action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.image-picker__action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.image-picker__change,
+.image-picker:has(.image-picker__preview:not([hidden])) .image-picker__add {
+  display: none;
+}
+
+/* Over a photo the action becomes a dark pill in the bottom corner, readable on any image. */
+.image-picker:has(.image-picker__preview:not([hidden])) {
+  place-items: end start;
+}
+
+.image-picker:has(.image-picker__preview:not([hidden])) .image-picker__action {
+  margin: 0.75rem;
+  color: #fff;
+  background: color-mix(in srgb, var(--night) 85%, transparent);
+}
+
+.image-picker:has(.image-picker__preview:not([hidden])) .image-picker__change {
+  display: inline;
+}
+
+/* A single checkbox with its label, large enough to tap. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--night);
+}
+
+/* Options that wrap onto several lines: radio buttons (one choice) or checkboxes
+   (tags). The chosen ones are filled in night blue, like the segmented control. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.chip input:checked + span {
+  color: var(--mist);
+  background: var(--night);
+  box-shadow: none;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.chip__icon {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+/* Order of the points: two cards, each with a small map of pins. Sequential shows
+   the logo's dashed trail joining numbered pins. */
+.order-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.order-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 15%, transparent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.order-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.order-option:has(input:checked) {
+  color: var(--mist);
+  background: var(--night);
+  box-shadow: none;
+}
+
+.order-option:has(input:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.order-option__art {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.4rem;
+}
+
+.order-option__art path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 7 6;
+  opacity: 0.6;
+}
+
+.order-option__art circle {
+  fill: var(--pin);
+}
+
+.order-option:has(input:checked) .order-option__art circle {
+  stroke: var(--glow);
+  stroke-width: 2.5;
+}
+
+.order-option__art text {
+  font: 800 10px var(--font);
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.order-option__title {
+  font-weight: 800;
+}
+
+.order-option__text {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+/* The save button stays in reach of the thumb while scrolling a long form. */
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0.75rem var(--gutter) calc(env(safe-area-inset-bottom) + 0.75rem);
+  background: color-mix(in srgb, var(--mist) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
 .page .settings__status {
   margin: 0;
   font-weight: 600;
   color: var(--forest);
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* My adventures */
+
+.button--create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  text-decoration: none;
+}
+
+.button--create svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.page .empty {
+  margin: 1.5rem 0 0;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+.page .empty a {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* Adventure cards: photo on the left, name and facts beside it, tags along the bottom.
+   The whole card is the link (when there is one). */
+.adventure-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adventure-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem 0.9rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--night) 8%, transparent),
+    0 0.6rem 1.25rem -0.8rem color-mix(in srgb, var(--night) 40%, transparent);
+}
+
+.adventure-card:has(a:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.adventure-card:has(a):active {
+  background: color-mix(in srgb, var(--mist) 60%, #fff);
+}
+
+.adventure-card__image {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 0.7rem;
+  object-fit: cover;
+  background: var(--mist);
+}
+
+.adventure-card__main {
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.adventure-card__name {
+  display: -webkit-box;
+  margin: 0 0 0.5rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.adventure-card__name a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.adventure-card__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.adventure-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.adventure-card__facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.adventure-card__facts svg {
+  flex: none;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.adventure-card__tags {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adventure-card__tags li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--mist);
 }
 
 /* Full-screen pages: exactly one screen tall, the page itself never scrolls.

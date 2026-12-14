@@ -1,9 +1,12 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.auth.decorators import login_required
 from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
 from accounts.views import home, user_settings
+from adventures.views import adventure_edit, my_adventures
 
 urlpatterns = [
     path("", home, name="home"),
@@ -12,6 +15,9 @@ urlpatterns = [
         login_required(TemplateView.as_view(template_name="adventures.html")),
         name="adventures",
     ),
+    path("my-adventures/", my_adventures, name="my-adventures"),
+    path("adventures/new/", adventure_edit, name="adventure-create"),
+    path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),
     path("settings/", user_settings, name="settings"),
     path(
         "manifest.webmanifest",
@@ -36,3 +42,6 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
 ]
+
+# In production nginx serves the uploaded files; static() adds nothing when DEBUG is off.
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,41 @@
+{% load static i18n %}
+{% comment %}
+List of adventure cards.
+  adventures: the adventures to show.
+  link: where each card goes: "edit" (the edit page) or nothing (no link).
+{% endcomment %}
+<ul class="adventure-list">
+  {% for adventure in adventures %}
+  <li class="adventure-card">
+    <img class="adventure-card__image" alt="" loading="lazy" width="96" height="96"
+         src="{% if adventure.image %}{{ adventure.thumbnail_url }}{% else %}{% static 'icons/logo-320.png' %}{% endif %}">
+    <div class="adventure-card__main">
+      <h2 class="adventure-card__name">
+        {% if link == "edit" %}<a href="{% url 'adventure-edit' adventure.pk %}">{{ adventure.name }}</a>{% else %}{{ adventure.name }}{% endif %}
+      </h2>
+      <ul class="adventure-card__facts">
+        <li>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span class="visually-hidden">{% translate "Estimated time" %}:</span>
+          {{ adventure.get_estimated_time_display }}
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M8 18.5h7.5a3.25 3.25 0 0 0 0-6.5h-7a3.25 3.25 0 0 1 0-6.5H16" stroke-dasharray="3 3"/></svg>
+          <span class="visually-hidden">{% translate "Distance" %}:</span>
+          {{ adventure.distance_km }} km
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+          <span class="visually-hidden">{% translate "Points" %}:</span>
+          {{ adventure.point_count }}
+        </li>
+      </ul>
+    </div>
+    {% with tags=adventure.tag_list %}{% if tags %}
+    <ul class="adventure-card__tags" aria-label="{% translate 'Tags' %}">
+      {% for tag in tags %}<li><span aria-hidden="true">{{ tag.icon }}</span> {{ tag.label }}</li>{% endfor %}
+    </ul>
+    {% endif %}{% endwith %}
+  </li>
+  {% endfor %}
+</ul>

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 09:32+0000\n"
+"POT-Creation-Date: 2026-12-14 10:23+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -17,13 +17,321 @@ msgstr ""
 msgid "Personal info"
 msgstr ""
 
-#: accounts/models.py:11
+#: accounts/models.py:11 adventures/models.py:74
 msgid "name"
 msgstr "nombre"
 
 #: accounts/models.py:14
 msgid "language"
 msgstr "idioma"
+
+#: adventures/models.py:12
+msgid "Animals"
+msgstr "Animales"
+
+#: adventures/models.py:13
+msgid "Architecture"
+msgstr "Arquitectura"
+
+#: adventures/models.py:14
+msgid "Art"
+msgstr "Arte"
+
+#: adventures/models.py:15
+msgid "Neighborhood"
+msgstr "Barrio"
+
+#: adventures/models.py:16
+msgid "Path"
+msgstr "Camino"
+
+#: adventures/models.py:17
+msgid "Science"
+msgstr "Ciencia"
+
+#: adventures/models.py:18
+msgid "Food and drink"
+msgstr "Comida y bebida"
+
+#: adventures/models.py:19
+msgid "Sports"
+msgstr "Deportes"
+
+#: adventures/models.py:20
+msgid "Education"
+msgstr "Educación"
+
+#: adventures/models.py:21
+msgid "Exercise"
+msgstr "Ejercicio"
+
+#: adventures/models.py:22
+msgid "Entertainment"
+msgstr "Entretenimiento"
+
+#: adventures/models.py:23
+msgid "Scary"
+msgstr "Miedo"
+
+#: adventures/models.py:24
+msgid "History"
+msgstr "Historia"
+
+#: adventures/models.py:25
+msgid "Tribute"
+msgstr "Homenaje"
+
+#: adventures/models.py:26
+msgid "Humor"
+msgstr "Humor"
+
+#: adventures/models.py:27
+msgid "Indoors"
+msgstr "Interior"
+
+#: adventures/models.py:28
+msgid "Games"
+msgstr "Juegos"
+
+#: adventures/models.py:29
+msgid "Mystery"
+msgstr "Misterio"
+
+#: adventures/models.py:30
+msgid "Music"
+msgstr "Música"
+
+#: adventures/models.py:31
+msgid "Storytelling"
+msgstr "Narración"
+
+#: adventures/models.py:32
+msgid "Nature"
+msgstr "Naturaleza"
+
+#: adventures/models.py:33
+msgid "For kids"
+msgstr "Para niños"
+
+#: adventures/models.py:34
+msgid "Park"
+msgstr "Parque"
+
+#: adventures/models.py:35
+msgid "Walking tour"
+msgstr "Recorrido a pie"
+
+#: adventures/models.py:36
+msgid "Driving tour"
+msgstr "Recorrido en coche"
+
+#: adventures/models.py:37
+msgid "Series"
+msgstr "Serie"
+
+#: adventures/models.py:38
+msgid "Sustainability"
+msgstr "Sostenibilidad"
+
+#: adventures/models.py:39
+msgid "Technology"
+msgstr "Tecnología"
+
+#: adventures/models.py:40
+msgid "Tourism"
+msgstr "Turismo"
+
+#: adventures/models.py:41
+msgid "Travel"
+msgstr "Viaje"
+
+#: adventures/models.py:42
+msgid "Wildlife"
+msgstr "Vida salvaje"
+
+#: adventures/models.py:56
+msgid "Public"
+msgstr "Pública"
+
+#: adventures/models.py:57
+msgid "Private"
+msgstr "Privada"
+
+#: adventures/models.py:60
+msgid "0–30 min"
+msgstr "0–30 min"
+
+#: adventures/models.py:61
+msgid "31–45 min"
+msgstr "31–45 min"
+
+#: adventures/models.py:62
+msgid "46–60 min"
+msgstr "46–60 min"
+
+#: adventures/models.py:63
+msgid "61–120 min"
+msgstr "61–120 min"
+
+#: adventures/models.py:64
+msgid "120+ min"
+msgstr "Más de 120 min"
+
+#: adventures/models.py:68
+msgid "10 m"
+msgstr "10 m"
+
+#: adventures/models.py:69
+msgid "50 m"
+msgstr "50 m"
+
+#: adventures/models.py:70
+msgid "100 m"
+msgstr "100 m"
+
+#: adventures/models.py:71
+msgid "1 km"
+msgstr "1 km"
+
+#: adventures/models.py:72
+msgid "Any distance"
+msgstr "Cualquier distancia"
+
+#: adventures/models.py:75
+msgid "description"
+msgstr "descripción"
+
+#: adventures/models.py:76
+msgid "image"
+msgstr "imagen"
+
+#: adventures/models.py:78
+msgid "visibility"
+msgstr "visibilidad"
+
+#: adventures/models.py:84
+msgid "created by"
+msgstr "creada por"
+
+#: adventures/models.py:87
+msgid "estimated time"
+msgstr "tiempo estimado"
+
+#: adventures/models.py:90
+msgid "tags"
+msgstr "etiquetas"
+
+#: adventures/models.py:92
+msgid "sequential"
+msgstr "secuencial"
+
+#: adventures/models.py:94
+msgid "distance to unlock a point"
+msgstr "distancia para desbloquear un punto"
+
+#: adventures/models.py:102
+msgid "adventure"
+msgstr "aventura"
+
+#: adventures/models.py:103
+msgid "adventures"
+msgstr "aventuras"
+
+#: templates/adventure_edit.html:4 templates/adventure_edit.html:11
+#: templates/adventure_edit.html:140 templates/my_adventures.html:17
+msgid "Create adventure"
+msgstr "Crear aventura"
+
+#: templates/adventure_edit.html:11
+msgid "Edit adventure"
+msgstr "Editar aventura"
+
+#: templates/adventure_edit.html:16 templates/settings.html:12
+msgid "Name"
+msgstr "Nombre"
+
+#: templates/adventure_edit.html:20
+msgid "Enter a name for the adventure."
+msgstr "Escribe un nombre para la aventura."
+
+#: templates/adventure_edit.html:24
+msgid "Description"
+msgstr "Descripción"
+
+#: templates/adventure_edit.html:30
+msgid "Image"
+msgstr "Imagen"
+
+#: templates/adventure_edit.html:43
+msgid "Add an image"
+msgstr "Añadir una imagen"
+
+#: templates/adventure_edit.html:44
+msgid "Change image"
+msgstr "Cambiar imagen"
+
+#: templates/adventure_edit.html:51
+msgid "Remove the image"
+msgstr "Quitar la imagen"
+
+#: templates/adventure_edit.html:57
+msgid "Visibility"
+msgstr "Visibilidad"
+
+#: templates/adventure_edit.html:67
+msgid "Public: anyone can see it. Private: only the people you invite."
+msgstr ""
+"Pública: cualquiera puede verla. Privada: solo las personas que invites."
+
+#: templates/adventure_edit.html:71 templates/includes/adventure_list.html:19
+msgid "Estimated time"
+msgstr "Tiempo estimado"
+
+#: templates/adventure_edit.html:81
+msgid "Choose how long it takes."
+msgstr "Elige cuánto se tarda."
+
+#: templates/adventure_edit.html:85
+msgid "Order of the points"
+msgstr "Orden de los puntos"
+
+#: templates/adventure_edit.html:94
+msgid "Any order"
+msgstr "Cualquier orden"
+
+#: templates/adventure_edit.html:95
+msgid "Players visit the points in the order they like."
+msgstr "Los jugadores visitan los puntos en el orden que quieran."
+
+#: templates/adventure_edit.html:106
+msgid "Sequential"
+msgstr "Secuencial"
+
+#: templates/adventure_edit.html:107
+msgid "Players must reach the points in order: each one unlocks the next."
+msgstr ""
+"Los jugadores deben llegar a los puntos en orden: cada uno desbloquea el "
+"siguiente."
+
+#: templates/adventure_edit.html:113
+msgid "Distance to unlock a point"
+msgstr "Distancia para desbloquear un punto"
+
+#: templates/adventure_edit.html:123
+msgid "How close players must be to a point to open it."
+msgstr "A qué distancia de un punto deben estar los jugadores para abrirlo."
+
+#: templates/adventure_edit.html:127 templates/includes/adventure_list.html:35
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: templates/adventure_edit.html:140 templates/settings.html:30
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: templates/adventure_edit.html:141 templates/settings.html:31
+msgid "Changes saved."
+msgstr "Cambios guardados."
 
 #: templates/adventures.html:4
 msgid "Adventures"
@@ -53,11 +361,16 @@ msgstr "Centrar en mí"
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/base.html:30 templates/settings.html:4 templates/settings.html:8
+#: templates/base.html:29 templates/my_adventures.html:4
+#: templates/my_adventures.html:8 templates/my_adventures.html:9
+msgid "My adventures"
+msgstr "Mis aventuras"
+
+#: templates/base.html:32 templates/settings.html:4 templates/settings.html:8
 msgid "Settings"
 msgstr "Ajustes"
 
-#: templates/base.html:34
+#: templates/base.html:36
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -73,9 +386,37 @@ msgstr ""
 msgid "Continue with Google"
 msgstr "Continuar con Google"
 
+#: templates/includes/adventure_list.html:24
+msgid "Distance"
+msgstr "Distancia"
+
+#: templates/includes/adventure_list.html:29
+msgid "Points"
+msgstr "Puntos"
+
 #: templates/manifest.webmanifest:4
 msgid "Create and play geo-positioned adventures."
 msgstr "Crea y juega aventuras geolocalizadas."
+
+#: templates/my_adventures.html:10
+msgid "Played"
+msgstr "Jugadas"
+
+#: templates/my_adventures.html:11
+msgid "Created"
+msgstr "Creadas"
+
+#: templates/my_adventures.html:26
+msgid "You haven't created any adventures yet."
+msgstr "Todavía no has creado ninguna aventura."
+
+#: templates/my_adventures.html:28
+msgid "You haven't played any adventures yet."
+msgstr "Todavía no has jugado ninguna aventura."
+
+#: templates/my_adventures.html:28
+msgid "Find one on the map."
+msgstr "Busca una en el mapa."
 
 #: templates/offline.html:6 templates/offline.html:39
 msgid "No connection"
@@ -93,10 +434,6 @@ msgstr ""
 msgid "Try again"
 msgstr "Reintentar"
 
-#: templates/settings.html:12
-msgid "Name"
-msgstr "Nombre"
-
 #: templates/settings.html:16
 msgid "Enter your name."
 msgstr "Escribe tu nombre."
@@ -104,14 +441,6 @@ msgstr "Escribe tu nombre."
 #: templates/settings.html:19
 msgid "Language"
 msgstr "Idioma"
-
-#: templates/settings.html:30
-msgid "Save changes"
-msgstr "Guardar cambios"
-
-#: templates/settings.html:31
-msgid "Changes saved."
-msgstr "Cambios guardados."
 
 #~ msgid ""
 #~ "There are no adventures yet. Soon you will be able to play them and "

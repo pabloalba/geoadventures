@@ -2,7 +2,8 @@
 
 Deploys GeoAdventures on a Debian/Ubuntu server: gunicorn run by systemd as your own user,
 behind nginx with HTTPS from Let's Encrypt. Static files are served by the app itself
-(whitenoise), so nginx only proxies and needs no access to your home directory.
+(whitenoise). Files uploaded by users are stored in `/srv/geoadventures/media`, outside your
+home directory, and nginx serves them directly; nginx needs no access to your home directory.
 
 HTTPS is not optional: geolocation, service workers and (later) Google login only work on
 HTTPS origins.
@@ -47,6 +48,7 @@ DJANGO_SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(50))
 DJANGO_ALLOWED_HOSTS=geoadventures.example.com
 GOOGLE_CLIENT_ID=<client id>
 GOOGLE_CLIENT_SECRET=<client secret>
+DJANGO_MEDIA_ROOT=/srv/geoadventures/media
 EOF
 chmod 600 ~/geoadventures.env
 ```
@@ -67,6 +69,13 @@ manage() (
 manage migrate
 manage collectstatic --noinput
 manage createsuperuser
+```
+
+Directory for the uploaded files, written by the app and read by nginx:
+
+```sh
+sudo mkdir -p /srv/geoadventures/media
+sudo chown $USER: /srv/geoadventures/media
 ```
 
 ## 6. gunicorn service

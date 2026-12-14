@@ -1908,6 +1908,66 @@ body.full-screen {
   color: var(--forest);
 }
 
+/* A started adventure's progress: a trail with one segment per point, the completed
+   ones filled, and the count below. */
+.adventure-progress {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.adventure-progress__trail {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adventure-progress__trail li {
+  flex: 1;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--forest) 14%, var(--mist));
+}
+
+.adventure-progress__trail .adventure-progress__done {
+  background: var(--forest);
+}
+
+.map .adventure-progress__count {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* A button that reads as a link, for rare actions below the main ones. Tall enough to
+   tap, though it looks small. */
+.text-button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  border: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-button--danger {
+  color: #b3360b;
+}
+
+.text-button--danger:active {
+  color: color-mix(in srgb, #b3360b 70%, var(--ink));
+}
+
 .map--popup-open ~ .map-legend,
 .map--popup-open ~ .map-button--center {
   visibility: hidden;

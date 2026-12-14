@@ -8,6 +8,7 @@ from accounts.views import home, user_settings
 from adventures.views import (
     adventure_edit,
     adventure_play,
+    adventure_progress_delete,
     adventures_map,
     my_adventures,
     waypoint_delete,
@@ -24,6 +25,11 @@ urlpatterns = [
     path("adventures/new/", adventure_edit, name="adventure-create"),
     path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),
     path("adventures/<int:pk>/play/", adventure_play, name="adventure-play"),
+    path(
+        "adventures/<int:pk>/progress/delete/",
+        adventure_progress_delete,
+        name="adventure-progress-delete",
+    ),
     path("adventures/<int:pk>/waypoints/", waypoints, name="waypoints"),
     path("adventures/<int:pk>/waypoints/order/", waypoint_order, name="waypoint-order"),
     path("adventures/<int:pk>/waypoints/new/", waypoint_edit, name="waypoint-create"),

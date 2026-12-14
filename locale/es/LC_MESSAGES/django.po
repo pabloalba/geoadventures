@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:38+0000\n"
+"POT-Creation-Date: 2026-12-14 16:11+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -362,7 +362,7 @@ msgstr "intentos"
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:44
+#: templates/adventure_edit.html:11 templates/adventures.html:52
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -488,7 +488,7 @@ msgstr "Cómo llegar con tu app de mapas"
 msgid "Close"
 msgstr "Cerrar"
 
-#: templates/adventure_play.html:81 templates/adventures.html:51
+#: templates/adventure_play.html:81 templates/adventures.html:67
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
@@ -512,7 +512,7 @@ msgctxt "points on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:93 templates/adventures.html:59
+#: templates/adventure_play.html:93 templates/adventures.html:75
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -528,25 +528,43 @@ msgstr "Mapa"
 msgid "Finding your location…"
 msgstr "Buscando tu ubicación…"
 
-#: templates/adventures.html:40
+#: templates/adventures.html:41
+#, python-format
+msgid "%(done)s of %(total)s point completed"
+msgid_plural "%(done)s of %(total)s points completed"
+msgstr[0] "%(done)s de %(total)s punto completado"
+msgstr[1] "%(done)s de %(total)s puntos completados"
+msgstr[2] "%(done)s de %(total)s puntos completados"
+
+#: templates/adventures.html:48
 msgid "Continue this adventure"
 msgstr "Continuar esta aventura"
 
-#: templates/adventures.html:40
+#: templates/adventures.html:48
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:52
+#: templates/adventures.html:56
+msgid ""
+"Delete your progress in this adventure? It will be marked as not played."
+msgstr ""
+"¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada."
+
+#: templates/adventures.html:59
+msgid "Delete my progress"
+msgstr "Borrar mi progreso"
+
+#: templates/adventures.html:68
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:53
+#: templates/adventures.html:69
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:54
+#: templates/adventures.html:70
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"

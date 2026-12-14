@@ -33,6 +33,14 @@
       </div>
     </div>
     <div class="adventure-popup__actions">
+      {% if adventure.pk in played %}
+      <div class="adventure-progress">
+        <ol class="adventure-progress__trail" aria-hidden="true">
+          {% for is_done in adventure.progress %}<li{% if is_done %} class="adventure-progress__done"{% endif %}></li>{% endfor %}
+        </ol>
+        <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=adventure.done %}{{ done }} of {{ total }} point completed{% plural %}{{ done }} of {{ total }} points completed{% endblocktranslate %}</p>
+      </div>
+      {% endif %}
       <form method="post" action="{% url 'adventure-play' adventure.pk %}">
         {% csrf_token %}
         <button class="button button--wide" type="submit">
@@ -42,6 +50,14 @@
       </form>
       {% if adventure.created_by_id == user.pk %}
       <a class="button button--secondary button--wide" href="{% url 'adventure-edit' adventure.pk %}">{% translate "Edit adventure" %}</a>
+      {% endif %}
+      {% if adventure.pk in played %}
+      <form method="post" action="{% url 'adventure-progress-delete' adventure.pk %}"
+            data-confirm="{% translate 'Delete your progress in this adventure? It will be marked as not played.' %}"
+            onsubmit="return confirm(this.dataset.confirm)">
+        {% csrf_token %}
+        <button class="text-button text-button--danger" type="submit">{% translate "Delete my progress" %}</button>
+      </form>
       {% endif %}
     </div>
   </article>

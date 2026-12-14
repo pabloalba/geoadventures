@@ -2,7 +2,7 @@ import unicodedata
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -27,6 +27,19 @@ def adventures_map(request):
     played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
         adventure.pk for adventure in adventures
     }
+    # The points completed in each of them: one segment per point, filled when done.
+    done = dict(
+        Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
+        .values("playthrough__adventure_id")
+        .annotate(count=Count("waypoint", distinct=True))
+        .values_list("playthrough__adventure_id", "count")
+    )
+    for adventure in adventures:
+        if adventure.pk in played:
+            adventure.done = done.get(adventure.pk, 0)
+            adventure.progress = [
+                number < adventure.done for number in range(len(adventure.waypoints.all()))
+            ]
     markers = [
         {
             "id": adventure.pk,
@@ -87,6 +100,15 @@ def adventure_play(request, pk):
             ],
         },
     )
+
+
+@login_required
+@require_POST
+def adventure_progress_delete(request, pk):
+    """Deletes the user's play of an adventure, with its answers: the adventure goes back
+    to not played."""
+    Playthrough.objects.filter(user=request.user, adventure_id=pk).delete()
+    return redirect("adventures")
 
 
 @login_required

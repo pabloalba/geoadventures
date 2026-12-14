@@ -692,11 +692,11 @@ a.segmented__option {
   border-radius: inherit;
 }
 
-/* Always two by two: time and distance, then points and order. */
+/* Always two by two: time and distance, then points and order. Two equal columns across
+   the full width, as wide as the tags below them. */
 .adventure-card__facts {
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: start;
+  grid-template-columns: 1fr 1fr;
   gap: 0.25rem 0.75rem;
   margin: 0;
   padding: 0;
@@ -1679,7 +1679,7 @@ body.full-screen {
 }
 
 /* Tapped adventure: photo, name, description, facts and tags, scrolling when they are
-   long, and for the player's own the edit link, always in view below them. As wide as
+   long, and the play button (and edit, for the player's own), always in view below them. As wide as
    the phone allows, up to 20rem (Leaflet sets a width of its own: overridden). */
 .map .adventure-popup-wrapper .leaflet-popup-content-wrapper {
   padding: 0;
@@ -1696,7 +1696,7 @@ body.full-screen {
 }
 
 .adventure-popup__body {
-  max-height: min(55svh, 28rem);
+  max-height: min(45svh, 24rem);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -1733,22 +1733,24 @@ body.full-screen {
   color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
-.map .adventure-popup__link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
+.adventure-popup__actions {
+  display: grid;
+  gap: 0.5rem;
   margin: 0 1rem 1rem;
-  border-radius: 0.6rem;
-  color: var(--mist);
-  background: var(--night);
-  font-weight: 700;
-  text-decoration: none;
 }
 
-.map .adventure-popup__link:focus-visible {
-  outline: 3px solid var(--pin);
-  outline-offset: 2px;
+/* Leaflet colours every link in the map: the buttons keep their own. */
+.map .adventure-popup__actions .button {
+  color: #fff;
+}
+
+.map .adventure-popup__actions .button--secondary {
+  color: var(--forest);
+}
+
+.map--popup-open ~ .map-legend,
+.map--popup-open ~ .map-button--center {
+  visibility: hidden;
 }
 
 /* Key of the two pins, bottom left, at the height of the centre button. */

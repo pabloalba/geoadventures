@@ -34,6 +34,19 @@ def adventures_map(request):
 
 
 @login_required
+def adventure_play(request, pk):
+    """Play an adventure: a public one or one of the user's own. Play mode is not built
+    yet: the page says so."""
+    adventure = get_object_or_404(
+        Adventure.objects.filter(
+            Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=request.user)
+        ),
+        pk=pk,
+    )
+    return render(request, "adventure_play.html", {"adventure": adventure})
+
+
+@login_required
 def my_adventures(request):
     tab = "created" if request.GET.get("tab") == "created" else "played"
     if tab == "created":

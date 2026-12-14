@@ -61,6 +61,7 @@ layerMenu.addEventListener("beforetoggle", (event) => {
 // The adventures, each at its first waypoint: the player's own on a dark pin with a star,
 // the others' on the orange pin with a flag. Tapping one shows its popup, rendered by the
 // page in a <template> (its image loads only then).
+const mapElement = document.getElementById("map");
 const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
 
 function adventureIcon(mine) {
@@ -96,6 +97,11 @@ for (const adventure of adventures) {
     autoPanPaddingBottomRight: [16, 16],
   });
 }
+
+// An open popup hides the legend and the centre button, which would cover its bottom.
+map.on("popupopen popupclose", (event) => {
+  mapElement.classList.toggle("map--popup-open", event.type === "popupopen");
+});
 
 // The player's position, followed while the page is open: a dot, and a halo as wide as
 // the GPS accuracy. The first fix centers the map at street level; later fixes only move

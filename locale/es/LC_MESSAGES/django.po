@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:36+0000\n"
+"POT-Creation-Date: 2026-12-14 12:48+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -326,7 +326,7 @@ msgstr "opciones"
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:31
+#: templates/adventure_edit.html:11 templates/adventures.html:36
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -410,41 +410,53 @@ msgstr "Etiquetas"
 msgid "Save changes"
 msgstr "Guardar cambios"
 
+#: templates/adventure_play.html:10 templates/adventures.html:14
+msgid "Map"
+msgstr "Mapa"
+
+#: templates/adventure_play.html:18
+msgid "Playing adventures is coming soon. For now you can look around the map."
+msgstr "Pronto podrás jugar las aventuras. Por ahora puedes explorar el mapa."
+
+#: templates/adventure_play.html:22
+msgid "Back to the map"
+msgstr "Volver al mapa"
+
 #: templates/adventures.html:4
 msgid "Adventures"
 msgstr "Aventuras"
 
-#: templates/adventures.html:14
-msgid "Map"
-msgstr "Mapa"
+#: templates/adventures.html:33
+msgid "Play this adventure"
+msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:37
+#: templates/adventures.html:43
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
-#: templates/adventures.html:38
+#: templates/adventures.html:44
 msgctxt "adventures on the map"
 msgid "Yours"
 msgstr "Tuyas"
 
-#: templates/adventures.html:39
+#: templates/adventures.html:45
 msgctxt "adventures on the map"
 msgid "By others"
 msgstr "De otros"
 
-#: templates/adventures.html:43 templates/adventures.html:49
+#: templates/adventures.html:49 templates/adventures.html:55
 msgid "Map type"
 msgstr "Tipo de mapa"
 
-#: templates/adventures.html:50
+#: templates/adventures.html:56
 msgid "Standard"
 msgstr "Estándar"
 
-#: templates/adventures.html:51
+#: templates/adventures.html:57
 msgid "Humanitarian"
 msgstr "Humanitario"
 
-#: templates/adventures.html:56
+#: templates/adventures.html:62
 msgid "Center on me"
 msgstr "Centrar en mí"
 

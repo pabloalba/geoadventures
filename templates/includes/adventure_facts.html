@@ -1,0 +1,29 @@
+{% load i18n %}{# Estimated time, distance, points and order of an adventure, with icons. #}
+<ul class="adventure-card__facts">
+  <li>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+    <span class="visually-hidden">{% translate "Estimated time" %}:</span>
+    {{ adventure.get_estimated_time_display }}
+  </li>
+  <li>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M8 18.5h7.5a3.25 3.25 0 0 0 0-6.5h-7a3.25 3.25 0 0 1 0-6.5H16" stroke-dasharray="3 3"/></svg>
+    <span class="visually-hidden">{% translate "Distance" %}:</span>
+    {{ adventure.distance_km|floatformat:"-1" }} km
+  </li>
+  <li>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+    <span class="visually-hidden">{% translate "Points" %}:</span>
+    {{ adventure.point_count }}
+  </li>
+  <li>
+    {% if adventure.is_sequential %}
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="4.5" cy="12" r="2.5"/><circle cx="12.5" cy="12" r="2.5"/><path d="M7 12h3M15 12h6M17.5 8.5 21 12l-3.5 3.5"/></svg>
+    <span class="visually-hidden">{% translate "Order of the points" %}:</span>
+    {% translate "In order" context "adventure card" %}
+    {% else %}
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3.5 7h3c5.5 0 5.5 10 11 10h3M3.5 17h3c2 0 3.2-1.3 4.2-3M13.3 10c1-1.7 2.2-3 4.2-3h3M17.5 4l3 3-3 3M17.5 14l3 3-3 3"/></svg>
+    <span class="visually-hidden">{% translate "Order of the points" %}:</span>
+    {% translate "Any order" context "adventure card" %}
+    {% endif %}
+  </li>
+</ul>

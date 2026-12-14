@@ -1,0 +1,6 @@
+{% load i18n %}{# The adventure's tags, if any. #}
+{% with tags=adventure.tag_list %}{% if tags %}
+<ul class="adventure-card__tags" aria-label="{% translate 'Tags' %}">
+  {% for tag in tags %}<li><span aria-hidden="true">{{ tag.icon }}</span> {{ tag.label }}</li>{% endfor %}
+</ul>
+{% endif %}{% endwith %}

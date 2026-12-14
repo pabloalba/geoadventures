@@ -2,6 +2,7 @@ import unicodedata
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.db.models import Q
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -9,6 +10,27 @@ from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, WaypointForm, option_formset
 from .models import TAG_ICONS, Adventure, Waypoint
+
+
+@login_required
+def adventures_map(request):
+    """The map of adventures: the public ones and the user's own (also private), each at
+    its first waypoint. Adventures without waypoints have no place on the map yet."""
+    adventures = Adventure.objects.filter(
+        Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=request.user)
+    ).prefetch_related("waypoints")
+    adventures = [adventure for adventure in adventures if adventure.waypoints.all()]
+    markers = [
+        {
+            "id": adventure.pk,
+            "name": adventure.name,
+            "lat": adventure.waypoints.all()[0].lat,
+            "lng": adventure.waypoints.all()[0].lng,
+            "mine": adventure.created_by_id == request.user.pk,
+        }
+        for adventure in adventures
+    ]
+    return render(request, "adventures.html", {"adventures": adventures, "markers": markers})
 
 
 @login_required

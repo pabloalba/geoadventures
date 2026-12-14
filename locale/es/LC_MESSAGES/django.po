@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:17+0000\n"
+"POT-Creation-Date: 2026-12-14 12:36+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -326,7 +326,7 @@ msgstr "opciones"
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11
+#: templates/adventure_edit.html:11 templates/adventures.html:31
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -361,7 +361,7 @@ msgid "Public: anyone can see it. Private: only the people you invite."
 msgstr ""
 "Pública: cualquiera puede verla. Privada: solo las personas que invites."
 
-#: templates/adventure_edit.html:55 templates/includes/adventure_list.html:19
+#: templates/adventure_edit.html:55 templates/includes/adventure_facts.html:5
 msgid "Estimated time"
 msgstr "Tiempo estimado"
 
@@ -369,8 +369,8 @@ msgstr "Tiempo estimado"
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:69 templates/includes/adventure_list.html:35
-#: templates/includes/adventure_list.html:39
+#: templates/adventure_edit.html:69 templates/includes/adventure_facts.html:21
+#: templates/includes/adventure_facts.html:25
 msgid "Order of the points"
 msgstr "Orden de los puntos"
 
@@ -401,7 +401,7 @@ msgid "How close players must be to a point to unlock it."
 msgstr ""
 "A qué distancia de un punto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:111 templates/includes/adventure_list.html:46
+#: templates/adventure_edit.html:111 templates/includes/adventure_tags.html:3
 msgid "Tags"
 msgstr "Etiquetas"
 
@@ -418,19 +418,33 @@ msgstr "Aventuras"
 msgid "Map"
 msgstr "Mapa"
 
-#: templates/adventures.html:16 templates/adventures.html:22
+#: templates/adventures.html:37
+msgid "Map key"
+msgstr "Leyenda del mapa"
+
+#: templates/adventures.html:38
+msgctxt "adventures on the map"
+msgid "Yours"
+msgstr "Tuyas"
+
+#: templates/adventures.html:39
+msgctxt "adventures on the map"
+msgid "By others"
+msgstr "De otros"
+
+#: templates/adventures.html:43 templates/adventures.html:49
 msgid "Map type"
 msgstr "Tipo de mapa"
 
-#: templates/adventures.html:23
+#: templates/adventures.html:50
 msgid "Standard"
 msgstr "Estándar"
 
-#: templates/adventures.html:24
+#: templates/adventures.html:51
 msgid "Humanitarian"
 msgstr "Humanitario"
 
-#: templates/adventures.html:29
+#: templates/adventures.html:56
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -463,20 +477,20 @@ msgstr ""
 msgid "Continue with Google"
 msgstr "Continuar con Google"
 
-#: templates/includes/adventure_list.html:24
+#: templates/includes/adventure_facts.html:10
 msgid "Distance"
 msgstr "Distancia"
 
-#: templates/includes/adventure_list.html:29
+#: templates/includes/adventure_facts.html:15
 msgid "Points"
 msgstr "Puntos"
 
-#: templates/includes/adventure_list.html:36
+#: templates/includes/adventure_facts.html:22
 msgctxt "adventure card"
 msgid "In order"
 msgstr "En orden"
 
-#: templates/includes/adventure_list.html:40
+#: templates/includes/adventure_facts.html:26
 msgctxt "adventure card"
 msgid "Any order"
 msgstr "Sin orden"

@@ -58,6 +58,45 @@ layerMenu.addEventListener("beforetoggle", (event) => {
   layerMenu.style.right = `${document.documentElement.clientWidth - rect.right}px`;
 });
 
+// The adventures, each at its first waypoint: the player's own on a dark pin with a star,
+// the others' on the orange pin with a flag. Tapping one shows its popup, rendered by the
+// page in a <template> (its image loads only then).
+const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
+
+function adventureIcon(mine) {
+  return L.divIcon({
+    className: mine ? "adventure-marker adventure-marker--mine" : "adventure-marker",
+    html: `<span class="adventure-pin${mine ? " adventure-pin--mine" : ""}"></span>`,
+    iconSize: [36, 36],
+    // The tip of the pin: the bottom corner of the rotated square.
+    iconAnchor: [18, 43],
+    popupAnchor: [0, -42],
+  });
+}
+
+function adventurePopup(id) {
+  const template = document.getElementById(`adventure-popup-${id}`);
+  return document.importNode(template.content, true).firstElementChild;
+}
+
+for (const adventure of adventures) {
+  const marker = L.marker([adventure.lat, adventure.lng], {
+    icon: adventureIcon(adventure.mine),
+    title: adventure.name,
+    // The player's own stay on top where pins overlap.
+    zIndexOffset: adventure.mine ? 1000 : 0,
+  }).addTo(map);
+  marker.bindPopup(() => adventurePopup(adventure.id), {
+    closeButton: false,
+    className: "adventure-popup-wrapper",
+    // Its width is set by the stylesheet.
+    maxWidth: 320,
+    // Panned clear of the zoom and map type buttons.
+    autoPanPaddingTopLeft: [16, 112],
+    autoPanPaddingBottomRight: [16, 16],
+  });
+}
+
 // The player's position, followed while the page is open: a dot, and a halo as wide as
 // the GPS accuracy. The first fix centers the map at street level; later fixes only move
 // the dot, so the map does not jump back while the player looks around. Without a

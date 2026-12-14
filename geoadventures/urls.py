@@ -1,13 +1,13 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.contrib.auth.decorators import login_required
 from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
 from accounts.views import home, user_settings
 from adventures.views import (
     adventure_edit,
+    adventures_map,
     my_adventures,
     waypoint_delete,
     waypoint_edit,
@@ -17,11 +17,7 @@ from adventures.views import (
 
 urlpatterns = [
     path("", home, name="home"),
-    path(
-        "adventures/",
-        login_required(TemplateView.as_view(template_name="adventures.html")),
-        name="adventures",
-    ),
+    path("adventures/", adventures_map, name="adventures"),
     path("my-adventures/", my_adventures, name="my-adventures"),
     path("adventures/new/", adventure_edit, name="adventure-create"),
     path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),

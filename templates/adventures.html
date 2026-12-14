@@ -12,6 +12,33 @@
 
 {% block content %}
 <div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"></div>
+{{ markers|json_script:"adventure-markers" }}
+{% for adventure in adventures %}
+<template id="adventure-popup-{{ adventure.pk }}">
+  <article class="adventure-popup">
+    <div class="adventure-popup__body">
+      {% if adventure.image %}
+      <img class="adventure-popup__image" alt="" width="320" height="160" src="{{ adventure.image.url }}">
+      {% endif %}
+      <div class="adventure-popup__text">
+        <h2 class="adventure-popup__name">{{ adventure.name }}</h2>
+        {% if adventure.description %}<p class="adventure-popup__description">{{ adventure.description }}</p>{% endif %}
+        {% include "includes/adventure_facts.html" %}
+        {% include "includes/adventure_tags.html" %}
+      </div>
+    </div>
+    {% if adventure.created_by_id == user.pk %}
+    <a class="adventure-popup__link" href="{% url 'adventure-edit' adventure.pk %}">{% translate "Edit adventure" %}</a>
+    {% endif %}
+  </article>
+</template>
+{% endfor %}
+{% if markers %}
+<ul class="map-legend" aria-label="{% translate 'Map key' %}">
+  <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Yours" context "adventures on the map" %}</li>
+  <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "By others" context "adventures on the map" %}</li>
+</ul>
+{% endif %}
 <button class="map-button map-button--layers" type="button" popovertarget="map-layers"
         aria-label="{% translate 'Map type' %}" title="{% translate 'Map type' %}">
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

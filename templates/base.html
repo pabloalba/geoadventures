@@ -26,12 +26,12 @@
       </svg>
     </button>
     <nav class="app-menu" id="app-menu" popover aria-label="{% translate 'Menu' %}">
+      <p class="app-menu__user">{{ user }}</p>
+      <hr class="app-menu__separator">
       <form method="post" action="{% url 'account_logout' %}">
         {% csrf_token %}
         <button class="app-menu__item" type="submit">{% translate "Log out" %}</button>
       </form>
-      <hr class="app-menu__separator">
-      <p class="app-menu__user">{{ user }}</p>
     </nav>
     {% endif %}
   </header>

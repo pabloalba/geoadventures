@@ -41,6 +41,17 @@
   </header>
   {% endblock %}
   <main class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  {# Asks before submitting any form with data-confirm (see js/confirm.js). #}
+  <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-message">
+    <form class="confirm__body" method="dialog">
+      <p class="confirm__message" id="confirm-message"></p>
+      <div class="confirm__actions">
+        <button class="button button--wide confirm__ok" type="submit" value="ok"></button>
+        <button class="button button--secondary button--wide" type="submit" value="cancel" autofocus>{% translate "Cancel" %}</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="{% static 'js/confirm.js' %}" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("{% url 'service-worker' %}");

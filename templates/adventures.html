@@ -53,8 +53,7 @@
       {% endif %}
       {% if adventure.pk in played %}
       <form method="post" action="{% url 'adventure-progress-delete' adventure.pk %}"
-            data-confirm="{% translate 'Delete your progress in this adventure? It will be marked as not played.' %}"
-            onsubmit="return confirm(this.dataset.confirm)">
+            data-confirm="{% translate 'Delete your progress in this adventure? It will be marked as not played.' %}">
         {% csrf_token %}
         <button class="text-button text-button--danger" type="submit">{% translate "Delete my progress" %}</button>
       </form>

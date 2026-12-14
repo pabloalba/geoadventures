@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:11+0000\n"
+"POT-Creation-Date: 2026-12-14 16:14+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -488,7 +488,7 @@ msgstr "Cómo llegar con tu app de mapas"
 msgid "Close"
 msgstr "Cerrar"
 
-#: templates/adventure_play.html:81 templates/adventures.html:67
+#: templates/adventure_play.html:81 templates/adventures.html:66
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
@@ -512,7 +512,7 @@ msgctxt "points on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:93 templates/adventures.html:75
+#: templates/adventure_play.html:93 templates/adventures.html:74
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -547,24 +547,23 @@ msgstr "Jugar esta aventura"
 #: templates/adventures.html:56
 msgid ""
 "Delete your progress in this adventure? It will be marked as not played."
-msgstr ""
-"¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada."
+msgstr "¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada."
 
-#: templates/adventures.html:59
+#: templates/adventures.html:58
 msgid "Delete my progress"
 msgstr "Borrar mi progreso"
 
-#: templates/adventures.html:68
+#: templates/adventures.html:67
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:69
+#: templates/adventures.html:68
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:70
+#: templates/adventures.html:69
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"
@@ -585,6 +584,10 @@ msgstr "Ajustes"
 #: templates/base.html:37
 msgid "Log out"
 msgstr "Cerrar sesión"
+
+#: templates/base.html:50 templates/waypoint_edit.html:134
+msgid "Cancel"
+msgstr "Cancelar"
 
 #: templates/home.html:11
 msgid ""
@@ -788,10 +791,6 @@ msgstr "Cada opción necesita un texto, una imagen o ambos. Marca la correcta."
 msgid "Add option"
 msgstr "Añadir opción"
 
-#: templates/waypoint_edit.html:134
-msgid "Cancel"
-msgstr "Cancelar"
-
 #: templates/waypoint_edit.html:137
 msgid "Waypoint position"
 msgstr "Posición del punto"
@@ -816,7 +815,7 @@ msgstr "Confirmar posición"
 msgid "Delete this waypoint? Its quest and images are deleted too."
 msgstr "¿Borrar este punto? También se borran su reto y sus imágenes."
 
-#: templates/waypoint_edit.html:177
+#: templates/waypoint_edit.html:176
 msgid "Delete waypoint"
 msgstr "Borrar punto"
 

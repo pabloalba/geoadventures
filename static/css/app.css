@@ -2555,3 +2555,92 @@ body.full-screen {
   }
 }
 
+
+/* Confirm dialog: a sheet at the bottom of the screen on phones, within thumb reach; a
+   card in the middle on larger screens. */
+.confirm {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 -0.5rem 2rem color-mix(in srgb, var(--night) 30%, transparent);
+}
+
+.confirm[open] {
+  animation: confirm-rise 0.2s ease-out;
+}
+
+.confirm::backdrop {
+  background: color-mix(in srgb, var(--night) 55%, transparent);
+}
+
+body:has(.confirm[open]) {
+  overflow: hidden;
+}
+
+.confirm__body {
+  margin: 0 auto;
+  max-width: var(--measure);
+  padding: 1.75rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.confirm__message {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.confirm__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.confirm__ok {
+  background: #b3360b;
+}
+
+.confirm__ok:active {
+  background: color-mix(in srgb, #b3360b 75%, var(--ink));
+}
+
+@keyframes confirm-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 40rem) {
+  .confirm {
+    max-width: 26rem;
+    margin: auto;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--night) 35%, transparent);
+  }
+
+  .confirm__body {
+    padding: 1.75rem;
+  }
+
+  .confirm[open] {
+    animation-name: confirm-appear;
+  }
+
+  @keyframes confirm-appear {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm[open] {
+    animation: none;
+  }
+}

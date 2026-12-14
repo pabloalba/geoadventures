@@ -183,9 +183,11 @@ a {
 
 /* Inner pages */
 
+/* A single centred column; the app bar above stays full width. */
 .page {
   width: 100%;
   max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
   padding:
     clamp(1.5rem, 5svh, 3rem)
     calc(env(safe-area-inset-right) + var(--gutter))

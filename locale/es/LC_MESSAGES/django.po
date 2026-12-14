@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:24+0000\n"
+"POT-Creation-Date: 2026-12-14 15:38+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -362,7 +362,7 @@ msgstr "intentos"
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:40
+#: templates/adventure_edit.html:11 templates/adventures.html:44
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -458,61 +458,61 @@ msgstr "Mapa de los puntos"
 msgid "Location unavailable"
 msgstr "Ubicación no disponible"
 
-#: templates/adventure_play.html:40
+#: templates/adventure_play.html:37
 #, python-format
 msgid "Point %(number)s:"
 msgstr "Punto %(number)s:"
 
-#: templates/adventure_play.html:50
+#: templates/adventure_play.html:47
 msgid "Completed"
 msgstr "Completado"
 
-#: templates/adventure_play.html:55
+#: templates/adventure_play.html:52
 #, python-format
 msgid "Complete point %(number)s first"
 msgstr "Completa antes el punto %(number)s"
 
-#: templates/adventure_play.html:60
+#: templates/adventure_play.html:57
 msgid "You're close enough to play it"
 msgstr "Estás lo bastante cerca para jugarlo"
 
-#: templates/adventure_play.html:66
+#: templates/adventure_play.html:63
 msgid "See this quest"
 msgstr "Ver este reto"
 
-#: templates/adventure_play.html:69
+#: templates/adventure_play.html:66
 msgid "Directions in your maps app"
 msgstr "Cómo llegar con tu app de mapas"
 
-#: templates/adventure_play.html:76
+#: templates/adventure_play.html:73
 msgid "Close"
 msgstr "Cerrar"
 
-#: templates/adventure_play.html:84 templates/adventures.html:47
+#: templates/adventure_play.html:81 templates/adventures.html:51
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
-#: templates/adventure_play.html:85
+#: templates/adventure_play.html:82
 msgctxt "points on the map"
 msgid "To do"
 msgstr "Por hacer"
 
-#: templates/adventure_play.html:88
+#: templates/adventure_play.html:85
 msgctxt "points on the map"
 msgid "Close enough to play"
 msgstr "Al alcance para jugar"
 
-#: templates/adventure_play.html:90
+#: templates/adventure_play.html:87
 msgctxt "points on the map"
 msgid "Completed"
 msgstr "Completado"
 
-#: templates/adventure_play.html:91
+#: templates/adventure_play.html:88
 msgctxt "points on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:96 templates/adventures.html:55
+#: templates/adventure_play.html:93 templates/adventures.html:59
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -524,25 +524,29 @@ msgstr "Aventuras"
 msgid "Map"
 msgstr "Mapa"
 
-#: templates/adventures.html:36
+#: templates/adventures.html:18
+msgid "Finding your location…"
+msgstr "Buscando tu ubicación…"
+
+#: templates/adventures.html:40
 msgid "Continue this adventure"
 msgstr "Continuar esta aventura"
 
-#: templates/adventures.html:36
+#: templates/adventures.html:40
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:48
+#: templates/adventures.html:52
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:49
+#: templates/adventures.html:53
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:50
+#: templates/adventures.html:54
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"

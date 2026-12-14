@@ -52,10 +52,16 @@ map.on("popupopen popupclose", (event) => {
 
 // The player's position, followed while the page is open: a dot, and a halo as wide as
 // the GPS accuracy. The first fix centers the map at street level; later fixes only move
-// the dot, so the map does not jump back while the player looks around. Without a
-// position (permission denied, no signal) the map stays on the world view.
+// the dot, so the map does not jump back while the player looks around. Until the first
+// fix or a failure, a panel covers the world view; without a position (permission
+// denied, no signal, timeout) the map stays on the world view.
 let dot = null;
 let accuracy = null;
+const locating = document.getElementById("map-locating");
+
+function stopLocating() {
+  locating.classList.add("map-locating--done");
+}
 
 // Shown once there is a position: brings the map back to the player, at least at
 // street level.
@@ -82,6 +88,9 @@ map.on("locationfound", (event) => {
   }).addTo(map);
   map.setView(event.latlng, 16);
   centerButton.hidden = false;
+  stopLocating();
 });
+
+map.on("locationerror", stopLocating);
 
 map.locate({ watch: true, enableHighAccuracy: true });

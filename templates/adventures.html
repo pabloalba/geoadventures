@@ -13,6 +13,10 @@
 
 {% block content %}
 <div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"></div>
+<div class="map-locating" id="map-locating" role="status">
+  <span class="map-locating__dot" aria-hidden="true"></span>
+  <p>{% translate "Finding your location…" %}</p>
+</div>
 {{ markers|json_script:"adventure-markers" }}
 {% for adventure in adventures %}
 <template id="adventure-popup-{{ adventure.pk }}">

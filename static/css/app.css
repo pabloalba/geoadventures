@@ -1712,6 +1712,59 @@ body.full-screen {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--night) 20%, transparent);
 }
 
+/* Covers the world view while the first position is found: the player's dot, pulsing. */
+.map-locating {
+  position: absolute;
+  z-index: 1001;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: var(--gutter);
+  background: var(--mist);
+  font-weight: 700;
+  color: var(--ink);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.map-locating p {
+  margin: 0;
+}
+
+.map-locating--done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.map-locating__dot {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--night);
+  animation: locating 1.4s ease-out infinite;
+}
+
+@keyframes locating {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--night) 35%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 1.5rem transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-locating,
+  .map-locating__dot {
+    transition: none;
+    animation: none;
+  }
+}
+
 .map-button--center {
   right: calc(env(safe-area-inset-right) + 0.75rem);
   bottom: calc(env(safe-area-inset-bottom) + 3rem);

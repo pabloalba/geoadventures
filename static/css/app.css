@@ -1647,6 +1647,11 @@ body.full-screen {
   font-size: 1.5rem;
 }
 
+/* The dot's own pane has no size: without this, the global svg max-width makes it 0 wide. */
+.map .leaflet-player-pane svg {
+  max-width: none;
+}
+
 /* The player's position: dark dot with a white ring, readable on light tiles in sunlight. */
 .map .player-dot {
   fill: var(--night);

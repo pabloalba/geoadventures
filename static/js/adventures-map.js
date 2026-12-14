@@ -57,6 +57,12 @@ map.on("popupopen popupclose", (event) => {
 // denied, no signal, timeout) the map stays on the world view.
 let dot = null;
 let accuracy = null;
+
+// The dot has its own pane above the markers (600) and below popups (700), so markers
+// never hide it; taps go through it to the markers below.
+map.createPane("player");
+map.getPane("player").style.zIndex = 650;
+map.getPane("player").style.pointerEvents = "none";
 const locating = document.getElementById("map-locating");
 
 function stopLocating() {
@@ -85,6 +91,7 @@ map.on("locationfound", (event) => {
     radius: 8,
     className: "player-dot",
     interactive: false,
+    pane: "player",
   }).addTo(map);
   map.setView(event.latlng, 16);
   centerButton.hidden = false;

@@ -13,15 +13,13 @@
   {% block head %}{% endblock %}
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   {% block app_bar %}
   <header class="app-bar">
     <a class="app-bar__brand" href="{% url 'home' %}" aria-label="GeoAdventures">
       <img src="{% static 'icons/logo-128.png' %}" alt="" width="36" height="36">
-      <span class="app-bar__wordmark">GeoAdventures</span>
     </a>
     {% if user.is_authenticated %}
-    <span class="app-bar__user">{{ user }}</span>
     <button class="app-bar__menu-button" type="button" popovertarget="app-menu" aria-label="{% translate 'Menu' %}">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -32,6 +30,8 @@
         {% csrf_token %}
         <button class="app-menu__item" type="submit">{% translate "Log out" %}</button>
       </form>
+      <hr class="app-menu__separator">
+      <p class="app-menu__user">{{ user }}</p>
     </nav>
     {% endif %}
   </header>

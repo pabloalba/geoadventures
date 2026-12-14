@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:36+0000\n"
+"POT-Creation-Date: 2026-12-14 09:08+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -25,22 +25,23 @@ msgstr "nombre"
 msgid "language"
 msgstr "idioma"
 
-#: templates/adventures.html:4 templates/adventures.html:8
+#: templates/adventures.html:4
 msgid "Adventures"
 msgstr "Aventuras"
 
 #: templates/adventures.html:14
-msgid ""
-"There are no adventures yet. Soon you will be able to play them and create "
-"your own here."
-msgstr ""
-"Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."
+msgid "Map"
+msgstr "Mapa"
 
-#: templates/base.html:25 templates/base.html:30
+#: templates/adventures.html:16
+msgid "Center on me"
+msgstr "Centrar en mí"
+
+#: templates/base.html:23 templates/base.html:28
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/base.html:33
+#: templates/base.html:31
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -75,3 +76,9 @@ msgstr ""
 #: templates/offline.html:41
 msgid "Try again"
 msgstr "Reintentar"
+
+#~ msgid ""
+#~ "There are no adventures yet. Soon you will be able to play them and "
+#~ "create your own here."
+#~ msgstr ""
+#~ "Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."

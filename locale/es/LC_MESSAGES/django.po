@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:51+0000\n"
+"POT-Creation-Date: 2026-12-14 12:11+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -679,7 +679,8 @@ msgstr "Mapa de los puntos"
 
 #: templates/waypoints.html:28
 msgid "Drag a waypoint by its handle to change the order."
-msgstr "Arrastra un punto por su asa para cambiar el orden."
+msgstr ""
+"Para cambiar el orden, arrastra los puntos desde el icono de la derecha."
 
 #: templates/waypoints.html:40
 msgid "Waypoint"
@@ -717,6 +718,10 @@ msgid ""
 msgstr ""
 "Todavía no hay puntos. Añade los lugares a los que caminarán los jugadores, "
 "cada uno con un reto que resolver allí."
+
+#: templates/waypoints.html:90
+msgid "Go back"
+msgstr "Volver"
 
 #~ msgid "Tap the map to place the waypoint. Drag the pin to adjust it."
 #~ msgstr ""

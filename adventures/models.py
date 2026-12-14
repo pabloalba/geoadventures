@@ -149,7 +149,7 @@ class Adventure(ImagesModel):
         UP_TO_120 = "61-120", _("61–120 min")
         OVER_120 = "120+", _("120+ min")
 
-    # How close the player must be to a point to unlock it; 0 means from any distance.
+    # How close the player must be to a quest to unlock it; 0 means from any distance.
     class UnlockDistance(models.IntegerChoices):
         M10 = 10, _("10 m")
         M50 = 50, _("50 m")
@@ -177,7 +177,7 @@ class Adventure(ImagesModel):
     )
     # A list of slugs from TAGS.
     tags = models.JSONField(_("tags"), default=list, blank=True)
-    # Sequential: the points must be reached in order, each one unlocks the next.
+    # Sequential: the quests must be reached in order, each one unlocks the next.
     is_sequential = models.BooleanField(_("sequential"), default=False)
     unlock_distance_m = models.PositiveIntegerField(
         _("distance to unlock a quest"),
@@ -207,7 +207,7 @@ class Adventure(ImagesModel):
 
     # Both read quests.all(), so a list of adventures can prefetch them.
     @property
-    def point_count(self):
+    def quest_count(self):
         return len(self.quests.all())
 
     @property

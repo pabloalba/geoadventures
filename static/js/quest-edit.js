@@ -32,7 +32,7 @@
   function showSurroundings(map) {
     if (others.length) {
       map.fitBounds(
-        others.map((w) => [w.lat, w.lng]),
+        others.map((other) => [other.lat, other.lng]),
         { padding: [48, 48], maxZoom: ZOOM },
       );
     } else {

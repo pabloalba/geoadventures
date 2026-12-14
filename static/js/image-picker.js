@@ -36,6 +36,9 @@ async function shrink(file) {
   }
 }
 
+// Photos being shrunk: the form's submit button stays disabled until all are done.
+let shrinking = 0;
+
 // Delegated, so pickers added to the page later (options of a challenge) work too.
 document.addEventListener("change", async (event) => {
   const input = event.target;
@@ -46,6 +49,7 @@ document.addEventListener("change", async (event) => {
   const original = input.files[0];
   if (!original) return;
   // Not sent until the shrunk photo has replaced the original.
+  shrinking += 1;
   submit.disabled = true;
   let file = original;
   try {
@@ -58,7 +62,8 @@ document.addEventListener("change", async (event) => {
   } catch {
     file = original;
   } finally {
-    submit.disabled = false;
+    shrinking -= 1;
+    submit.disabled = shrinking > 0;
   }
   if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
   preview.src = URL.createObjectURL(file);

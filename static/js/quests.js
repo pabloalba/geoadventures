@@ -22,7 +22,7 @@ if (list) {
     markers.set(String(quest.id), marker);
   }
   map.fitBounds(
-    quests.map((w) => [w.lat, w.lng]),
+    quests.map((quest) => [quest.lat, quest.lng]),
     { padding: [48, 48], maxZoom: 17 },
   );
 
@@ -53,22 +53,36 @@ if (list) {
     card.classList.add("quest-card--found");
   }
 
+  // One request at a time, so the server can't store them out of order: a move made
+  // while one is on its way is sent after it, with the order of that moment.
+  let saving = false;
+  let resend = false;
+
   async function saveOrder() {
     renumber();
-    const body = new URLSearchParams();
-    for (const card of cards()) body.append("ids", card.dataset.id);
-    status.textContent = "";
-    let ok = false;
-    try {
-      const response = await fetch(list.dataset.orderUrl, {
-        method: "POST",
-        headers: { "X-CSRFToken": list.dataset.csrf },
-        body,
-      });
-      ok = response.ok;
-    } catch {
-      ok = false;
+    if (saving) {
+      resend = true;
+      return;
     }
+    saving = true;
+    status.textContent = "";
+    let ok;
+    do {
+      resend = false;
+      const body = new URLSearchParams();
+      for (const card of cards()) body.append("ids", card.dataset.id);
+      try {
+        const response = await fetch(list.dataset.orderUrl, {
+          method: "POST",
+          headers: { "X-CSRFToken": list.dataset.csrf },
+          body,
+        });
+        ok = response.ok;
+      } catch {
+        ok = false;
+      }
+    } while (resend);
+    saving = false;
     status.textContent = ok ? status.dataset.saved : status.dataset.error;
     status.classList.toggle("order-status--error", !ok);
   }

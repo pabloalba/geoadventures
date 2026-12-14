@@ -27,7 +27,7 @@ def adventures_map(request):
     played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
         adventure.pk for adventure in adventures
     }
-    # The points completed in each of them: one segment per point, filled when done.
+    # The quests completed in each of them: one segment per quest, filled when done.
     done = dict(
         Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
         .values("playthrough__adventure_id")

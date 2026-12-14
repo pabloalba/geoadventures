@@ -21,7 +21,7 @@
   {% if waypoint.pk %}{% translate "Edit waypoint" %}{% else %}{% translate "Add waypoint" %}{% endif %}
 </h1>
 
-<form class="settings waypoint-form" method="post" enctype="multipart/form-data" novalidate>
+<form class="settings waypoint-form" method="post" enctype="multipart/form-data">
   {% csrf_token %}
 
   <div class="field position-field" id="position-field">

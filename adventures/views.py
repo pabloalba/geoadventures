@@ -1,3 +1,5 @@
+import unicodedata
+
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpResponse, HttpResponseBadRequest
@@ -13,13 +15,20 @@ from .models import TAG_ICONS, Adventure, Waypoint
 def my_adventures(request):
     tab = "created" if request.GET.get("tab") == "created" else "played"
     if tab == "created":
-        adventures = request.user.adventures.order_by("-updated_at").prefetch_related(
-            "waypoints"
+        adventures = sorted(
+            request.user.adventures.order_by("pk").prefetch_related("waypoints"),
+            key=lambda adventure: sort_key(adventure.name),
         )
     else:
         # Nothing can be played yet.
         adventures = Adventure.objects.none()
     return render(request, "my_adventures.html", {"tab": tab, "adventures": adventures})
+
+
+def sort_key(text):
+    """Sorts text alphabetically ignoring case and accents: "Ávila" goes with the A's."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
 
 
 @login_required
@@ -33,7 +42,8 @@ def adventure_edit(request, pk=None):
     if request.method == "POST":
         form = AdventureForm(request.POST, request.FILES, instance=adventure)
         if form.is_valid():
-            adventure = form.save()
+            with transaction.atomic():
+                adventure = form.save()
             if pk is None:
                 # A new adventure goes on to get its waypoints.
                 return redirect(reverse("waypoints", args=[adventure.pk]) + "?saved=1")

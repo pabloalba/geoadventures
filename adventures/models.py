@@ -50,7 +50,7 @@ TAG_CHOICES = [(slug, label) for slug, _icon, label in TAGS]
 
 
 def adventure_image_path(instance, filename):
-    # Used by every image of the app (adventures, waypoints, options).
+    # Used by every image of the app (adventures, quests, options).
     # A random name: uploads never collide and the user's file name is not published.
     # Always .jpg: every stored image is a JPEG (see process_image).
     return f"adventures/{uuid4().hex}.jpg"
@@ -132,7 +132,7 @@ class ImagesModel(models.Model):
 
 
 def distance_m(a, b):
-    """Great-circle distance between two waypoints, in metres (haversine)."""
+    """Great-circle distance between two quests, in metres (haversine)."""
     lat1, lng1, lat2, lng2 = map(radians, (a.lat, a.lng, b.lat, b.lng))
     h = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lng2 - lng1) / 2) ** 2
     return 2 * 6_371_000 * asin(sqrt(h))
@@ -205,20 +205,20 @@ class Adventure(ImagesModel):
         ]
         return sorted(tags, key=lambda tag: str(tag["label"]).casefold())
 
-    # Both read waypoints.all(), so a list of adventures can prefetch them.
+    # Both read quests.all(), so a list of adventures can prefetch them.
     @property
     def point_count(self):
-        return len(self.waypoints.all())
+        return len(self.quests.all())
 
     @property
     def distance_km(self):
-        """Length of the straight lines joining the waypoints in order."""
-        waypoints = list(self.waypoints.all())
-        return sum(distance_m(a, b) for a, b in zip(waypoints, waypoints[1:])) / 1000
+        """Length of the straight lines joining the quests in order."""
+        quests = list(self.quests.all())
+        return sum(distance_m(a, b) for a, b in zip(quests, quests[1:])) / 1000
 
 
-class Waypoint(ImagesModel):
-    class QuestType(models.TextChoices):
+class Quest(ImagesModel):
+    class ChallengeType(models.TextChoices):
         FREE = "free", _("Free response")
         CHOICE = "choice", _("Multiple choice")
         COMPLETE = "complete", _("Mark as complete")
@@ -226,28 +226,28 @@ class Waypoint(ImagesModel):
     adventure = models.ForeignKey(
         Adventure,
         on_delete=models.CASCADE,
-        related_name="waypoints",
+        related_name="quests",
         verbose_name=_("adventure"),
     )
-    # Not unique: reordering rewrites every waypoint's order at once.
+    # Not unique: reordering rewrites every quest's order at once.
     order = models.PositiveIntegerField(_("order"), default=0)
     name = models.CharField(_("name"), max_length=120)
     lat = models.FloatField(_("latitude"))
     lng = models.FloatField(_("longitude"))
     description = models.TextField(_("description"), blank=True)
     image = models.ImageField(_("image"), upload_to=adventure_image_path, blank=True)
-    quest_type = models.CharField(
-        _("type of challenge"), max_length=10, choices=QuestType, default=QuestType.FREE
+    challenge_type = models.CharField(
+        _("type of challenge"), max_length=10, choices=ChallengeType, default=ChallengeType.FREE
     )
     # The question (free response, multiple choice) or the task (mark as complete).
-    quest_text = models.TextField(_("challenge"), blank=True)
-    quest_image = models.ImageField(
+    challenge_text = models.TextField(_("challenge"), blank=True)
+    challenge_image = models.ImageField(
         _("challenge image"), upload_to=adventure_image_path, blank=True
     )
     # Free response only: one accepted answer per line.
     accepted_answers = models.TextField(_("accepted answers"), blank=True)
 
-    image_fields = ("image", "quest_image")
+    image_fields = ("image", "challenge_image")
 
     class Meta:
         ordering = ["order", "pk"]
@@ -259,10 +259,10 @@ class Waypoint(ImagesModel):
 
 
 class Option(ImagesModel):
-    """An option of a multiple choice quest: a text, an image or both."""
+    """An option of a multiple choice challenge: a text, an image or both."""
 
-    waypoint = models.ForeignKey(
-        Waypoint,
+    quest = models.ForeignKey(
+        Quest,
         on_delete=models.CASCADE,
         related_name="options",
         verbose_name=_("quest"),
@@ -314,8 +314,8 @@ class Playthrough(models.Model):
 
 
 class Attempt(models.Model):
-    """An answer given to a waypoint's quest during a playthrough. Every attempt is kept:
-    a waypoint is done once it has a correct one."""
+    """An answer given to a quest's challenge during a playthrough. Every attempt is kept:
+    a quest is done once it has a correct one."""
 
     playthrough = models.ForeignKey(
         Playthrough,
@@ -323,8 +323,8 @@ class Attempt(models.Model):
         related_name="attempts",
         verbose_name=_("playthrough"),
     )
-    waypoint = models.ForeignKey(
-        Waypoint,
+    quest = models.ForeignKey(
+        Quest,
         on_delete=models.CASCADE,
         related_name="attempts",
         verbose_name=_("quest"),
@@ -338,12 +338,12 @@ class Attempt(models.Model):
         verbose_name_plural = _("attempts")
 
     def __str__(self):
-        return f"{self.playthrough} · {self.waypoint}"
+        return f"{self.playthrough} · {self.quest}"
 
 
 # Django never deletes a file by itself. These remove the images and their thumbnails when
 # a model stops using them, once the database change is committed, so a failed save never
-# loses a file. Deleting an adventure deletes its waypoints and options one by one, so
+# loses a file. Deleting an adventure deletes its quests and options one by one, so
 # their images go too.
 
 
@@ -372,6 +372,6 @@ def delete_images(sender, instance, **kwargs):
             delete_image_on_commit(image.storage, image.name)
 
 
-for model in (Adventure, Waypoint, Option):
+for model in (Adventure, Quest, Option):
     pre_save.connect(delete_replaced_images, sender=model)
     post_delete.connect(delete_images, sender=model)

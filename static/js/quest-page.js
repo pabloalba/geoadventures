@@ -1,11 +1,11 @@
-// A point's page in play mode: the player's live distance to the point, and the quest
+// A quest's page in play mode: the player's live distance to the quest, and the challenge
 // button, enabled while the player is within the adventure's unlock distance. With "any
 // distance" (0) the page is rendered already near, and only the distance changes.
-const point = document.querySelector("[data-point]");
-const target = { lat: Number(point.dataset.lat), lng: Number(point.dataset.lng) };
-const unlockDistance = Number(point.dataset.unlockDistance);
-const distanceText = point.querySelector("[data-distance]");
-const quest = point.querySelector("[data-quest]");
+const page = document.querySelector("[data-quest]");
+const target = { lat: Number(page.dataset.lat), lng: Number(page.dataset.lng) };
+const unlockDistance = Number(page.dataset.unlockDistance);
+const distanceText = page.querySelector("[data-distance]");
+const challenge = page.querySelector("[data-challenge]");
 
 // Great-circle distance in metres (haversine).
 function distanceTo({ latitude, longitude }) {
@@ -28,20 +28,20 @@ function formatDistance(distance) {
 }
 
 function setNear(near) {
-  for (const element of point.querySelectorAll("[data-when]")) {
+  for (const element of page.querySelectorAll("[data-when]")) {
     element.hidden = (element.dataset.when === "near") !== near;
   }
   if (near) {
-    quest.href = quest.dataset.href;
-    quest.removeAttribute("aria-disabled");
+    challenge.href = challenge.dataset.href;
+    challenge.removeAttribute("aria-disabled");
   } else {
-    quest.removeAttribute("href");
-    quest.setAttribute("aria-disabled", "true");
+    challenge.removeAttribute("href");
+    challenge.setAttribute("aria-disabled", "true");
   }
 }
 
 function unavailable() {
-  distanceText.textContent = point.dataset.unavailable;
+  distanceText.textContent = page.dataset.unavailable;
 }
 
 if ("geolocation" in navigator) {
@@ -49,7 +49,7 @@ if ("geolocation" in navigator) {
     (position) => {
       const distance = distanceTo(position.coords);
       distanceText.textContent = formatDistance(distance);
-      if (quest && unlockDistance > 0) setNear(distance <= unlockDistance);
+      if (challenge && unlockDistance > 0) setNear(distance <= unlockDistance);
     },
     unavailable,
     { enableHighAccuracy: true },

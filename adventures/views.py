@@ -8,8 +8,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from .forms import AdventureForm, WaypointForm, option_formset
-from .models import TAG_ICONS, Adventure, Attempt, Playthrough, Waypoint
+from .forms import AdventureForm, QuestForm, option_formset
+from .models import TAG_ICONS, Adventure, Attempt, Playthrough, Quest
 
 
 def playable(user):
@@ -20,9 +20,9 @@ def playable(user):
 @login_required
 def adventures_map(request):
     """The map of adventures: the public ones and the user's own (also private), each at
-    its first waypoint. Adventures without waypoints have no place on the map yet."""
-    adventures = playable(request.user).prefetch_related("waypoints")
-    adventures = [adventure for adventure in adventures if adventure.waypoints.all()]
+    its first quest. Adventures without quests have no place on the map yet."""
+    adventures = playable(request.user).prefetch_related("quests")
+    adventures = [adventure for adventure in adventures if adventure.quests.all()]
     # The ones on the map the user has started.
     played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
         adventure.pk for adventure in adventures
@@ -31,21 +31,21 @@ def adventures_map(request):
     done = dict(
         Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
         .values("playthrough__adventure_id")
-        .annotate(count=Count("waypoint", distinct=True))
+        .annotate(count=Count("quest", distinct=True))
         .values_list("playthrough__adventure_id", "count")
     )
     for adventure in adventures:
         if adventure.pk in played:
             adventure.done = done.get(adventure.pk, 0)
             adventure.progress = [
-                number < adventure.done for number in range(len(adventure.waypoints.all()))
+                number < adventure.done for number in range(len(adventure.quests.all()))
             ]
     markers = [
         {
             "id": adventure.pk,
             "name": adventure.name,
-            "lat": adventure.waypoints.all()[0].lat,
-            "lng": adventure.waypoints.all()[0].lng,
+            "lat": adventure.quests.all()[0].lat,
+            "lng": adventure.quests.all()[0].lng,
             "mine": adventure.created_by_id == request.user.pk,
             "played": adventure.pk in played,
         }
@@ -59,50 +59,50 @@ def adventures_map(request):
 
 
 def play_states(user, adventure):
-    """The adventure's waypoints, each with its number and its state for the user: done
-    (its quest answered right), blocked (in sequential adventures, every waypoint after
-    the first one not done) or available. Also the number of the waypoint to complete
+    """The adventure's quests, each with its number and its state for the user: done
+    (its challenge answered right), blocked (in sequential adventures, every quest after
+    the first one not done) or available. Also the number of the quest to complete
     before the blocked ones (None if none is blocked)."""
     done = set(
         Attempt.objects.filter(
             playthrough__user=user, playthrough__adventure=adventure, is_correct=True
-        ).values_list("waypoint_id", flat=True)
+        ).values_list("quest_id", flat=True)
     )
-    waypoints = list(adventure.waypoints.all())
+    quests = list(adventure.quests.all())
     next_number = None
-    for number, waypoint in enumerate(waypoints, 1):
-        waypoint.number = number
-        if waypoint.pk in done:
-            waypoint.state = "done"
+    for number, quest in enumerate(quests, 1):
+        quest.number = number
+        if quest.pk in done:
+            quest.state = "done"
         elif next_number:
-            waypoint.state = "blocked"
+            quest.state = "blocked"
         else:
-            waypoint.state = "available"
+            quest.state = "available"
             if adventure.is_sequential:
                 next_number = number
-    return waypoints, next_number
+    return quests, next_number
 
 
 @login_required
 def adventure_play(request, pk):
     """Play an adventure: a public one or one of the user's own. POST starts it (or
-    continues it, if already started). GET shows the map of its waypoints, by state."""
+    continues it, if already started). GET shows the map of its quests, by state."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
     if request.method == "POST":
         Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
         return redirect("adventure-play", adventure.pk)
-    waypoints, next_number = play_states(request.user, adventure)
+    quests, next_number = play_states(request.user, adventure)
     return render(
         request,
         "adventure_play.html",
         {
             "adventure": adventure,
-            "waypoints": waypoints,
+            "quests": quests,
             "next_number": next_number,
-            "states": {waypoint.state for waypoint in waypoints},
+            "states": {quest.state for quest in quests},
             "points": [
-                {**marker(waypoint, waypoint.number), "state": waypoint.state}
-                for waypoint in waypoints
+                {**marker(quest, quest.number), "state": quest.state}
+                for quest in quests
             ],
         },
     )
@@ -118,33 +118,33 @@ def adventure_progress_delete(request, pk):
 
 
 @login_required
-def waypoint_quest(request, pk, waypoint_pk):
-    """A waypoint's page, from play mode: its name, image and description, and the button
-    to play its quest. The page enables the button when the player is close enough."""
+def quest_page(request, pk, quest_pk):
+    """A quest's page, from play mode: its name, image and description, and the button
+    to play its challenge. The page enables the button when the player is close enough."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
-    waypoints, next_number = play_states(request.user, adventure)
-    waypoint = next((w for w in waypoints if w.pk == waypoint_pk), None)
-    if waypoint is None:
+    quests, next_number = play_states(request.user, adventure)
+    quest = next((q for q in quests if q.pk == quest_pk), None)
+    if quest is None:
         raise Http404
     return render(
         request,
-        "waypoint_quest.html",
+        "quest.html",
         {
             "adventure": adventure,
-            "waypoint": waypoint,
-            "count": len(waypoints),
+            "quest": quest,
+            "count": len(quests),
             "next_number": next_number,
         },
     )
 
 
 @login_required
-def waypoint_quest_play(request, pk, waypoint_pk):
-    """Playing a waypoint's quest. Not built yet: the page says so."""
+def quest_challenge(request, pk, quest_pk):
+    """Playing a quest's challenge. Not built yet: the page says so."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
-    waypoint = get_object_or_404(adventure.waypoints, pk=waypoint_pk)
+    quest = get_object_or_404(adventure.quests, pk=quest_pk)
     return render(
-        request, "waypoint_quest_play.html", {"adventure": adventure, "waypoint": waypoint}
+        request, "quest_challenge.html", {"adventure": adventure, "quest": quest}
     )
 
 
@@ -153,7 +153,7 @@ def my_adventures(request):
     tab = "created" if request.GET.get("tab") == "created" else "played"
     if tab == "created":
         adventures = sorted(
-            request.user.adventures.order_by("pk").prefetch_related("waypoints"),
+            request.user.adventures.order_by("pk").prefetch_related("quests"),
             key=lambda adventure: sort_key(adventure.name),
         )
     else:
@@ -162,7 +162,7 @@ def my_adventures(request):
             playable(request.user)
             .filter(playthroughs__user=request.user)
             .order_by("-playthroughs__started_at")
-            .prefetch_related("waypoints")
+            .prefetch_related("quests")
         )
     return render(request, "my_adventures.html", {"tab": tab, "adventures": adventures})
 
@@ -187,8 +187,8 @@ def adventure_edit(request, pk=None):
             with transaction.atomic():
                 adventure = form.save()
             if pk is None:
-                # A new adventure goes on to get its waypoints.
-                return redirect(reverse("waypoints", args=[adventure.pk]) + "?saved=1")
+                # A new adventure goes on to get its quests.
+                return redirect(reverse("quests", args=[adventure.pk]) + "?saved=1")
             return redirect(reverse("my-adventures") + "?tab=created")
     else:
         form = AdventureForm(instance=adventure)
@@ -213,27 +213,27 @@ def own_adventure(request, pk):
     return get_object_or_404(Adventure, pk=pk, created_by=request.user)
 
 
-def marker(waypoint, number):
+def marker(quest, number):
     return {
-        "id": waypoint.pk,
-        "name": waypoint.name,
-        "lat": waypoint.lat,
-        "lng": waypoint.lng,
+        "id": quest.pk,
+        "name": quest.name,
+        "lat": quest.lat,
+        "lng": quest.lng,
         "number": number,
     }
 
 
 @login_required
-def waypoints(request, pk):
+def quests(request, pk):
     adventure = own_adventure(request, pk)
-    waypoints = adventure.waypoints.prefetch_related("options")
+    quests = adventure.quests.prefetch_related("options")
     return render(
         request,
-        "waypoints.html",
+        "quests.html",
         {
             "adventure": adventure,
-            "waypoints": waypoints,
-            "markers": [marker(w, n) for n, w in enumerate(waypoints, 1)],
+            "quests": quests,
+            "markers": [marker(q, n) for n, q in enumerate(quests, 1)],
             "saved": "saved" in request.GET,
         },
     )
@@ -241,80 +241,80 @@ def waypoints(request, pk):
 
 @login_required
 @require_POST
-def waypoint_order(request, pk):
-    """Stores a new order of the adventure's waypoints: every waypoint id, in order."""
+def quest_order(request, pk):
+    """Stores a new order of the adventure's quests: every quest id, in order."""
     adventure = own_adventure(request, pk)
     ids = request.POST.getlist("ids")
-    waypoints = {str(w.pk): w for w in adventure.waypoints.all()}
-    if sorted(ids) != sorted(waypoints):
+    quests = {str(q.pk): q for q in adventure.quests.all()}
+    if sorted(ids) != sorted(quests):
         return HttpResponseBadRequest()
-    for order, waypoint_id in enumerate(ids):
-        waypoints[waypoint_id].order = order
-    Waypoint.objects.bulk_update(waypoints.values(), ["order"])
+    for order, quest_id in enumerate(ids):
+        quests[quest_id].order = order
+    Quest.objects.bulk_update(quests.values(), ["order"])
     return HttpResponse(status=204)
 
 
 @login_required
-def waypoint_edit(request, pk, waypoint_pk=None):
-    """Create a waypoint (without waypoint_pk) or edit one, with its quest's options."""
+def quest_edit(request, pk, quest_pk=None):
+    """Create a quest (without quest_pk) or edit one, with its challenge's options."""
     adventure = own_adventure(request, pk)
-    others = list(adventure.waypoints.all())
-    if waypoint_pk is None:
-        waypoint = Waypoint(adventure=adventure)
+    others = list(adventure.quests.all())
+    if quest_pk is None:
+        quest = Quest(adventure=adventure)
         number = len(others) + 1
     else:
-        waypoint = get_object_or_404(Waypoint, pk=waypoint_pk, adventure=adventure)
-        number = others.index(waypoint) + 1
-    # A quest without options starts with two empty ones.
-    OptionFormSet = option_formset(extra=0 if waypoint.pk and waypoint.options.exists() else 2)
+        quest = get_object_or_404(Quest, pk=quest_pk, adventure=adventure)
+        number = others.index(quest) + 1
+    # A challenge without options starts with two empty ones.
+    OptionFormSet = option_formset(extra=0 if quest.pk and quest.options.exists() else 2)
 
     if request.method == "POST":
-        form = WaypointForm(request.POST, request.FILES, instance=waypoint)
-        options = OptionFormSet(request.POST, request.FILES, instance=waypoint, prefix="options")
-        is_choice = form.data.get("quest_type") == Waypoint.QuestType.CHOICE
-        # Options only matter (and are only checked) in multiple choice quests.
+        form = QuestForm(request.POST, request.FILES, instance=quest)
+        options = OptionFormSet(request.POST, request.FILES, instance=quest, prefix="options")
+        is_choice = form.data.get("challenge_type") == Quest.ChallengeType.CHOICE
+        # Options only matter (and are only checked) in multiple choice challenges.
         if form.is_valid() and (not is_choice or options.is_valid()):
             with transaction.atomic():
-                save_waypoint(form, options if is_choice else None)
-            return redirect("waypoints", adventure.pk)
+                save_quest(form, options if is_choice else None)
+            return redirect("quests", adventure.pk)
     else:
-        form = WaypointForm(instance=waypoint)
-        options = OptionFormSet(instance=waypoint, prefix="options")
+        form = QuestForm(instance=quest)
+        options = OptionFormSet(instance=quest, prefix="options")
 
     return render(
         request,
-        "waypoint_edit.html",
+        "quest_edit.html",
         {
             "adventure": adventure,
-            "waypoint": waypoint,
+            "quest": quest,
             "number": number,
             "form": form,
             "options": options,
             "map_data": {
                 "number": number,
-                "others": [marker(w, n) for n, w in enumerate(others, 1) if w != waypoint],
+                "others": [marker(q, n) for n, q in enumerate(others, 1) if q != quest],
             },
         },
     )
 
 
-def save_waypoint(form, options):
-    """Saves the waypoint and, for a multiple choice quest, its options (options is None
-    for other quests: their options are deleted)."""
-    waypoint = form.save(commit=False)
-    if waypoint.pk is None:
-        last = waypoint.adventure.waypoints.order_by("-order").first()
-        waypoint.order = last.order + 1 if last else 0
-    waypoint.save()
+def save_quest(form, options):
+    """Saves the quest and, for a multiple choice challenge, its options (options is None
+    for other challenges: their options are deleted)."""
+    quest = form.save(commit=False)
+    if quest.pk is None:
+        last = quest.adventure.quests.order_by("-order").first()
+        quest.order = last.order + 1 if last else 0
+    quest.save()
     if options is None:
-        waypoint.options.all().delete()
+        quest.options.all().delete()
         return
     for option_form in options.deleted_forms:
         if option_form.instance.pk:
             option_form.instance.delete()
     for order, option_form in enumerate(options.kept_forms()):
         option = option_form.save(commit=False)
-        option.waypoint = waypoint
+        option.quest = quest
         option.order = order
         option.is_correct = option_form.prefix == options.correct
         option.save()
@@ -322,7 +322,7 @@ def save_waypoint(form, options):
 
 @login_required
 @require_POST
-def waypoint_delete(request, pk, waypoint_pk):
+def quest_delete(request, pk, quest_pk):
     adventure = own_adventure(request, pk)
-    get_object_or_404(Waypoint, pk=waypoint_pk, adventure=adventure).delete()
-    return redirect("waypoints", adventure.pk)
+    get_object_or_404(Quest, pk=quest_pk, adventure=adventure).delete()
+    return redirect("quests", adventure.pk)

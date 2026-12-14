@@ -7,7 +7,7 @@
   <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
   <script src="{% static 'vendor/sortable/Sortable.min.js' %}" defer></script>
   <script src="{% static 'js/map-pins.js' %}" defer></script>
-  <script src="{% static 'js/waypoints.js' %}" defer></script>
+  <script src="{% static 'js/quests.js' %}" defer></script>
 {% endblock %}
 {% block main_class %}page{% endblock %}
 
@@ -19,43 +19,43 @@
 <h1>{% translate "Quests" %}</h1>
 {% if saved %}<p class="settings__status" role="status">{% translate "Adventure saved." %}</p>{% endif %}
 
-{% if waypoints %}
-<div class="mini-map" id="waypoints-map" role="region" aria-label="{% translate 'Map of the quests' %}"
+{% if quests %}
+<div class="mini-map" id="quests-map" role="region" aria-label="{% translate 'Map of the quests' %}"
      data-sequential="{{ adventure.is_sequential|yesno:'true,false' }}"></div>
-{{ markers|json_script:"waypoint-markers" }}
+{{ markers|json_script:"quest-markers" }}
 
-{% if waypoints|length > 1 %}
+{% if quests|length > 1 %}
 <p class="list-help">{% translate "Drag a quest by its handle to change the order." %}</p>
 {% endif %}
-<ol class="waypoint-list" id="waypoint-list"
-    data-order-url="{% url 'waypoint-order' adventure.pk %}" data-csrf="{{ csrf_token }}">
-  {% for waypoint in waypoints %}
-  <li class="waypoint-card" data-id="{{ waypoint.pk }}">
-    <div class="waypoint-card__media{% if waypoint.image %} waypoint-card__media--photo{% endif %}">
-      {% if waypoint.image %}<img alt="" loading="lazy" width="72" height="72" src="{{ waypoint.thumbnail_url }}">{% endif %}
+<ol class="quest-list" id="quest-list"
+    data-order-url="{% url 'quest-order' adventure.pk %}" data-csrf="{{ csrf_token }}">
+  {% for quest in quests %}
+  <li class="quest-card" data-id="{{ quest.pk }}">
+    <div class="quest-card__media{% if quest.image %} quest-card__media--photo{% endif %}">
+      {% if quest.image %}<img alt="" loading="lazy" width="72" height="72" src="{{ quest.thumbnail_url }}">{% endif %}
       <span class="pin" aria-hidden="true"><span class="pin__number">{{ forloop.counter }}</span></span>
     </div>
-    <div class="waypoint-card__main">
-      <h2 class="waypoint-card__name">
-        <span class="visually-hidden">{% translate "Quest" %} <span class="waypoint-card__sr-number">{{ forloop.counter }}</span>:</span>
-        <a href="{% url 'waypoint-edit' adventure.pk waypoint.pk %}">{{ waypoint.name }}</a>
+    <div class="quest-card__main">
+      <h2 class="quest-card__name">
+        <span class="visually-hidden">{% translate "Quest" %} <span class="quest-card__sr-number">{{ forloop.counter }}</span>:</span>
+        <a href="{% url 'quest-edit' adventure.pk quest.pk %}">{{ quest.name }}</a>
       </h2>
-      <p class="waypoint-card__quest">
-        {% if waypoint.quest_type == "choice" %}
+      <p class="quest-card__challenge">
+        {% if quest.challenge_type == "choice" %}
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="5.5" cy="6.5" r="2"/><circle cx="5.5" cy="17.5" r="2"/><path d="M10.5 6.5h9M10.5 17.5h9"/><circle class="filled" cx="5.5" cy="12" r="2"/><path d="M10.5 12h9"/></svg>
-        {% blocktranslate count counter=waypoint.options.all|length %}Multiple choice, {{ counter }} option{% plural %}Multiple choice, {{ counter }} options{% endblocktranslate %}
-        {% elif waypoint.quest_type == "free" %}
+        {% blocktranslate count counter=quest.options.all|length %}Multiple choice, {{ counter }} option{% plural %}Multiple choice, {{ counter }} options{% endblocktranslate %}
+        {% elif quest.challenge_type == "free" %}
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 19.5h16M14.5 5l3 3L9 16.5H6v-3Z"/></svg>
-        {{ waypoint.get_quest_type_display }}
+        {{ quest.get_challenge_type_display }}
         {% else %}
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
-        {{ waypoint.get_quest_type_display }}
+        {{ quest.get_challenge_type_display }}
         {% endif %}
       </p>
     </div>
-    {% if waypoints|length > 1 %}
-    <button class="waypoint-card__handle" type="button"
-            aria-label="{% blocktranslate with name=waypoint.name %}Move {{ name }}{% endblocktranslate %}"
+    {% if quests|length > 1 %}
+    <button class="quest-card__handle" type="button"
+            aria-label="{% blocktranslate with name=quest.name %}Move {{ name }}{% endblocktranslate %}"
             aria-describedby="order-keys">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
         <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
@@ -81,7 +81,7 @@
 </div>
 {% endif %}
 
-<a class="button button--create button--wide" href="{% url 'waypoint-create' adventure.pk %}">
+<a class="button button--create button--wide" href="{% url 'quest-create' adventure.pk %}">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
   {% translate "Add quest" %}
 </a>

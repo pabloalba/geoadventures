@@ -833,10 +833,10 @@ a.segmented__option {
   stroke-linejoin: round;
 }
 
-/* Waypoints */
+/* Quests */
 
-/* The numbered pin: the logo's orange pin with the waypoint's number. The same pin marks
-   the waypoint on the maps, on its card and on its form. Sized in px: on the maps its
+/* The numbered pin: the logo's orange pin with the quest's number. The same pin marks
+   the quest on the maps, on its card and on its form. Sized in px: on the maps its
    tip must match the marker's anchor (map-pins.js). */
 .pin {
   position: relative;
@@ -866,7 +866,7 @@ a.segmented__option {
   color: #fff;
 }
 
-/* Other waypoints, shown as context on the position picker: smaller and muted. Scaled
+/* Other quests, shown as context on the position picker: smaller and muted. Scaled
    from the tip, so it stays on its position. */
 .pin-marker--other .pin {
   transform: scale(0.8);
@@ -890,7 +890,7 @@ a.segmented__option {
   font-family: var(--font);
 }
 
-/* The waypoint form's map is a still preview: tapping it opens the position picker. */
+/* The quest form's map is a still preview: tapping it opens the position picker. */
 .mini-map--preview {
   height: clamp(11rem, 28svh, 16rem);
 }
@@ -904,8 +904,8 @@ a.segmented__option {
 }
 
 /* In sequential adventures, the logo's dashed trail joins the pins in order. */
-.mini-map .waypoint-trail,
-.map .waypoint-trail {
+.mini-map .quest-trail,
+.map .quest-trail {
   fill: none;
   stroke: var(--night);
   stroke-opacity: 0.75;
@@ -920,7 +920,7 @@ a.segmented__option {
   color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
 
-.waypoint-list {
+.quest-list {
   display: grid;
   gap: 0.6rem;
   margin: 0.6rem 0 0;
@@ -928,9 +928,9 @@ a.segmented__option {
   list-style: none;
 }
 
-/* Waypoint cards: pin (on the photo, if any), name and quest, and the drag handle on
-   the right. The whole card links to the waypoint's form, except the handle. */
-.waypoint-card {
+/* Quest cards: pin (on the photo, if any), name and challenge, and the drag handle on
+   the right. The whole card links to the quest's form, except the handle. */
+.quest-card {
   position: relative;
   display: grid;
   grid-template-columns: 4.5rem 1fr auto;
@@ -944,16 +944,16 @@ a.segmented__option {
     0 0.6rem 1.25rem -0.8rem color-mix(in srgb, var(--night) 40%, transparent);
 }
 
-.waypoint-card:has(a:focus-visible) {
+.quest-card:has(a:focus-visible) {
   outline: 3px solid var(--pin);
   outline-offset: 2px;
 }
 
-.waypoint-card:has(a:active) {
+.quest-card:has(a:active) {
   background: color-mix(in srgb, var(--mist) 60%, #fff);
 }
 
-.waypoint-card__media {
+.quest-card__media {
   position: relative;
   display: grid;
   place-items: center;
@@ -963,7 +963,7 @@ a.segmented__option {
   background: var(--mist);
 }
 
-.waypoint-card__media img {
+.quest-card__media img {
   width: 100%;
   height: 100%;
   border-radius: inherit;
@@ -972,11 +972,11 @@ a.segmented__option {
 
 /* Without a photo the pin stands in the middle; its tip makes it look low, so it is
    raised a little. */
-.waypoint-card__media > .pin {
+.quest-card__media > .pin {
   margin-top: -0.4rem;
 }
 
-.waypoint-card__media--photo > .pin {
+.quest-card__media--photo > .pin {
   position: absolute;
   top: -0.3rem;
   left: -0.3rem;
@@ -985,11 +985,11 @@ a.segmented__option {
   transform-origin: top left;
 }
 
-.waypoint-card__main {
+.quest-card__main {
   min-width: 0;
 }
 
-.waypoint-card__name {
+.quest-card__name {
   display: -webkit-box;
   margin: 0 0 0.3rem;
   overflow: hidden;
@@ -1002,20 +1002,20 @@ a.segmented__option {
   line-clamp: 2;
 }
 
-.waypoint-card__name a {
+.quest-card__name a {
   color: inherit;
   text-decoration: none;
   outline: none;
 }
 
-.waypoint-card__name a::after {
+.quest-card__name a::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
-.page .waypoint-card__quest {
+.page .quest-card__challenge {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -1026,7 +1026,7 @@ a.segmented__option {
   color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
-.waypoint-card__quest svg {
+.quest-card__challenge svg {
   flex: none;
   fill: none;
   stroke: var(--forest);
@@ -1035,12 +1035,12 @@ a.segmented__option {
   stroke-linejoin: round;
 }
 
-.waypoint-card__quest svg .filled {
+.quest-card__challenge svg .filled {
   fill: var(--forest);
 }
 
-/* Above the card's link, so dragging never opens the waypoint. */
-.waypoint-card__handle {
+/* Above the card's link, so dragging never opens the quest. */
+.quest-card__handle {
   position: relative;
   z-index: 1;
   display: grid;
@@ -1057,28 +1057,28 @@ a.segmented__option {
   -webkit-tap-highlight-color: transparent;
 }
 
-.waypoint-card__handle:active {
+.quest-card__handle:active {
   cursor: grabbing;
   background: var(--mist);
 }
 
-.waypoint-card__handle svg {
+.quest-card__handle svg {
   fill: currentColor;
 }
 
-.waypoint-card--chosen {
+.quest-card--chosen {
   box-shadow: 0 0.9rem 2rem -0.6rem color-mix(in srgb, var(--night) 55%, transparent);
 }
 
 /* Where the dragged card will land. */
-.waypoint-card--ghost {
+.quest-card--ghost {
   opacity: 0.45;
   outline: 2px dashed var(--forest);
   outline-offset: -2px;
 }
 
 /* The card of the pin just tapped on the map. */
-.waypoint-card--found {
+.quest-card--found {
   animation: card-found 1.6s ease-out;
 }
 
@@ -1103,7 +1103,7 @@ a.segmented__option {
   color: #b3360b;
 }
 
-/* No waypoints yet: the dashed trail waiting for its first pin. */
+/* No quests yet: the dashed trail waiting for its first pin. */
 .empty-trail {
   margin-top: 1.25rem;
 }
@@ -1134,10 +1134,10 @@ a.segmented__option {
   color: color-mix(in srgb, var(--ink) 75%, transparent);
 }
 
-/* Waypoint form */
+/* Quest form */
 
 /* The pin's tip hangs below the title's line. */
-.page .waypoint-title {
+.page .quest-title {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -1164,7 +1164,7 @@ a.segmented__option {
   color: color-mix(in srgb, var(--ink) 75%, transparent);
 }
 
-/* Three types of quest: labels may wrap onto two lines on narrow phones. */
+/* Three types of challenge: labels may wrap onto two lines on narrow phones. */
 .segmented--wrap .segmented__option {
   padding: 0.45rem 0.4rem;
   font-size: 0.9375rem;
@@ -1172,24 +1172,24 @@ a.segmented__option {
   text-align: center;
 }
 
-/* Parts of the quest that depend on its type, shown and hidden by the chosen type. */
-.waypoint-form .when-free,
-.waypoint-form .when-choice,
-.waypoint-form .when-task {
+/* Parts of the challenge that depend on its type, shown and hidden by the chosen type. */
+.quest-form .when-free,
+.quest-form .when-choice,
+.quest-form .when-task {
   display: none;
 }
 
-.waypoint-form:has([name="quest_type"][value="free"]:checked) .when-free,
-.waypoint-form:has([name="quest_type"][value="choice"]:checked) .when-choice,
-.waypoint-form:has([name="quest_type"][value="complete"]:checked) .when-task {
+.quest-form:has([name="challenge_type"][value="free"]:checked) .when-free,
+.quest-form:has([name="challenge_type"][value="choice"]:checked) .when-choice,
+.quest-form:has([name="challenge_type"][value="complete"]:checked) .when-task {
   display: revert;
 }
 
-.waypoint-form:has([name="quest_type"][value="complete"]:checked) .when-question {
+.quest-form:has([name="challenge_type"][value="complete"]:checked) .when-question {
   display: none;
 }
 
-/* Back to the adventure, below the waypoints. */
+/* Back to the adventure, below the quests. */
 .page-end-action {
   margin-top: 0.75rem;
 }
@@ -1356,13 +1356,13 @@ body:has(.picker[open]) {
     calc(env(safe-area-inset-bottom) + 0.75rem) calc(env(safe-area-inset-left) + var(--gutter));
 }
 
-/* The other waypoints, in a row that scrolls sideways from edge to edge. */
-.picker__waypoints {
+/* The other quests, in a row that scrolls sideways from edge to edge. */
+.picker__quests {
   margin: 0 calc(-1 * (env(safe-area-inset-right) + var(--gutter))) 0
     calc(-1 * (env(safe-area-inset-left) + var(--gutter)));
 }
 
-.picker__waypoint-list {
+.picker__quest-list {
   display: flex;
   gap: 0.5rem;
   margin: 0;
@@ -1376,17 +1376,17 @@ body:has(.picker[open]) {
   scrollbar-width: none;
 }
 
-.picker__waypoint-list::-webkit-scrollbar {
+.picker__quest-list::-webkit-scrollbar {
   display: none;
 }
 
-.picker__waypoint-list li {
+.picker__quest-list li {
   flex: none;
   scroll-snap-align: start;
 }
 
-/* The number in the muted colour of the other waypoints' pins. */
-.waypoint-chip {
+/* The number in the muted colour of the other quests' pins. */
+.quest-chip {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1403,11 +1403,11 @@ body:has(.picker[open]) {
   -webkit-tap-highlight-color: transparent;
 }
 
-.waypoint-chip:active {
+.quest-chip:active {
   background: color-mix(in srgb, var(--night) 8%, #fff);
 }
 
-.waypoint-chip__number {
+.quest-chip__number {
   display: grid;
   place-items: center;
   flex: none;
@@ -1421,7 +1421,7 @@ body:has(.picker[open]) {
   background: color-mix(in srgb, var(--night) 70%, #fff);
 }
 
-.waypoint-chip__name {
+.quest-chip__name {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2249,7 +2249,7 @@ body.full-screen {
 }
 
 /* The point's photo, or a tinted square, with the point's symbol as on the map: centred
-   without a photo, on the photo's corner with one (as on the waypoint cards). */
+   without a photo, on the photo's corner with one (as on the quest cards). */
 .point-card__media {
   position: relative;
   flex: none;
@@ -2426,15 +2426,15 @@ body.full-screen {
 }
 
 /* A point's page in play mode: photo, number, name and description, then the status and
-   the quest button in a panel held at the bottom of the screen, within thumb reach. The
+   the challenge button in a panel held at the bottom of the screen, within thumb reach. The
    status lines and buttons are the play map card's. */
-.point-page__body {
+.quest-page__body {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.point-page__image {
+.quest-page__image {
   width: 100%;
   max-height: 55svh;
   aspect-ratio: 4 / 3;
@@ -2443,7 +2443,7 @@ body.full-screen {
   background: color-mix(in srgb, var(--night) 12%, #fff);
 }
 
-.page .point-page__number {
+.page .quest-page__number {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -2453,36 +2453,36 @@ body.full-screen {
 }
 
 /* The symbol pinned on the photo's lower edge, the text beside it below the photo. */
-.page .point-page__number--on-photo {
+.page .quest-page__number--on-photo {
   margin-top: 0.4rem;
   padding-left: 0.75rem;
 }
 
-.point-page__number--on-photo .point-page__symbol {
+.quest-page__number--on-photo .quest-page__symbol {
   margin-top: -1.65rem;
 }
 
-.point-page__symbol {
+.quest-page__symbol {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
 }
 
-.point-page__symbol [hidden] {
+.quest-page__symbol [hidden] {
   display: none;
 }
 
-.page .point-page__name {
+.page .quest-page__name {
   margin-bottom: 0.75rem;
   overflow-wrap: anywhere;
 }
 
-.point-page__description {
+.quest-page__description {
   overflow-wrap: anywhere;
 }
 
-.point-page__actions {
+.quest-page__actions {
   position: sticky;
   bottom: 0;
   margin:
@@ -2499,29 +2499,29 @@ body.full-screen {
   box-shadow: 0 -0.25rem 1.25rem color-mix(in srgb, var(--night) 14%, transparent);
 }
 
-.page .point-page__actions .point-card__line {
+.page .quest-page__actions .point-card__line {
   margin: 0.4rem 0 0;
 }
 
-.page .point-page__actions > .point-card__line:first-child {
+.page .quest-page__actions > .point-card__line:first-child {
   margin-top: 0;
 }
 
-.point-page__actions .point-card__actions {
+.quest-page__actions .point-card__actions {
   margin-top: 0.85rem;
 }
 
-/* The quest button takes the star's orange once the quest can be played: the one thing
+/* The challenge button takes the star's orange once the challenge can be played: the one thing
    on the page that changes as the player walks up. Darkened for white text contrast. */
-.button--quest {
+.button--challenge {
   background: color-mix(in srgb, var(--pin) 80%, #000);
 }
 
-.button--quest:active {
+.button--challenge:active {
   background: color-mix(in srgb, var(--pin) 65%, #000);
 }
 
-.button--quest[aria-disabled="true"] {
+.button--challenge[aria-disabled="true"] {
   color: color-mix(in srgb, var(--ink) 55%, #fff);
   background: color-mix(in srgb, var(--night) 10%, #fff);
   cursor: not-allowed;

@@ -1,6 +1,6 @@
-// Shared by the waypoint maps: the map tiles and the numbered pin markers.
+// Shared by the quest maps: the map tiles and the numbered pin markers.
 
-function waypointTiles() {
+function questTiles() {
   return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
@@ -8,8 +8,8 @@ function waypointTiles() {
   });
 }
 
-// An orange pin with the waypoint's number, its tip on the position. "other" is a muted
-// pin, for the other waypoints shown as context.
+// An orange pin with the quest's number, its tip on the position. "other" is a muted
+// pin, for the other quests shown as context.
 function pinIcon(number, other = false) {
   return L.divIcon({
     className: other ? "pin-marker pin-marker--other" : "pin-marker",

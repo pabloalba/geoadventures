@@ -36,7 +36,7 @@ async function shrink(file) {
   }
 }
 
-// Delegated, so pickers added to the page later (options of a quest) work too.
+// Delegated, so pickers added to the page later (options of a challenge) work too.
 document.addEventListener("change", async (event) => {
   const input = event.target;
   if (!input.matches(".image-picker input[type=file]")) return;

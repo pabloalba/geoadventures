@@ -24,29 +24,29 @@
      data-unlock-distance="{{ adventure.unlock_distance_m }}"
      data-unavailable="{% translate 'Location unavailable' %}"></div>
 {{ points|json_script:"play-points" }}
-{% for waypoint in waypoints %}
-<template id="point-card-{{ waypoint.pk }}">
+{% for quest in quests %}
+<template id="point-card-{{ quest.pk }}">
   <article class="point-card">
     <div class="point-card__head">
-      <div class="point-card__media{% if waypoint.image %} point-card__media--photo{% endif %}">
-        {% if waypoint.image %}<img alt="" width="72" height="72" src="{{ waypoint.thumbnail_url }}">{% endif %}
+      <div class="point-card__media{% if quest.image %} point-card__media--photo{% endif %}">
+        {% if quest.image %}<img alt="" width="72" height="72" src="{{ quest.thumbnail_url }}">{% endif %}
         <span class="point-card__symbol" data-symbol aria-hidden="true"></span>
       </div>
       <div class="point-card__text">
         <h2 class="point-card__name">
-          <span class="visually-hidden">{% blocktranslate with number=waypoint.number %}Quest {{ number }}:{% endblocktranslate %}</span>
-          {{ waypoint.name }}
+          <span class="visually-hidden">{% blocktranslate with number=quest.number %}Quest {{ number }}:{% endblocktranslate %}</span>
+          {{ quest.name }}
         </h2>
         <p class="point-card__line">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
           <span data-distance></span>
         </p>
-        {% if waypoint.state == "done" %}
+        {% if quest.state == "done" %}
         <p class="point-card__line point-card__line--done">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
           {% translate "Completed" %}
         </p>
-        {% elif waypoint.state == "blocked" %}
+        {% elif quest.state == "blocked" %}
         <p class="point-card__line point-card__line--blocked">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
           {% blocktranslate with number=next_number %}Complete quest {{ number }} first{% endblocktranslate %}
@@ -60,9 +60,9 @@
       </div>
     </div>
     <div class="point-card__actions">
-      <a class="button" href="{% url 'waypoint-quest' adventure.pk waypoint.pk %}">{% translate "See this quest" %}</a>
+      <a class="button" href="{% url 'quest' adventure.pk quest.pk %}">{% translate "See this quest" %}</a>
       <a class="button button--secondary point-card__directions" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/dir/?api=1&amp;destination={{ waypoint.lat|stringformat:'.6f' }},{{ waypoint.lng|stringformat:'.6f' }}"
+         href="https://www.google.com/maps/dir/?api=1&amp;destination={{ quest.lat|stringformat:'.6f' }},{{ quest.lng|stringformat:'.6f' }}"
          aria-label="{% translate 'Directions in your maps app' %}" title="{% translate 'Directions in your maps app' %}">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="M5 16.5v-4l1.8-4.7A2 2 0 0 1 8.7 6.5h6.6a2 2 0 0 1 1.9 1.3l1.8 4.7v4M3.5 12.5h17M5 16.5h14M5 16.5V19M19 16.5V19"/>
@@ -77,7 +77,7 @@
 </template>
 {% endfor %}
 <div class="point-card-slot" id="point-card" hidden></div>
-{% if waypoints %}
+{% if quests %}
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
   <li><span class="point" aria-hidden="true"></span>{% translate "To do" context "quests on the map" %}</li>
   <li>

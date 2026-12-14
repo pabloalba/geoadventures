@@ -25,7 +25,7 @@ if (points.length) {
 if (mapElement.dataset.sequential === "true") {
   L.polyline(
     points.map((point) => [point.lat, point.lng]),
-    { className: "waypoint-trail", interactive: false },
+    { className: "quest-trail", interactive: false },
   ).addTo(map);
 }
 

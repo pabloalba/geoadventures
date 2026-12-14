@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import TAG_CHOICES, Adventure, Option, Waypoint
+from .models import TAG_CHOICES, Adventure, Option, Quest
 
 
 class AdventureForm(forms.ModelForm):
@@ -30,18 +30,18 @@ class AdventureForm(forms.ModelForm):
         self.fields["tags"].choices = sorted(TAG_CHOICES, key=lambda c: str(c[1]).casefold())
 
 
-class WaypointForm(forms.ModelForm):
+class QuestForm(forms.ModelForm):
     class Meta:
-        model = Waypoint
+        model = Quest
         fields = [
             "name",
             "lat",
             "lng",
             "description",
             "image",
-            "quest_type",
-            "quest_text",
-            "quest_image",
+            "challenge_type",
+            "challenge_text",
+            "challenge_image",
             "accepted_answers",
         ]
         widgets = {"lat": forms.HiddenInput, "lng": forms.HiddenInput}
@@ -51,12 +51,12 @@ class WaypointForm(forms.ModelForm):
         lat, lng = cleaned.get("lat"), cleaned.get("lng")
         if lat is not None and lng is not None and not (-90 <= lat <= 90 and -180 <= lng <= 180):
             self.add_error("lat", _("The position is outside the map."))
-        quest_type = cleaned.get("quest_type")
-        if quest_type in (Waypoint.QuestType.FREE, Waypoint.QuestType.CHOICE) and not cleaned.get(
-            "quest_text", ""
+        challenge_type = cleaned.get("challenge_type")
+        if challenge_type in (Quest.ChallengeType.FREE, Quest.ChallengeType.CHOICE) and not cleaned.get(
+            "challenge_text", ""
         ).strip():
-            self.add_error("quest_text", _("Write the question."))
-        if quest_type == Waypoint.QuestType.FREE and not accepted_answers(
+            self.add_error("challenge_text", _("Write the question."))
+        if challenge_type == Quest.ChallengeType.FREE and not accepted_answers(
             cleaned.get("accepted_answers", "")
         ):
             self.add_error("accepted_answers", _("Write at least one accepted answer."))
@@ -64,7 +64,7 @@ class WaypointForm(forms.ModelForm):
 
 
 def accepted_answers(text):
-    """The accepted answers of a free response quest: one per non-empty line."""
+    """The accepted answers of a free response challenge: one per non-empty line."""
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
@@ -81,7 +81,7 @@ class OptionForm(forms.ModelForm):
 
 
 class BaseOptionFormSet(forms.BaseInlineFormSet):
-    """The options of a multiple choice quest. Which one is correct comes from a single
+    """The options of a multiple choice challenge. Which one is correct comes from a single
     radio group named "correct" whose value is the prefix of the correct option's form,
     so only one option can be correct."""
 
@@ -112,7 +112,7 @@ class BaseOptionFormSet(forms.BaseInlineFormSet):
 
 def option_formset(extra):
     return forms.inlineformset_factory(
-        Waypoint,
+        Quest,
         Option,
         form=OptionForm,
         formset=BaseOptionFormSet,

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Adventure, Attempt, Option, Playthrough, Waypoint
+from .models import Adventure, Attempt, Option, Playthrough, Quest
 
 
 @admin.register(Adventure)
@@ -15,11 +15,11 @@ class OptionInline(admin.TabularInline):
     extra = 0
 
 
-@admin.register(Waypoint)
-class WaypointAdmin(admin.ModelAdmin):
-    list_display = ("name", "adventure", "order", "quest_type")
-    list_filter = ("quest_type",)
-    search_fields = ("name", "description", "quest_text")
+@admin.register(Quest)
+class QuestAdmin(admin.ModelAdmin):
+    list_display = ("name", "adventure", "order", "challenge_type")
+    list_filter = ("challenge_type",)
+    search_fields = ("name", "description", "challenge_text")
     inlines = [OptionInline]
 
 
@@ -31,5 +31,5 @@ class PlaythroughAdmin(admin.ModelAdmin):
 
 @admin.register(Attempt)
 class AttemptAdmin(admin.ModelAdmin):
-    list_display = ("waypoint", "playthrough", "is_correct", "created_at")
+    list_display = ("quest", "playthrough", "is_correct", "created_at")
     list_filter = ("is_correct",)

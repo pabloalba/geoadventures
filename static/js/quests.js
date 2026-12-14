@@ -1,42 +1,42 @@
-// Waypoints page: the map with a numbered pin per waypoint, and the list of waypoint
+// Quests page: the map with a numbered pin per quest, and the list of quest
 // cards, reordered by dragging their handle (or with the arrow keys on it). Every new
 // order is saved at once and renumbers the cards and the pins.
-const list = document.getElementById("waypoint-list");
+const list = document.getElementById("quest-list");
 
 if (list) {
-  const mapElement = document.getElementById("waypoints-map");
-  const waypoints = JSON.parse(document.getElementById("waypoint-markers").textContent);
+  const mapElement = document.getElementById("quests-map");
+  const quests = JSON.parse(document.getElementById("quest-markers").textContent);
   const status = document.getElementById("order-status");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const map = L.map(mapElement);
-  waypointTiles().addTo(map);
+  questTiles().addTo(map);
 
   const markers = new Map();
-  for (const waypoint of waypoints) {
-    const marker = L.marker([waypoint.lat, waypoint.lng], {
-      icon: pinIcon(waypoint.number),
+  for (const quest of quests) {
+    const marker = L.marker([quest.lat, quest.lng], {
+      icon: pinIcon(quest.number),
       keyboard: false,
     }).addTo(map);
-    marker.on("click", () => showCard(waypoint.id));
-    markers.set(String(waypoint.id), marker);
+    marker.on("click", () => showCard(quest.id));
+    markers.set(String(quest.id), marker);
   }
   map.fitBounds(
-    waypoints.map((w) => [w.lat, w.lng]),
+    quests.map((w) => [w.lat, w.lng]),
     { padding: [48, 48], maxZoom: 17 },
   );
 
-  // In sequential adventures, the dashed trail joins the waypoints in order.
+  // In sequential adventures, the dashed trail joins the quests in order.
   const trail =
     mapElement.dataset.sequential === "true"
-      ? L.polyline([], { className: "waypoint-trail", interactive: false }).addTo(map)
+      ? L.polyline([], { className: "quest-trail", interactive: false }).addTo(map)
       : null;
 
-  const cards = () => [...list.querySelectorAll(".waypoint-card")];
+  const cards = () => [...list.querySelectorAll(".quest-card")];
 
   function renumber() {
     cards().forEach((card, index) => {
-      for (const number of card.querySelectorAll(".pin__number, .waypoint-card__sr-number")) {
+      for (const number of card.querySelectorAll(".pin__number, .quest-card__sr-number")) {
         number.textContent = index + 1;
       }
       markers.get(card.dataset.id).setIcon(pinIcon(index + 1));
@@ -48,9 +48,9 @@ if (list) {
   function showCard(id) {
     const card = list.querySelector(`[data-id="${id}"]`);
     card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    card.classList.remove("waypoint-card--found");
+    card.classList.remove("quest-card--found");
     void card.offsetWidth; // Restarts the highlight if it is still running.
-    card.classList.add("waypoint-card--found");
+    card.classList.add("quest-card--found");
   }
 
   async function saveOrder() {
@@ -74,20 +74,20 @@ if (list) {
   }
 
   Sortable.create(list, {
-    handle: ".waypoint-card__handle",
+    handle: ".quest-card__handle",
     animation: reduceMotion ? 0 : 150,
-    ghostClass: "waypoint-card--ghost",
-    chosenClass: "waypoint-card--chosen",
+    ghostClass: "quest-card--ghost",
+    chosenClass: "quest-card--chosen",
     onEnd: (event) => {
       if (event.oldIndex !== event.newIndex) saveOrder();
     },
   });
 
   list.addEventListener("keydown", (event) => {
-    const handle = event.target.closest(".waypoint-card__handle");
+    const handle = event.target.closest(".quest-card__handle");
     if (!handle || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
     event.preventDefault();
-    const card = handle.closest(".waypoint-card");
+    const card = handle.closest(".quest-card");
     if (event.key === "ArrowUp" && card.previousElementSibling) {
       card.previousElementSibling.before(card);
     } else if (event.key === "ArrowDown" && card.nextElementSibling) {

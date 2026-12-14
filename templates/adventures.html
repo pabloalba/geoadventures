@@ -38,7 +38,7 @@
         <ol class="adventure-progress__trail" aria-hidden="true">
           {% for is_done in adventure.progress %}<li{% if is_done %} class="adventure-progress__done"{% endif %}></li>{% endfor %}
         </ol>
-        <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=adventure.done %}{{ done }} of {{ total }} point completed{% plural %}{{ done }} of {{ total }} points completed{% endblocktranslate %}</p>
+        <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=adventure.done %}{{ done }} of {{ total }} quest completed{% plural %}{{ done }} of {{ total }} quests completed{% endblocktranslate %}</p>
       </div>
       {% endif %}
       <form method="post" action="{% url 'adventure-play' adventure.pk %}">

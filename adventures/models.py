@@ -180,7 +180,7 @@ class Adventure(ImagesModel):
     # Sequential: the points must be reached in order, each one unlocks the next.
     is_sequential = models.BooleanField(_("sequential"), default=False)
     unlock_distance_m = models.PositiveIntegerField(
-        _("distance to unlock a point"),
+        _("distance to unlock a quest"),
         choices=UnlockDistance,
         default=UnlockDistance.M50,
     )
@@ -237,12 +237,12 @@ class Waypoint(ImagesModel):
     description = models.TextField(_("description"), blank=True)
     image = models.ImageField(_("image"), upload_to=adventure_image_path, blank=True)
     quest_type = models.CharField(
-        _("type of quest"), max_length=10, choices=QuestType, default=QuestType.FREE
+        _("type of challenge"), max_length=10, choices=QuestType, default=QuestType.FREE
     )
     # The question (free response, multiple choice) or the task (mark as complete).
-    quest_text = models.TextField(_("quest"), blank=True)
+    quest_text = models.TextField(_("challenge"), blank=True)
     quest_image = models.ImageField(
-        _("quest image"), upload_to=adventure_image_path, blank=True
+        _("challenge image"), upload_to=adventure_image_path, blank=True
     )
     # Free response only: one accepted answer per line.
     accepted_answers = models.TextField(_("accepted answers"), blank=True)
@@ -251,8 +251,8 @@ class Waypoint(ImagesModel):
 
     class Meta:
         ordering = ["order", "pk"]
-        verbose_name = _("waypoint")
-        verbose_name_plural = _("waypoints")
+        verbose_name = _("quest")
+        verbose_name_plural = _("quests")
 
     def __str__(self):
         return self.name
@@ -265,7 +265,7 @@ class Option(ImagesModel):
         Waypoint,
         on_delete=models.CASCADE,
         related_name="options",
-        verbose_name=_("waypoint"),
+        verbose_name=_("quest"),
     )
     order = models.PositiveIntegerField(_("order"), default=0)
     text = models.CharField(_("text"), max_length=200, blank=True)
@@ -327,7 +327,7 @@ class Attempt(models.Model):
         Waypoint,
         on_delete=models.CASCADE,
         related_name="attempts",
-        verbose_name=_("waypoint"),
+        verbose_name=_("quest"),
     )
     given = models.TextField(_("answer given"), blank=True)
     is_correct = models.BooleanField(_("correct"), default=False)

@@ -3,7 +3,7 @@ import unicodedata
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Count, Q
-from django.http import HttpResponse, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -58,23 +58,17 @@ def adventures_map(request):
     )
 
 
-@login_required
-def adventure_play(request, pk):
-    """Play an adventure: a public one or one of the user's own. POST starts it (or
-    continues it, if already started). GET shows the map of its waypoints, each done
+def play_states(user, adventure):
+    """The adventure's waypoints, each with its number and its state for the user: done
     (its quest answered right), blocked (in sequential adventures, every waypoint after
-    the first one not done) or available."""
-    adventure = get_object_or_404(playable(request.user), pk=pk)
-    if request.method == "POST":
-        Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
-        return redirect("adventure-play", adventure.pk)
+    the first one not done) or available. Also the number of the waypoint to complete
+    before the blocked ones (None if none is blocked)."""
     done = set(
         Attempt.objects.filter(
-            playthrough__user=request.user, playthrough__adventure=adventure, is_correct=True
+            playthrough__user=user, playthrough__adventure=adventure, is_correct=True
         ).values_list("waypoint_id", flat=True)
     )
     waypoints = list(adventure.waypoints.all())
-    # The number of the waypoint to complete before the blocked ones.
     next_number = None
     for number, waypoint in enumerate(waypoints, 1):
         waypoint.number = number
@@ -86,6 +80,18 @@ def adventure_play(request, pk):
             waypoint.state = "available"
             if adventure.is_sequential:
                 next_number = number
+    return waypoints, next_number
+
+
+@login_required
+def adventure_play(request, pk):
+    """Play an adventure: a public one or one of the user's own. POST starts it (or
+    continues it, if already started). GET shows the map of its waypoints, by state."""
+    adventure = get_object_or_404(playable(request.user), pk=pk)
+    if request.method == "POST":
+        Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
+        return redirect("adventure-play", adventure.pk)
+    waypoints, next_number = play_states(request.user, adventure)
     return render(
         request,
         "adventure_play.html",
@@ -113,10 +119,33 @@ def adventure_progress_delete(request, pk):
 
 @login_required
 def waypoint_quest(request, pk, waypoint_pk):
-    """A waypoint's quest, from play mode. Not built yet: the page says so."""
+    """A waypoint's page, from play mode: its name, image and description, and the button
+    to play its quest. The page enables the button when the player is close enough."""
+    adventure = get_object_or_404(playable(request.user), pk=pk)
+    waypoints, next_number = play_states(request.user, adventure)
+    waypoint = next((w for w in waypoints if w.pk == waypoint_pk), None)
+    if waypoint is None:
+        raise Http404
+    return render(
+        request,
+        "waypoint_quest.html",
+        {
+            "adventure": adventure,
+            "waypoint": waypoint,
+            "count": len(waypoints),
+            "next_number": next_number,
+        },
+    )
+
+
+@login_required
+def waypoint_quest_play(request, pk, waypoint_pk):
+    """Playing a waypoint's quest. Not built yet: the page says so."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
     waypoint = get_object_or_404(adventure.waypoints, pk=waypoint_pk)
-    return render(request, "waypoint_quest.html", {"adventure": adventure, "waypoint": waypoint})
+    return render(
+        request, "waypoint_quest_play.html", {"adventure": adventure, "waypoint": waypoint}
+    )
 
 
 @login_required

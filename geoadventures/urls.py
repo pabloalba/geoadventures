@@ -15,6 +15,7 @@ from adventures.views import (
     waypoint_edit,
     waypoint_order,
     waypoint_quest,
+    waypoint_quest_play,
     waypoints,
 )
 
@@ -47,6 +48,11 @@ urlpatterns = [
         "adventures/<int:pk>/waypoints/<int:waypoint_pk>/quest/",
         waypoint_quest,
         name="waypoint-quest",
+    ),
+    path(
+        "adventures/<int:pk>/waypoints/<int:waypoint_pk>/quest/play/",
+        waypoint_quest_play,
+        name="waypoint-quest-play",
     ),
     path("settings/", user_settings, name="settings"),
     path(

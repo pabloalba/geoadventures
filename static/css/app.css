@@ -2425,6 +2425,108 @@ body.full-screen {
   stroke-linejoin: round;
 }
 
+/* A point's page in play mode: photo, number, name and description, then the status and
+   the quest button in a panel held at the bottom of the screen, within thumb reach. The
+   status lines and buttons are the play map card's. */
+.point-page__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.point-page__image {
+  width: 100%;
+  max-height: 55svh;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--night) 12%, #fff);
+}
+
+.page .point-page__number {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0.4rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+/* The symbol pinned on the photo's lower edge, the text beside it below the photo. */
+.page .point-page__number--on-photo {
+  margin-top: 0.4rem;
+  padding-left: 0.75rem;
+}
+
+.point-page__number--on-photo .point-page__symbol {
+  margin-top: -1.65rem;
+}
+
+.point-page__symbol {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+
+.point-page__symbol [hidden] {
+  display: none;
+}
+
+.page .point-page__name {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.point-page__description {
+  overflow-wrap: anywhere;
+}
+
+.point-page__actions {
+  position: sticky;
+  bottom: 0;
+  margin:
+    auto calc(-1 * (env(safe-area-inset-right) + var(--gutter)))
+    calc(-1 * (env(safe-area-inset-bottom) + 2rem))
+    calc(-1 * (env(safe-area-inset-left) + var(--gutter)));
+  padding:
+    1rem
+    calc(env(safe-area-inset-right) + var(--gutter))
+    calc(env(safe-area-inset-bottom) + 1rem)
+    calc(env(safe-area-inset-left) + var(--gutter));
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #fff;
+  box-shadow: 0 -0.25rem 1.25rem color-mix(in srgb, var(--night) 14%, transparent);
+}
+
+.page .point-page__actions .point-card__line {
+  margin: 0.4rem 0 0;
+}
+
+.page .point-page__actions > .point-card__line:first-child {
+  margin-top: 0;
+}
+
+.point-page__actions .point-card__actions {
+  margin-top: 0.85rem;
+}
+
+/* The quest button takes the star's orange once the quest can be played: the one thing
+   on the page that changes as the player walks up. Darkened for white text contrast. */
+.button--quest {
+  background: color-mix(in srgb, var(--pin) 80%, #000);
+}
+
+.button--quest:active {
+  background: color-mix(in srgb, var(--pin) 65%, #000);
+}
+
+.button--quest[aria-disabled="true"] {
+  color: color-mix(in srgb, var(--ink) 55%, #fff);
+  background: color-mix(in srgb, var(--night) 10%, #fff);
+  cursor: not-allowed;
+}
+
 /* Home hero: the dashed trail from the logo, drawn once on load.
    Sized against the small viewport height (svh) as well as the width, so it fits
    one phone screen without scrolling. */

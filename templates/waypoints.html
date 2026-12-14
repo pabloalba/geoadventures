@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n %}
 
-{% block title %}{% translate "Waypoints" %} · {{ adventure.name }} · GeoAdventures{% endblock %}
+{% block title %}{% translate "Quests" %} · {{ adventure.name }} · GeoAdventures{% endblock %}
 {% block head %}
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
@@ -16,16 +16,16 @@
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
   <span>{{ adventure.name }}</span>
 </a>
-<h1>{% translate "Waypoints" %}</h1>
+<h1>{% translate "Quests" %}</h1>
 {% if saved %}<p class="settings__status" role="status">{% translate "Adventure saved." %}</p>{% endif %}
 
 {% if waypoints %}
-<div class="mini-map" id="waypoints-map" role="region" aria-label="{% translate 'Map of the waypoints' %}"
+<div class="mini-map" id="waypoints-map" role="region" aria-label="{% translate 'Map of the quests' %}"
      data-sequential="{{ adventure.is_sequential|yesno:'true,false' }}"></div>
 {{ markers|json_script:"waypoint-markers" }}
 
 {% if waypoints|length > 1 %}
-<p class="list-help">{% translate "Drag a waypoint by its handle to change the order." %}</p>
+<p class="list-help">{% translate "Drag a quest by its handle to change the order." %}</p>
 {% endif %}
 <ol class="waypoint-list" id="waypoint-list"
     data-order-url="{% url 'waypoint-order' adventure.pk %}" data-csrf="{{ csrf_token }}">
@@ -37,7 +37,7 @@
     </div>
     <div class="waypoint-card__main">
       <h2 class="waypoint-card__name">
-        <span class="visually-hidden">{% translate "Waypoint" %} <span class="waypoint-card__sr-number">{{ forloop.counter }}</span>:</span>
+        <span class="visually-hidden">{% translate "Quest" %} <span class="waypoint-card__sr-number">{{ forloop.counter }}</span>:</span>
         <a href="{% url 'waypoint-edit' adventure.pk waypoint.pk %}">{{ waypoint.name }}</a>
       </h2>
       <p class="waypoint-card__quest">
@@ -77,13 +77,13 @@
     <path d="M14 70 C60 70 70 24 116 24 S170 62 214 40"/>
     <circle cx="214" cy="40" r="10"/>
   </svg>
-  <p>{% translate "No waypoints yet. Add the places players will walk to, each with a quest to solve there." %}</p>
+  <p>{% translate "No quests yet. Add the places players will walk to, each with a challenge to solve there." %}</p>
 </div>
 {% endif %}
 
 <a class="button button--create button--wide" href="{% url 'waypoint-create' adventure.pk %}">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-  {% translate "Add waypoint" %}
+  {% translate "Add quest" %}
 </a>
 <a class="button button--secondary button--wide page-end-action" href="{% url 'adventure-edit' adventure.pk %}">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n %}
 
-{% block title %}{% if waypoint.pk %}{{ waypoint.name }}{% else %}{% translate "Add waypoint" %}{% endif %} · GeoAdventures{% endblock %}
+{% block title %}{% if waypoint.pk %}{{ waypoint.name }}{% else %}{% translate "Add quest" %}{% endif %} · GeoAdventures{% endblock %}
 {% block head %}
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
@@ -14,11 +14,11 @@
 {% block content %}
 <a class="back-link" href="{% url 'waypoints' adventure.pk %}">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
-  <span>{% translate "Waypoints" %}</span>
+  <span>{% translate "Quests" %}</span>
 </a>
 <h1 class="waypoint-title">
   <span class="pin" aria-hidden="true"><span class="pin__number">{{ number }}</span></span>
-  {% if waypoint.pk %}{% translate "Edit waypoint" %}{% else %}{% translate "Add waypoint" %}{% endif %}
+  {% if waypoint.pk %}{% translate "Edit quest" %}{% else %}{% translate "Add quest" %}{% endif %}
 </h1>
 
 <form class="settings waypoint-form" method="post" enctype="multipart/form-data">
@@ -38,7 +38,7 @@
       <span class="when-unset">{% translate "Choose on the map" %}</span>
       <span class="when-set">{% translate "Change position" %}</span>
     </button>
-    {% if form.lat.errors or form.lng.errors %}<p class="field__error" id="position-error">{% translate "Choose the waypoint's position on the map." %}</p>{% endif %}
+    {% if form.lat.errors or form.lng.errors %}<p class="field__error" id="position-error">{% translate "Choose the quest's position on the map." %}</p>{% endif %}
   </div>
 
   <div class="field">
@@ -46,7 +46,7 @@
     <input class="field__input" type="text" name="{{ form.name.html_name }}" id="id_name"
            value="{{ form.name.value|default:'' }}" maxlength="120" autocomplete="off" required
            {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
-    {% if form.name.errors %}<p class="field__error" id="name-error">{% translate "Enter a name for the waypoint." %}</p>{% endif %}
+    {% if form.name.errors %}<p class="field__error" id="name-error">{% translate "Enter a name for the quest." %}</p>{% endif %}
   </div>
 
   <div class="field">
@@ -61,16 +61,16 @@
   </div>
 
   <section class="form-section" aria-labelledby="quest-heading">
-    <h2 id="quest-heading">{% translate "Quest" %}</h2>
-    <p class="form-section__intro">{% translate "What players do when they reach the waypoint." %}</p>
+    <h2 id="quest-heading">{% translate "Challenge" %}</h2>
+    <p class="form-section__intro">{% translate "What players do when they get there." %}</p>
 
     <div class="field">
-      <span class="field__label" id="quest-image-label">{% translate "Quest image" %}</span>
+      <span class="field__label" id="quest-image-label">{% translate "Challenge image" %}</span>
       {% include "includes/image_picker.html" with field=form.quest_image image=form.initial.quest_image label_id="quest-image-label" clearable=True %}
     </div>
 
     <fieldset class="field">
-      <legend class="field__label">{% translate "Type of quest" %}</legend>
+      <legend class="field__label">{% translate "Type of challenge" %}</legend>
       <div class="segmented segmented--wrap">
         {% for choice in form.quest_type %}
         <label class="segmented__option">
@@ -124,7 +124,7 @@
   </section>
 
   <div class="form-actions">
-    <button class="button button--wide" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add waypoint" %}{% endif %}</button>
+    <button class="button button--wide" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add quest" %}{% endif %}</button>
   </div>
 </form>
 
@@ -134,7 +134,7 @@
     <button class="picker__close" type="button" id="picker-cancel" aria-label="{% translate 'Cancel' %}">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <h2 class="picker__title" id="picker-title">{% translate "Waypoint position" %}</h2>
+    <h2 class="picker__title" id="picker-title">{% translate "Quest position" %}</h2>
   </div>
   <div class="picker__map-wrap">
     <div class="picker__map" id="picker-map"></div>
@@ -151,7 +151,7 @@
   <div class="picker__footer">
     {% if map_data.others %}
     {# Tapping a waypoint moves the map to it. #}
-    <nav class="picker__waypoints" aria-label="{% translate 'Go to a waypoint' %}">
+    <nav class="picker__waypoints" aria-label="{% translate 'Go to a quest' %}">
       <ul class="picker__waypoint-list">
         {% for other in map_data.others %}
         <li>
@@ -171,9 +171,9 @@
 
 {% if waypoint.pk %}
 <form class="delete-form" method="post" action="{% url 'waypoint-delete' adventure.pk waypoint.pk %}"
-      data-confirm="{% translate 'Delete this waypoint? Its quest and images are deleted too.' %}">
+      data-confirm="{% translate 'Delete this quest? Its challenge and images are deleted too.' %}">
   {% csrf_token %}
-  <button class="button button--danger button--wide" type="submit">{% translate "Delete waypoint" %}</button>
+  <button class="button button--danger button--wide" type="submit">{% translate "Delete quest" %}</button>
 </form>
 {% endif %}
 {% endblock %}

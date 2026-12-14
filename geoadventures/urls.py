@@ -1,9 +1,17 @@
 from django.contrib import admin
-from django.urls import path
-from django.views.generic import TemplateView
+from django.contrib.auth.decorators import login_required
+from django.urls import include, path
+from django.views.generic import RedirectView, TemplateView
+
+from accounts.views import home
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("", home, name="home"),
+    path(
+        "adventures/",
+        login_required(TemplateView.as_view(template_name="adventures.html")),
+        name="adventures",
+    ),
     path(
         "manifest.webmanifest",
         TemplateView.as_view(
@@ -18,5 +26,12 @@ urlpatterns = [
         name="service-worker",
     ),
     path("offline/", TemplateView.as_view(template_name="offline.html"), name="offline"),
+    # The home page is the login page: it holds the only way in, the Google button.
+    path(
+        "accounts/login/",
+        RedirectView.as_view(pattern_name="home", query_string=True),
+        name="account_login",
+    ),
+    path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
 ]

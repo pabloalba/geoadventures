@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Adventures" %} · GeoAdventures{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<h1>{% translate "Adventures" %}</h1>
+<div class="empty-trail">
+  <svg class="empty-trail__path" viewBox="0 0 240 64" aria-hidden="true">
+    <path d="M 6 52 C 60 60, 80 18, 130 30 S 200 50, 216 26"/>
+    <circle cx="222" cy="20" r="8"/>
+  </svg>
+  <p>{% translate "There are no adventures yet. Soon you will be able to play them and create your own here." %}</p>
+</div>
+{% endblock %}

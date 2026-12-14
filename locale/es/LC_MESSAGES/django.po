@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:01+0000\n"
+"POT-Creation-Date: 2026-12-11 14:36+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,25 @@ msgstr "nombre"
 msgid "language"
 msgstr "idioma"
 
+#: templates/adventures.html:4 templates/adventures.html:8
+msgid "Adventures"
+msgstr "Aventuras"
+
+#: templates/adventures.html:14
+msgid ""
+"There are no adventures yet. Soon you will be able to play them and create "
+"your own here."
+msgstr ""
+"Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."
+
+#: templates/base.html:25 templates/base.html:30
+msgid "Menu"
+msgstr "Menú"
+
+#: templates/base.html:33
+msgid "Log out"
+msgstr "Cerrar sesión"
+
 #: templates/home.html:11
 msgid ""
 "Walk to each point on the map and answer its question. Create adventures of "
@@ -32,6 +51,10 @@ msgid ""
 msgstr ""
 "Camina hasta cada punto del mapa y responde a su pregunta. Crea tus propias "
 "aventuras para que otros las jueguen."
+
+#: templates/home.html:22
+msgid "Continue with Google"
+msgstr "Continuar con Google"
 
 #: templates/manifest.webmanifest:4
 msgid "Create and play geo-positioned adventures."

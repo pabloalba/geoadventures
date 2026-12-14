@@ -71,20 +71,27 @@ a {
 /* App bar */
 
 .app-bar {
+  --bar-h: 3rem;
+
   display: flex;
   align-items: center;
-  padding: 0.75rem var(--gutter);
-  padding-top: max(0.75rem, env(safe-area-inset-top));
+  gap: 0.75rem;
+  min-height: calc(var(--bar-h) + 1rem);
+  padding: 0.5rem calc(env(safe-area-inset-right) + var(--gutter)) 0.5rem
+    calc(env(safe-area-inset-left) + var(--gutter));
+  padding-top: max(0.5rem, env(safe-area-inset-top));
   background: var(--night);
   color: var(--mist);
 }
 
 .app-bar__brand {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-height: var(--bar-h);
   font-weight: 800;
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   letter-spacing: -0.01em;
   text-decoration: none;
 }
@@ -92,6 +99,149 @@ a {
 .app-bar__brand img {
   width: 2.25rem;
   height: 2.25rem;
+}
+
+/* The smallest phones keep the logo and drop the wordmark, to leave room for the name. */
+@media (max-width: 23rem) {
+  .app-bar__wordmark {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .app-bar__brand {
+    font-size: var(--step-1);
+  }
+}
+
+.app-bar__user {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--mist) 85%, transparent);
+}
+
+.app-bar__menu-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--bar-h);
+  height: var(--bar-h);
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-bar__menu-button:active {
+  background: color-mix(in srgb, var(--mist) 15%, transparent);
+}
+
+.app-bar__menu-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+/* Header menu: a native popover, dropped down from the menu button. */
+
+.app-menu {
+  inset: auto;
+  top: calc(max(0.5rem, env(safe-area-inset-top)) + var(--bar-h) + 0.25rem);
+  right: calc(env(safe-area-inset-right) + var(--gutter) - 0.6rem);
+  margin: 0;
+  min-width: 12rem;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 0.9rem;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--night) 35%, transparent);
+}
+
+.app-menu form {
+  margin: 0;
+}
+
+.app-menu__item {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.app-menu__item:hover,
+.app-menu__item:active {
+  background: var(--mist);
+}
+
+/* Inner pages */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  padding:
+    clamp(1.5rem, 5svh, 3rem)
+    calc(env(safe-area-inset-right) + var(--gutter))
+    calc(env(safe-area-inset-bottom) + 2rem)
+    calc(env(safe-area-inset-left) + var(--gutter));
+}
+
+.page h1 {
+  margin: 0 0 1rem;
+  font-size: var(--step-2);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.page p {
+  margin: 0 0 1rem;
+}
+
+/* Empty state: a dashed trail leading to a pin not yet reached. */
+
+.empty-trail {
+  margin-top: 1rem;
+}
+
+.empty-trail__path {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.empty-trail__path path {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 9 8;
+  opacity: 0.45;
+}
+
+.empty-trail__path circle {
+  fill: none;
+  stroke: var(--pin);
+  stroke-width: 3;
 }
 
 /* Home hero: the dashed trail from the logo, drawn once on load.
@@ -141,6 +291,42 @@ a {
   font-size: var(--step-0);
   line-height: 1.45;
   color: color-mix(in srgb, var(--mist) 85%, transparent);
+}
+
+/* Google's sign-in button guidelines: white, grey outline, the multicolour "G". */
+.hero__login {
+  margin: clamp(1.25rem, 4svh, 2.25rem) 0 0;
+}
+
+.google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid #747775;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: #1f1f1f;
+  background: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.google-button:active {
+  background: #e8eaed;
+}
+
+.google-button:focus-visible {
+  outline-color: var(--glow);
+}
+
+.google-button svg {
+  flex: none;
 }
 
 @media (min-width: 30rem) and (min-height: 40rem) {

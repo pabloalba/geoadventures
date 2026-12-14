@@ -45,9 +45,15 @@ cat > ~/geoadventures.env <<EOF
 DJANGO_DEBUG=0
 DJANGO_SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(50))")
 DJANGO_ALLOWED_HOSTS=geoadventures.example.com
+GOOGLE_CLIENT_ID=<client id>
+GOOGLE_CLIENT_SECRET=<client secret>
 EOF
 chmod 600 ~/geoadventures.env
 ```
+
+The Google values come from the OAuth client in Google Cloud Console (Google Auth Platform →
+Clients). Its authorized redirect URIs must include
+`https://geoadventures.example.com/accounts/google/login/callback/`.
 
 ## 5. Database, static files and admin user
 

@@ -229,3 +229,7 @@ docs/progress.md
 
 # Django collected static files
 staticfiles/
+
+
+# Secrets
+client_secret.json

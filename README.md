@@ -38,6 +38,8 @@ uv run manage.py compilemessages --ignore=.venv
 | `DJANGO_DEBUG`         | `1`                   | Set to `0` in production.     |
 | `DJANGO_SECRET_KEY`    | dev key if debug on   | Required when debug is off.   |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated.              |
+| `GOOGLE_CLIENT_ID`     | empty                 | Google OAuth client (login).  |
+| `GOOGLE_CLIENT_SECRET` | empty                 | Google OAuth client (login).  |
 
 ## Deployment
 

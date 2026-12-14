@@ -42,25 +42,23 @@ function isNear(point) {
   );
 }
 
-// The star's outline, in a 48 × 48 box.
-const STAR =
-  "M24 2l6.47 13.1 14.45 2.1-10.46 10.2 2.47 14.4L24 35l-12.93 6.8 2.47-14.4L3.08 17.2l14.45-2.1Z";
+// The star's outline, in a 48 × 48 box: wide arms, so a two-digit number fits inside.
+const STAR = "M24 2 31.64 13.48 44.92 17.2 36.36 28.02 36.93 41.8 24 37 11.07 41.8 11.64 28.02 3.08 17.2 16.36 13.48Z";
 
-function pointIcon(point) {
-  const number = `<span class="point__number">${Number(point.number)}</span>`;
+// The point's symbol, on the map and on its card: the star when near, otherwise the
+// circle of its state. The star's number is drawn in its SVG, centred on it.
+function pointSymbol(point) {
+  const number = Number(point.number);
   if (point.near) {
-    return L.divIcon({
-      className: "point-marker",
-      html: `<span class="point point--near"><svg viewBox="0 0 48 48"><path d="${STAR}"/></svg>${number}</span>`,
-      iconSize: [52, 52],
-    });
+    return `<span class="point point--near"><svg viewBox="0 0 48 48"><path d="${STAR}"/><text x="24" y="25.5">${number}</text></svg></span>`;
   }
   const state = ["done", "blocked"].includes(point.state) ? point.state : "available";
-  return L.divIcon({
-    className: "point-marker",
-    html: `<span class="point point--${state}">${number}</span>`,
-    iconSize: [36, 36],
-  });
+  return `<span class="point point--${state}"><span class="point__number">${number}</span></span>`;
+}
+
+function pointIcon(point) {
+  const size = point.near ? 42 : 36;
+  return L.divIcon({ className: "point-marker", html: pointSymbol(point), iconSize: [size, size] });
 }
 
 // setIcon replaces the marker's element: the selection mark is applied again.
@@ -97,6 +95,7 @@ function updateCard() {
     : mapElement.dataset.unavailable;
   const near = slot.querySelector("[data-near]");
   if (near) near.hidden = !selected.near;
+  slot.querySelector("[data-symbol]").innerHTML = pointSymbol(selected);
 }
 
 function select(point) {
@@ -110,9 +109,10 @@ function select(point) {
   mapElement.classList.add("map--card-open");
   updateCard();
   // The point stays in view above the card.
+  const covered = mapElement.getBoundingClientRect().bottom - slot.getBoundingClientRect().top;
   map.panInside(point.latlng, {
     paddingTopLeft: [32, 32],
-    paddingBottomRight: [32, slot.offsetHeight + 40],
+    paddingBottomRight: [32, covered + 24],
   });
 }
 

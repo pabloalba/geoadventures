@@ -2004,8 +2004,8 @@ body.full-screen {
    the one thing on the map that moves. */
 .point--near {
   isolation: isolate;
-  width: 52px;
-  height: 52px;
+  width: 42px;
+  height: 42px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -2028,8 +2028,12 @@ body.full-screen {
   stroke-linejoin: round;
 }
 
-.point--near .point__number {
-  padding-top: 0.35em;
+.point--near text {
+  fill: #fff;
+  font: 800 17px var(--font);
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
 .point--near::before {
@@ -2060,7 +2064,8 @@ body.full-screen {
   }
 }
 
-/* The tapped point: larger, with a dark ring. */
+/* The tapped point: larger, with a glow ring edged in dark green, a colour no point state
+   uses. The edge keeps the light ring readable on light tiles. */
 .point-marker--selected {
   z-index: 2000 !important;
 }
@@ -2071,21 +2076,30 @@ body.full-screen {
 
 .point-marker--selected .point:not(.point--near) {
   box-shadow:
-    0 0 0 3px var(--night),
+    0 0 0 3px var(--glow),
+    0 0 0 4.5px var(--forest),
     0 2px 8px color-mix(in srgb, var(--night) 50%, transparent);
 }
 
 .point-marker--selected .point--near path {
-  stroke: var(--night);
+  stroke: var(--glow);
+  stroke-width: 4;
 }
 
-/* The tapped point's card, at the bottom of the map in the thumb's reach. */
+.point-marker--selected .point--near svg {
+  filter: drop-shadow(0 0 0.75px var(--forest)) drop-shadow(0 0 0.75px var(--forest))
+    drop-shadow(0 2px 3px color-mix(in srgb, var(--night) 45%, transparent));
+}
+
+/* The tapped point's card, at the bottom of the map in the thumb's reach. It sits as high
+   as the legend and the centre button: clear of the attribution and of the phone's own
+   navigation buttons where the browser does not report them as a safe area. */
 .point-card-slot {
   position: absolute;
   z-index: 1000;
   left: calc(env(safe-area-inset-left) + 0.75rem);
   right: calc(env(safe-area-inset-right) + 0.75rem);
-  bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+  bottom: calc(env(safe-area-inset-bottom) + 3rem);
   max-width: 26rem;
   margin-inline: auto;
 }
@@ -2119,13 +2133,15 @@ body.full-screen {
   padding-right: 2.25rem;
 }
 
+/* The point's photo, or a tinted square, with the point's symbol as on the map: centred
+   without a photo, on the photo's corner with one (as on the waypoint cards). */
 .point-card__media {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
   width: 72px;
   height: 72px;
-  overflow: hidden;
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--forest) 10%, #fff);
 }
@@ -2133,7 +2149,21 @@ body.full-screen {
 .point-card__media img {
   width: 100%;
   height: 100%;
+  border-radius: inherit;
   object-fit: cover;
+}
+
+.point-card__symbol {
+  display: grid;
+  place-items: center;
+}
+
+.point-card__media--photo .point-card__symbol {
+  position: absolute;
+  top: -0.4rem;
+  left: -0.4rem;
+  transform: scale(0.8);
+  transform-origin: top left;
 }
 
 .point-card__text {

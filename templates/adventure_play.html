@@ -28,12 +28,9 @@
 <template id="point-card-{{ waypoint.pk }}">
   <article class="point-card">
     <div class="point-card__head">
-      <div class="point-card__media">
-        {% if waypoint.image %}
-        <img alt="" width="72" height="72" src="{{ waypoint.thumbnail_url }}">
-        {% else %}
-        <span class="point point--{{ waypoint.state }}" aria-hidden="true"><span class="point__number">{{ waypoint.number }}</span></span>
-        {% endif %}
+      <div class="point-card__media{% if waypoint.image %} point-card__media--photo{% endif %}">
+        {% if waypoint.image %}<img alt="" width="72" height="72" src="{{ waypoint.thumbnail_url }}">{% endif %}
+        <span class="point-card__symbol" data-symbol aria-hidden="true"></span>
       </div>
       <div class="point-card__text">
         <h2 class="point-card__name">
@@ -84,7 +81,7 @@
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
   <li><span class="point" aria-hidden="true"></span>{% translate "To do" context "points on the map" %}</li>
   <li>
-    <span class="legend-star" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2l6.47 13.1 14.45 2.1-10.46 10.2 2.47 14.4L24 35l-12.93 6.8 2.47-14.4L3.08 17.2l14.45-2.1Z"/></svg></span>
+    <span class="legend-star" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2 31.64 13.48 44.92 17.2 36.36 28.02 36.93 41.8 24 37 11.07 41.8 11.64 28.02 3.08 17.2 16.36 13.48Z"/></svg></span>
     {% translate "Close enough to play" context "points on the map" %}
   </li>
   {% if "done" in states %}<li><span class="point point--done" aria-hidden="true"></span>{% translate "Completed" context "points on the map" %}</li>{% endif %}

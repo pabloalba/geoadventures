@@ -31,7 +31,7 @@
       `client ${document.documentElement.clientHeight}  screen ${screen.height}  dpr ${devicePixelRatio}`,
       `dvh ${heights.dvh.offsetHeight} svh ${heights.svh.offsetHeight} lvh ${heights.lvh.offsetHeight} vh ${heights.vh.offsetHeight}`,
       `safe top ${px(style.paddingTop)} bottom ${px(style.paddingBottom)} max-bottom ${px(style.paddingLeft)}`,
-      `body ${Math.round(document.body.getBoundingClientRect().height)}  main bottom ${Math.round(main.bottom)}  scrollY ${scrollY}`,
+      `html ${Math.round(document.documentElement.getBoundingClientRect().height)}  body ${Math.round(document.body.getBoundingClientRect().height)}  main bottom ${Math.round(main.bottom)}  scrollY ${scrollY}`,
       `${standalone ? "standalone" : "browser"}  nav ${navigation}  shows ${shows.join(",")}`,
     ].join("\n");
   }

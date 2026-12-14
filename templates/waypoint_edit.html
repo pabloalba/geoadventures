@@ -124,7 +124,7 @@
   </section>
 
   <div class="form-actions">
-    <button class="button" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add waypoint" %}{% endif %}</button>
+    <button class="button button--wide" type="submit">{% if waypoint.pk %}{% translate "Save changes" %}{% else %}{% translate "Add waypoint" %}{% endif %}</button>
   </div>
 </form>
 
@@ -150,7 +150,7 @@
   </div>
   <div class="picker__footer">
     <p class="picker__hint">{% translate "Move the map until the pin is on the place." %}</p>
-    <button class="button" type="button" id="picker-confirm">{% translate "Confirm position" %}</button>
+    <button class="button button--wide" type="button" id="picker-confirm">{% translate "Confirm position" %}</button>
   </div>
 </dialog>
 
@@ -159,7 +159,7 @@
       data-confirm="{% translate 'Delete this waypoint? Its quest and images are deleted too.' %}"
       onsubmit="return confirm(this.dataset.confirm)">
   {% csrf_token %}
-  <button class="button button--danger" type="submit">{% translate "Delete waypoint" %}</button>
+  <button class="button button--danger button--wide" type="submit">{% translate "Delete waypoint" %}</button>
 </form>
 {% endif %}
 {% endblock %}

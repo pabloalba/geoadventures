@@ -302,7 +302,12 @@ a.segmented__option {
   outline-offset: 2px;
 }
 
+/* Buttons, and links that look like buttons, with an optional icon before the text. */
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 3.25rem;
   padding: 0.5rem 1.5rem;
   border: 0;
@@ -311,6 +316,7 @@ a.segmented__option {
   font-weight: 700;
   color: #fff;
   background: var(--forest);
+  text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -602,19 +608,7 @@ a.segmented__option {
 /* My adventures */
 
 .button--create {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   margin-top: 1.25rem;
-  text-decoration: none;
-}
-
-.button--create svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
 }
 
 .page .empty {
@@ -745,7 +739,7 @@ a.segmented__option {
   background: var(--mist);
 }
 
-/* Buttons and links that lead back or to a related page */
+/* Button icons */
 
 .button svg {
   flex: none;
@@ -754,6 +748,12 @@ a.segmented__option {
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* As wide as the page's column: every action of a page (save, create, go back...).
+   Actions inside a field (choose position, add option) are as wide as their text. */
+.button--wide {
+  width: 100%;
 }
 
 /* A quieter button, for actions beside the main one. */
@@ -778,12 +778,7 @@ a.segmented__option {
 }
 
 .page-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   margin: 0 0 1.5rem;
-  text-decoration: none;
 }
 
 /* Back to the parent page, above the title. */
@@ -1172,19 +1167,10 @@ a.segmented__option {
 
 /* Back to the adventure, below the waypoints. */
 .page-end-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   margin-top: 0.75rem;
-  text-decoration: none;
 }
 
 .position-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   margin-top: 0.75rem;
 }
 
@@ -1508,15 +1494,11 @@ body:has(.picker[open]) {
 }
 
 .add-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   margin-top: 0.75rem;
 }
 
 .delete-form {
   margin-top: 2rem;
-  text-align: center;
   padding-top: 1.5rem;
   border-top: 2px solid color-mix(in srgb, var(--ink) 12%, transparent);
 }

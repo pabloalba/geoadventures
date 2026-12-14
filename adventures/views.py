@@ -34,7 +34,10 @@ def adventure_edit(request, pk=None):
         form = AdventureForm(request.POST, request.FILES, instance=adventure)
         if form.is_valid():
             adventure = form.save()
-            return redirect(reverse("waypoints", args=[adventure.pk]) + "?saved=1")
+            if pk is None:
+                # A new adventure goes on to get its waypoints.
+                return redirect(reverse("waypoints", args=[adventure.pk]) + "?saved=1")
+            return redirect(reverse("my-adventures") + "?tab=created")
     else:
         form = AdventureForm(instance=adventure)
 

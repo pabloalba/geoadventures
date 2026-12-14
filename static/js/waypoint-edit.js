@@ -4,7 +4,8 @@
 // full-screen picker, where the pin stays in the centre and the map moves under it: a
 // swipe on the form can never move the waypoint by mistake. A new waypoint gets its pin
 // at the user's location as soon as it is known, unless one was chosen first. The other
-// waypoints of the adventure are shown as muted pins on both maps, for context.
+// waypoints of the adventure are shown as muted pins on both maps, for context, and
+// listed below the picker's map: tapping one moves the map to it.
 {
   const ZOOM = 17;
   const field = document.getElementById("position-field");
@@ -123,6 +124,11 @@
   document.getElementById("picker-locate").addEventListener("click", () => {
     picker.locate({ enableHighAccuracy: true });
   });
+  for (const chip of dialog.querySelectorAll(".waypoint-chip")) {
+    chip.addEventListener("click", () => {
+      picker.setView([Number(chip.dataset.lat), Number(chip.dataset.lng)], Math.max(picker.getZoom(), ZOOM));
+    });
+  }
   document.getElementById("picker-cancel").addEventListener("click", () => dialog.close());
   document.getElementById("picker-confirm").addEventListener("click", () => {
     setPosition(picker.getCenter());

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:48+0000\n"
+"POT-Creation-Date: 2026-12-14 12:59+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -679,19 +679,23 @@ msgstr "Posición del punto"
 msgid "Go to my location"
 msgstr "Ir a mi ubicación"
 
-#: templates/waypoint_edit.html:152
+#: templates/waypoint_edit.html:154
+msgid "Go to a waypoint"
+msgstr "Ir a un punto"
+
+#: templates/waypoint_edit.html:167
 msgid "Move the map until the pin is on the place."
 msgstr "Mueve el mapa hasta que el marcador quede sobre el lugar."
 
-#: templates/waypoint_edit.html:153
+#: templates/waypoint_edit.html:168
 msgid "Confirm position"
 msgstr "Confirmar posición"
 
-#: templates/waypoint_edit.html:159
+#: templates/waypoint_edit.html:174
 msgid "Delete this waypoint? Its quest and images are deleted too."
 msgstr "¿Borrar este punto? También se borran su reto y sus imágenes."
 
-#: templates/waypoint_edit.html:162
+#: templates/waypoint_edit.html:177
 msgid "Delete waypoint"
 msgstr "Borrar punto"
 

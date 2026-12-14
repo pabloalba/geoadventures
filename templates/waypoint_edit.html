@@ -149,6 +149,21 @@
     </button>
   </div>
   <div class="picker__footer">
+    {% if map_data.others %}
+    {# Tapping a waypoint moves the map to it. #}
+    <nav class="picker__waypoints" aria-label="{% translate 'Go to a waypoint' %}">
+      <ul class="picker__waypoint-list">
+        {% for other in map_data.others %}
+        <li>
+          <button class="waypoint-chip" type="button" data-lat="{{ other.lat|stringformat:'s' }}" data-lng="{{ other.lng|stringformat:'s' }}">
+            <span class="waypoint-chip__number" aria-hidden="true">{{ other.number }}</span>
+            <span class="waypoint-chip__name">{{ other.name }}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
     <p class="picker__hint">{% translate "Move the map until the pin is on the place." %}</p>
     <button class="button button--wide" type="button" id="picker-confirm">{% translate "Confirm position" %}</button>
   </div>

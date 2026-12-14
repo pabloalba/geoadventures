@@ -107,7 +107,13 @@ def own_adventure(request, pk):
 
 
 def marker(waypoint, number):
-    return {"id": waypoint.pk, "lat": waypoint.lat, "lng": waypoint.lng, "number": number}
+    return {
+        "id": waypoint.pk,
+        "name": waypoint.name,
+        "lat": waypoint.lat,
+        "lng": waypoint.lng,
+        "number": number,
+    }
 
 
 @login_required

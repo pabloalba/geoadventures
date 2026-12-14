@@ -1332,6 +1332,77 @@ body:has(.picker[open]) {
     calc(env(safe-area-inset-bottom) + 0.75rem) calc(env(safe-area-inset-left) + var(--gutter));
 }
 
+/* The other waypoints, in a row that scrolls sideways from edge to edge. */
+.picker__waypoints {
+  margin: 0 calc(-1 * (env(safe-area-inset-right) + var(--gutter))) 0
+    calc(-1 * (env(safe-area-inset-left) + var(--gutter)));
+}
+
+.picker__waypoint-list {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.125rem calc(env(safe-area-inset-right) + var(--gutter)) 0.125rem
+    calc(env(safe-area-inset-left) + var(--gutter));
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.picker__waypoint-list::-webkit-scrollbar {
+  display: none;
+}
+
+.picker__waypoint-list li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* The number in the muted colour of the other waypoints' pins. */
+.waypoint-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 13rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  font: 700 0.9375rem/1.2 var(--font);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--night) 14%, transparent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.waypoint-chip:active {
+  background: color-mix(in srgb, var(--night) 8%, #fff);
+}
+
+.waypoint-chip__number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding-top: 0.12em;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #fff;
+  background: color-mix(in srgb, var(--night) 70%, #fff);
+}
+
+.waypoint-chip__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .page .picker__hint {
   margin: 0;
   font-size: 0.9375rem;

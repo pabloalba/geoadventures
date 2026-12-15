@@ -508,8 +508,8 @@ msgstr "Completado"
 
 #: templates/adventure_play.html:60 templates/quest.html:57
 #, python-format
-msgid "The creator of this adventure prefers it to be played sequentially. Do you want to play this challenge anyway?"
-msgstr "El creador de esta aventura prefiere que se juegue de forma secuencial. ¿Quieres jugar este reto de todas formas?"
+msgid "The creator of this adventure prefers it to be played sequentially. Do you want to solve this challenge anyway?"
+msgstr "El creador de esta aventura prefiere que se juegue de forma secuencial. ¿Quieres resolver este reto de todas formas?"
 
 #: adventures/models.py
 msgid "out of order"
@@ -520,8 +520,8 @@ msgid "Complete quest %(number)s first"
 msgstr "Completa antes el reto %(number)s"
 
 #: templates/adventure_play.html:65 templates/quest.html:62
-msgid "You're close enough to play it"
-msgstr "Estás lo bastante cerca para jugarlo"
+msgid "You're close enough to solve it"
+msgstr "Estás lo bastante cerca para resolverlo"
 
 #: templates/adventure_play.html:71
 msgid "See this quest"
@@ -546,8 +546,8 @@ msgstr "Por hacer"
 
 #: templates/adventure_play.html:93
 msgctxt "quests on the map"
-msgid "Close enough to play"
-msgstr "Al alcance para jugar"
+msgid "Close enough to solve"
+msgstr "Al alcance para resolver"
 
 #: templates/adventure_play.html:95
 msgctxt "quests on the map"
@@ -813,12 +813,12 @@ msgstr "Reto %(number)s de %(count)s"
 
 #: templates/quest.html:67
 #, python-format
-msgid "Get within %(distance)s to play it"
-msgstr "Acércate a menos de %(distance)s para jugarlo"
+msgid "Get within %(distance)s to solve it"
+msgstr "Acércate a menos de %(distance)s para resolverlo"
 
 #: templates/quest.html:77
-msgid "Play the challenge"
-msgstr "Jugar el desafío"
+msgid "Solve this challenge"
+msgstr "Resolver este reto"
 
 #: templates/quest_challenge.html:48
 msgid "Your answer"

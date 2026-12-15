@@ -2813,9 +2813,22 @@ body.full-screen {
   background: color-mix(in srgb, var(--pin) 65%, #000);
 }
 
+/* A challenge played out of order: an outlined button instead of a solid one. */
+.button--challenge.button--out-of-order {
+  color: color-mix(in srgb, var(--pin) 80%, #000);
+  background: #fff;
+  outline: 2px dashed color-mix(in srgb, var(--pin) 80%, #000);
+  outline-offset: -2px;
+}
+
+.button--challenge.button--out-of-order:active {
+  background: color-mix(in srgb, var(--pin) 12%, #fff);
+}
+
 .button--challenge[aria-disabled="true"] {
   color: color-mix(in srgb, var(--ink) 55%, #fff);
   background: color-mix(in srgb, var(--night) 10%, #fff);
+  outline: 0;
   cursor: not-allowed;
 }
 

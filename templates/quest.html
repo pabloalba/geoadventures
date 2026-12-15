@@ -70,7 +70,7 @@
     </div>
     <div class="point-card__actions">
       {# Without href (and aria-disabled) while the player is too far. On a blocked quest it asks first. #}
-      <a class="button button--challenge"
+      <a class="button button--challenge{% if quest.state == "blocked" %} button--out-of-order{% endif %}"
          data-challenge data-href="{% url 'quest-challenge' adventure.pk quest.pk %}"
          {% if quest.state == "blocked" %}data-confirm="{% translate 'The creator of this adventure prefers it to be played sequentially. Do you want to play this challenge anyway?' %}"{% endif %}
          {% if near %}href="{% url 'quest-challenge' adventure.pk quest.pk %}"{% else %}aria-disabled="true"{% endif %}>

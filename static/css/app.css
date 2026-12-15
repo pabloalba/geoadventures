@@ -2857,7 +2857,7 @@ body.full-screen {
 .hero__content {
   position: relative;
   z-index: 1;
-  max-width: var(--measure);
+  max-width: 44rem;
 }
 
 .hero__logo {
@@ -2884,9 +2884,80 @@ body.full-screen {
 /* Google's sign-in button guidelines: white, grey outline, the multicolour "G". */
 .hero__actions {
   display: grid;
-  justify-items: start;
   gap: 0.75rem;
   margin: clamp(1.25rem, 4svh, 2.25rem) 0 0;
+}
+
+.hero .hero__tagline {
+  margin: 0 0 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--glow);
+}
+
+.hero p {
+  max-width: var(--measure);
+}
+
+.way {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border-radius: 1.25rem;
+}
+
+.way h2 {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.1;
+}
+
+/* Logging in is the main way: a lit panel. Guest is quieter, an outline on the dark. */
+.way--login {
+  background: color-mix(in srgb, var(--mist) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+}
+
+.way--guest {
+  border: 1px dashed color-mix(in srgb, var(--mist) 40%, transparent);
+}
+
+.way--guest p {
+  font-size: 0.95rem;
+}
+
+.way__perks {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.way__perks li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.way__perks span {
+  flex: none;
+}
+
+@media (min-width: 42rem) {
+  .hero__actions {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .way .google-button,
+  .way .guest-button {
+    margin-top: auto;
+  }
 }
 
 .hero__login {

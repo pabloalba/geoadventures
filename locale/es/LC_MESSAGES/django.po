@@ -1151,3 +1151,24 @@ msgstr "Cambios guardados."
 #~ "create your own here."
 #~ msgstr ""
 #~ "Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."
+
+msgid "Treasure hunts in the real world."
+msgstr "Búsquedas del tesoro en el mundo real."
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+msgid "Your progress follows you to any device"
+msgstr "Tu progreso te sigue a cualquier dispositivo"
+
+msgid "Build and share your own adventures"
+msgstr "Crea y comparte tus propias aventuras"
+
+msgid "Play private adventures you're invited to"
+msgstr "Juega aventuras privadas a las que te inviten"
+
+msgid "Just looking?"
+msgstr "¿Solo mirando?"
+
+msgid "Play any public adventure right now. Your progress stays on this phone, and joins your account if you log in later."
+msgstr "Juega cualquier aventura pública ya. Tu progreso se queda en este móvil y se une a tu cuenta si inicias sesión después."

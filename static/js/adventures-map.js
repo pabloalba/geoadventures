@@ -31,6 +31,10 @@ function adventurePopup(id) {
 
 const markers = [];
 
+// The player's dot and its accuracy halo, once there is a position.
+let dot = null;
+let accuracy = null;
+
 for (const adventure of adventures) {
   const marker = L.marker([adventure.lat, adventure.lng], {
     icon: adventureIcon(adventure),
@@ -44,12 +48,82 @@ for (const adventure of adventures) {
     className: "adventure-popup-wrapper",
     // Its width is set by the stylesheet.
     maxWidth: 320,
-    // Panned clear of the zoom, map type and filter buttons.
-    autoPanPaddingTopLeft: [16, 136],
+    // Panned clear of the zoom, view, filter and map type buttons.
+    autoPanPaddingTopLeft: [16, 196],
     autoPanPaddingBottomRight: [16, 16],
   });
   markers.push({ adventure, marker });
 }
+
+const markersById = new Map(markers.map((entry) => [String(entry.adventure.id), entry]));
+
+// The list view: the same adventures as cards, the nearest to the player first (in the
+// page's order without a position). Tapping a card shows its adventure on the map. The
+// chosen view is kept for the browser session.
+const VIEW_KEY = "geoadventures:map-view";
+const mapPage = mapElement.parentElement;
+const listView = document.getElementById("list-view");
+const listOrder = document.getElementById("list-view-order");
+const listEmpty = document.getElementById("list-view-empty");
+const viewButton = document.getElementById("view-button");
+const cards = [...listView.querySelectorAll(".adventure-card")];
+const cardList = listView.querySelector(".adventure-list");
+
+function distanceOf(card) {
+  const { adventure } = markersById.get(card.dataset.adventure);
+  return dot ? dot.getLatLng().distanceTo([adventure.lat, adventure.lng]) : null;
+}
+
+// Shows the cards that match the filters, with their distance; with reorder, also sorts
+// them by it. Without reorder the cards keep their places, so they don't jump under the
+// player's thumb as the position changes.
+function updateList({ reorder = false } = {}) {
+  let shown = 0;
+  for (const card of cards) {
+    card.hidden = !matches(markersById.get(card.dataset.adventure).adventure);
+    if (!card.hidden) shown++;
+    const distance = distanceOf(card);
+    const away = card.querySelector("[data-distance]");
+    away.hidden = distance === null;
+    if (distance !== null) away.textContent = formatDistance(distance);
+  }
+  listEmpty.hidden = shown > 0;
+  listOrder.textContent = dot ? listOrder.dataset.sorted : listOrder.dataset.unsorted;
+  if (reorder && dot) {
+    const sorted = cards.map((card) => [distanceOf(card), card]).sort((a, b) => a[0] - b[0]);
+    cardList.append(...sorted.map(([, card]) => card));
+  }
+}
+
+function showView(view) {
+  const list = view === "list";
+  if (list) updateList({ reorder: true });
+  listView.hidden = !list;
+  mapPage.classList.toggle("map-page--list", list);
+  const label = list ? viewButton.dataset.mapLabel : viewButton.dataset.listLabel;
+  viewButton.setAttribute("aria-label", label);
+  viewButton.title = label;
+  try {
+    sessionStorage.setItem(VIEW_KEY, view);
+  } catch {
+    // Without storage the view lasts until the page is left.
+  }
+}
+
+viewButton.addEventListener("click", () => {
+  map.closePopup();
+  showView(listView.hidden ? "list" : "map");
+});
+
+listView.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-show-on-map]");
+  if (!link) return;
+  event.preventDefault();
+  showView("map");
+  const { marker } = markersById.get(link.closest(".adventure-card").dataset.adventure);
+  map.setView(marker.getLatLng(), Math.max(map.getZoom(), 15));
+  marker.openPopup();
+});
 
 // Filters, chosen in a sheet and kept for the browser session. Within a group, an
 // adventure matches any chosen option; it must match every group with options chosen.
@@ -93,6 +167,7 @@ function applyFilters() {
     if (matches(adventure)) marker.addTo(map);
     else marker.remove();
   }
+  updateList();
   const count = Object.values(filters).flat().length;
   filtersCount.textContent = count;
   filtersCount.hidden = !count;
@@ -144,9 +219,6 @@ map.on("popupopen popupclose", (event) => {
 // the dot, so the map does not jump back while the player looks around. Until the first
 // fix or a failure, a panel covers the world view; without a position (permission
 // denied, no signal, timeout) the map stays on the world view.
-let dot = null;
-let accuracy = null;
-
 // The dot has its own pane above the markers (600) and below popups (700), so markers
 // never hide it; taps go through it to the markers below.
 map.createPane("player");
@@ -187,11 +259,24 @@ map.on("locationfound", (event) => {
   stopLocating();
 });
 
+// The first fix sorts the list; later ones only update its distances.
+let listSorted = false;
+map.on("locationfound", () => {
+  updateList({ reorder: !listSorted });
+  listSorted = true;
+});
+
 map.on("locationfound", (event) => {
   savePosition(event.latlng.lat, event.latlng.lng, event.accuracy, event.timestamp);
 });
 
 map.on("locationerror", stopLocating);
+
+try {
+  showView(sessionStorage.getItem(VIEW_KEY) || "map");
+} catch {
+  showView("map");
+}
 
 // A recent position from the previous page stands in until the first fresh fix.
 const kept = lastPosition();

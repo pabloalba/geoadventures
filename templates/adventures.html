@@ -7,6 +7,7 @@
   <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
   <script src="{% static 'js/map-layers.js' %}" defer></script>
   <script src="{% static 'js/last-position.js' %}" defer></script>
+  <script src="{% static 'js/format-distance.js' %}" defer></script>
   <script src="{% static 'js/adventures-map.js' %}" defer></script>
 {% endblock %}
 {% block body_class %}full-screen{% endblock %}
@@ -14,6 +15,18 @@
 
 {% block content %}
 <div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"></div>
+<section class="list-view" id="list-view" hidden aria-labelledby="list-view-title">
+  <header class="list-view__header">
+    <h1 class="list-view__title" id="list-view-title">{% translate "Adventures" %}</h1>
+    <p class="list-view__order" id="list-view-order"
+       data-sorted="{% translate 'Closest to you first' %}"
+       data-unsorted="{% translate 'Without your location they are not sorted by distance' %}"></p>
+  </header>
+  <div class="list-view__scroll">
+    {% include "includes/adventure_list.html" with link="map" %}
+    <p class="empty" id="list-view-empty" hidden>{% if adventures %}{% translate "No adventures match the filters." %}{% else %}{% translate "There are no adventures yet." %}{% endif %}</p>
+  </div>
+</section>
 <div class="map-locating" id="map-locating" role="status">
   <span class="map-locating__dot" aria-hidden="true"></span>
   <p>{% translate "Finding your location…" %}</p>
@@ -71,6 +84,19 @@
   <li><span class="adventure-pin__badge" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
 </ul>
 {% endif %}
+<button class="map-button map-button--view" id="view-button" type="button"
+        aria-label="{% translate 'Show as a list' %}" title="{% translate 'Show as a list' %}"
+        data-list-label="{% translate 'Show as a list' %}" data-map-label="{% translate 'Show the map' %}">
+  <svg class="map-button__to-list" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path class="map-button__line" d="M9 6h11.5M9 12h11.5M9 18h11.5"/>
+    <circle class="map-button__dot" cx="4.5" cy="6" r="1.5"/>
+    <circle class="map-button__dot" cx="4.5" cy="12" r="1.5"/>
+    <circle class="map-button__dot" cx="4.5" cy="18" r="1.5"/>
+  </svg>
+  <svg class="map-button__to-map" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path class="map-button__line" d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6Z M9 4v14M15 6v14"/>
+  </svg>
+</button>
 {% include "includes/map_layers.html" %}
 <button class="map-button map-button--filters" id="filters-button" type="button"
         aria-label="{% translate 'Filter adventures' %}" title="{% translate 'Filter adventures' %}">

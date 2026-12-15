@@ -18,15 +18,6 @@ function distanceTo({ latitude, longitude }) {
   return 2 * 6371000 * Math.asin(Math.sqrt(h));
 }
 
-// Under 1 km in whole metres, from there in kilometres with one decimal.
-const lang = document.documentElement.lang || undefined;
-const metres = new Intl.NumberFormat(lang, { style: "unit", unit: "meter", maximumFractionDigits: 0 });
-const kilometres = new Intl.NumberFormat(lang, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 });
-
-function formatDistance(distance) {
-  return distance < 1000 ? metres.format(distance) : kilometres.format(distance / 1000);
-}
-
 function setNear(near) {
   for (const element of page.querySelectorAll("[data-when]")) {
     element.hidden = (element.dataset.when === "near") !== near;

@@ -4,6 +4,7 @@
 {% block title %}{{ quest.name }} · {{ adventure.name }} · GeoAdventures{% endblock %}
 {% block head %}
   <script src="{% static 'js/last-position.js' %}" defer></script>
+  <script src="{% static 'js/format-distance.js' %}" defer></script>
   <script src="{% static 'js/quest-page.js' %}" defer></script>
 {% endblock %}
 {% block main_class %}page quest-page{% endblock %}

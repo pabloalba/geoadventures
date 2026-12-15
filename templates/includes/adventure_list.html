@@ -2,17 +2,19 @@
 {% comment %}
 List of adventure cards.
   adventures: the adventures to show.
-  link: where each card goes: "edit" (the edit page), "play" (the play page) or nothing
-    (no link).
+  link: where each card goes: "edit" (the edit page), "play" (the play page), "map" (its
+    pin on the adventures map, through adventures-map.js, which also fills the distance
+    from the player) or nothing (no link).
 {% endcomment %}
 <ul class="adventure-list">
   {% for adventure in adventures %}
-  <li class="adventure-card">
+  <li class="adventure-card" data-adventure="{{ adventure.pk }}">
     <img class="adventure-card__image" alt="" loading="lazy" width="88" height="88"
          src="{% if adventure.image %}{{ adventure.thumbnail_url }}{% else %}{% static 'icons/logo-320.png' %}{% endif %}">
+    {% if link == "map" %}<span class="adventure-card__away" data-distance hidden></span>{% endif %}
     <div class="adventure-card__main">
       <h2 class="adventure-card__name">
-        {% if link == "edit" %}<a href="{% url 'adventure-edit' adventure.pk %}">{{ adventure.name }}</a>{% elif link == "play" %}<a href="{% url 'adventure-play' adventure.pk %}">{{ adventure.name }}</a>{% else %}{{ adventure.name }}{% endif %}
+        {% if link == "edit" %}<a href="{% url 'adventure-edit' adventure.pk %}">{{ adventure.name }}</a>{% elif link == "map" %}<a href="#adventure-{{ adventure.pk }}" data-show-on-map>{{ adventure.name }}</a>{% elif link == "play" %}<a href="{% url 'adventure-play' adventure.pk %}">{{ adventure.name }}</a>{% else %}{{ adventure.name }}{% endif %}
       </h2>
       {% include "includes/adventure_facts.html" %}
     </div>

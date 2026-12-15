@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:19+0000\n"
+"POT-Creation-Date: 2026-12-15 09:31+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -362,7 +362,7 @@ msgstr "intentos"
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:53
+#: templates/adventure_edit.html:11 templates/adventures.html:65
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
@@ -398,7 +398,7 @@ msgid "Public: anyone can see it. Private: only the people you invite."
 msgstr ""
 "Pública: cualquiera puede verla. Privada: solo las personas que invites."
 
-#: templates/adventure_edit.html:55 templates/adventures.html:95
+#: templates/adventure_edit.html:55 templates/adventures.html:120
 #: templates/includes/adventure_facts.html:5
 msgid "Estimated time"
 msgstr "Tiempo estimado"
@@ -407,13 +407,13 @@ msgstr "Tiempo estimado"
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:69 templates/adventures.html:103
+#: templates/adventure_edit.html:69 templates/adventures.html:128
 #: templates/includes/adventure_facts.html:21
 #: templates/includes/adventure_facts.html:25
 msgid "Order of the quests"
 msgstr "Orden de los retos"
 
-#: templates/adventure_edit.html:78 templates/adventures.html:105
+#: templates/adventure_edit.html:78 templates/adventures.html:130
 msgid "Any order"
 msgstr "Cualquier orden"
 
@@ -421,7 +421,7 @@ msgstr "Cualquier orden"
 msgid "Players visit the quests in the order they like."
 msgstr "Los jugadores visitan los retos en el orden que quieran."
 
-#: templates/adventure_edit.html:90 templates/adventures.html:106
+#: templates/adventure_edit.html:90 templates/adventures.html:131
 msgid "Sequential"
 msgstr "Secuencial"
 
@@ -440,7 +440,7 @@ msgid "How close players must be to a quest to unlock it."
 msgstr ""
 "A qué distancia de un reto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:111 templates/adventures.html:110
+#: templates/adventure_edit.html:111 templates/adventures.html:135
 #: templates/includes/adventure_tags.html:3
 msgid "Tags"
 msgstr "Etiquetas"
@@ -462,7 +462,7 @@ msgstr "Mapa de los retos"
 msgid "Location unavailable"
 msgstr "Ubicación no disponible"
 
-#: templates/adventure_play.html:30 templates/adventures.html:19
+#: templates/adventure_play.html:30 templates/adventures.html:31
 #: templates/quest.html:44
 msgid "Finding your location…"
 msgstr "Buscando tu ubicación…"
@@ -497,7 +497,7 @@ msgstr "Cómo llegar con tu app de mapas"
 msgid "Close"
 msgstr "Cerrar"
 
-#: templates/adventure_play.html:88 templates/adventures.html:67
+#: templates/adventure_play.html:88 templates/adventures.html:79
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
@@ -521,11 +521,11 @@ msgctxt "quests on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:100 templates/adventures.html:125
+#: templates/adventure_play.html:100 templates/adventures.html:150
 msgid "Center on me"
 msgstr "Centrar en mí"
 
-#: templates/adventures.html:4
+#: templates/adventures.html:4 templates/adventures.html:19
 msgid "Adventures"
 msgstr "Aventuras"
 
@@ -533,7 +533,23 @@ msgstr "Aventuras"
 msgid "Map"
 msgstr "Mapa"
 
-#: templates/adventures.html:42
+#: templates/adventures.html:21
+msgid "Closest to you first"
+msgstr "Las más cercanas primero"
+
+#: templates/adventures.html:22
+msgid "Without your location they are not sorted by distance"
+msgstr "Sin tu ubicación no se ordenan por distancia"
+
+#: templates/adventures.html:26
+msgid "No adventures match the filters."
+msgstr "Ninguna aventura coincide con los filtros."
+
+#: templates/adventures.html:26
+msgid "There are no adventures yet."
+msgstr "Todavía no hay aventuras."
+
+#: templates/adventures.html:54
 #, python-format
 msgid "%(done)s of %(total)s quest completed"
 msgid_plural "%(done)s of %(total)s quests completed"
@@ -541,56 +557,64 @@ msgstr[0] "%(done)s de %(total)s reto completado"
 msgstr[1] "%(done)s de %(total)s retos completados"
 msgstr[2] "%(done)s de %(total)s retos completados"
 
-#: templates/adventures.html:49
+#: templates/adventures.html:61
 msgid "Continue this adventure"
 msgstr "Continuar esta aventura"
 
-#: templates/adventures.html:49
+#: templates/adventures.html:61
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:57
+#: templates/adventures.html:69
 msgid ""
 "Delete your progress in this adventure? It will be marked as not played."
 msgstr "¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada."
 
-#: templates/adventures.html:59
+#: templates/adventures.html:71
 msgid "Delete my progress"
 msgstr "Borrar mi progreso"
 
-#: templates/adventures.html:68 templates/adventures.html:90
+#: templates/adventures.html:80 templates/adventures.html:115
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:69 templates/adventures.html:89
+#: templates/adventures.html:81 templates/adventures.html:114
 msgctxt "adventures on the map"
 msgid "Completed"
 msgstr "Completadas"
 
-#: templates/adventures.html:70 templates/adventures.html:91
+#: templates/adventures.html:82 templates/adventures.html:116
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:71
+#: templates/adventures.html:83
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"
 
-#: templates/adventures.html:76 templates/adventures.html:85
+#: templates/adventures.html:87 templates/adventures.html:88
+msgid "Show as a list"
+msgstr "Ver como lista"
+
+#: templates/adventures.html:88
+msgid "Show the map"
+msgstr "Ver el mapa"
+
+#: templates/adventures.html:101 templates/adventures.html:110
 msgid "Filter adventures"
 msgstr "Filtrar aventuras"
 
-#: templates/adventures.html:87
+#: templates/adventures.html:112
 msgid "Progress"
 msgstr "Progreso"
 
-#: templates/adventures.html:119
+#: templates/adventures.html:144
 msgid "Reset filters"
 msgstr "Quitar filtros"
 
-#: templates/adventures.html:120
+#: templates/adventures.html:145
 msgid "Apply"
 msgstr "Aplicar"
 

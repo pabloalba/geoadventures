@@ -79,15 +79,6 @@ for (const point of points) {
   point.marker.on("click", () => select(point));
 }
 
-// Under 1 km in whole metres, from there in kilometres with one decimal.
-const lang = document.documentElement.lang || undefined;
-const metres = new Intl.NumberFormat(lang, { style: "unit", unit: "meter", maximumFractionDigits: 0 });
-const kilometres = new Intl.NumberFormat(lang, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 });
-
-function formatDistance(distance) {
-  return distance < 1000 ? metres.format(distance) : kilometres.format(distance / 1000);
-}
-
 function updateCard() {
   if (!selected) return;
   slot.querySelector("[data-distance]").textContent = player

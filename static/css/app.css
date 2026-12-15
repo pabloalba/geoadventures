@@ -1696,7 +1696,7 @@ body.full-screen {
 }
 
 .map-button--layers {
-  top: 0.75rem;
+  top: 8.25rem;
   right: calc(env(safe-area-inset-right) + 0.75rem);
 }
 
@@ -1783,6 +1783,7 @@ body.full-screen {
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .map-button__dot {
@@ -2012,10 +2013,122 @@ body.full-screen {
   color: color-mix(in srgb, #b3360b 70%, var(--ink));
 }
 
-/* Below the map type button. */
+/* The first of the column of buttons on the right: list view, filters, map type. */
+.map-button--view {
+  top: 0.75rem;
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+}
+
 .map-button--filters {
   top: 4.5rem;
   right: calc(env(safe-area-inset-right) + 0.75rem);
+}
+
+/* The view button shows the view it switches to. */
+.map-button__to-map,
+.map-page--list .map-button__to-list {
+  display: none;
+}
+
+.map-page--list .map-button__to-map {
+  display: block;
+}
+
+/* List view: the cards over the map, below a header that holds the view and filter
+   buttons side by side. The map's own buttons and key are hidden. */
+.map-page--list .map-button--filters {
+  top: 0.75rem;
+  right: calc(env(safe-area-inset-right) + 4.75rem);
+}
+
+.map-page--list .map-button--layers,
+.map-page--list .map-button--center,
+.map-page--list .map-legend {
+  display: none;
+}
+
+.list-view {
+  --column-inset: max(var(--gutter), (100% - var(--measure)) / 2);
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--mist);
+}
+
+.list-view[hidden] {
+  display: none;
+}
+
+.list-view__header {
+  min-height: 4.75rem;
+  padding:
+    0.8rem
+    calc(env(safe-area-inset-right) + max(8.75rem, var(--column-inset)))
+    0.6rem
+    calc(env(safe-area-inset-left) + var(--column-inset));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--night) 10%, transparent);
+}
+
+.list-view__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.list-view__order {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.list-view__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding:
+    1rem
+    calc(env(safe-area-inset-right) + var(--column-inset))
+    calc(env(safe-area-inset-bottom) + 2rem)
+    calc(env(safe-area-inset-left) + var(--column-inset));
+}
+
+.list-view .adventure-list {
+  margin: 0;
+}
+
+.list-view .empty {
+  margin: 0.5rem 0 0;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+.adventure-card[hidden] {
+  display: none;
+}
+
+/* The distance from the player, pinned on the photo's lower edge. */
+.adventure-card__away {
+  position: absolute;
+  top: calc(0.75rem + 5.5rem - 0.8rem);
+  left: calc(0.75rem + 2.75rem);
+  translate: -50% 0;
+  padding: 0.1rem 0.55rem 0.05rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--night);
+  pointer-events: none;
+}
+
+.adventure-card__away[hidden] {
+  display: none;
 }
 
 /* How many filters are on, on the button's corner. */

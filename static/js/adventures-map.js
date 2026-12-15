@@ -301,7 +301,7 @@ map.on("locationfound", (event) => {
     interactive: false,
     pane: "player",
   }).addTo(map);
-  map.setView(event.latlng, 16);
+  if (!sharedAdventure) map.setView(event.latlng, 16);
   centerButton.hidden = false;
   stopLocating();
 });
@@ -333,6 +333,17 @@ if (kept) {
     accuracy: kept.accuracy,
     timestamp: kept.timestamp,
   });
+}
+
+// A shared link (#adventure-<id>) opens that adventure's popup, and the first fix doesn't
+// move the map away from it. An adventure the player can't see is ignored.
+const sharedAdventure = markersById.get(location.hash.match(/^#adventure-(\d+)$/)?.[1]);
+if (sharedAdventure) {
+  showView("map");
+  sharedAdventure.marker.addTo(map);
+  map.setView(sharedAdventure.marker.getLatLng(), 16);
+  sharedAdventure.marker.openPopup();
+  stopLocating();
 }
 
 map.locate({ watch: true, enableHighAccuracy: true, maximumAge: 30000 });

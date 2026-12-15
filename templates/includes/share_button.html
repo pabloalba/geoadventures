@@ -1,0 +1,13 @@
+{% load i18n %}{% comment %}
+Shares an adventure's link (the adventures map with its popup open), through the phone's
+share sheet or, without one, by copying it (js/share.js).
+  adventure: the adventure to share.
+  modifier: the button's variant class (share-button--card, --popup, --bar).
+{% endcomment %}
+{% blocktranslate asvar share_text with name=adventure.name %}Play “{{ name }}” on GeoAdventures{% endblocktranslate %}
+<button class="share-button {{ modifier }}" type="button" data-share
+        data-title="{{ adventure.name }}" data-text="{{ share_text }}"
+        data-url="{% url 'adventures' %}#adventure-{{ adventure.pk }}"
+        aria-label="{% translate 'Share this adventure' %}" title="{% translate 'Share this adventure' %}">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>
+</button>

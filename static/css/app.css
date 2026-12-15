@@ -2084,6 +2084,105 @@ body.full-screen {
   color: var(--ink);
 }
 
+/* Share an adventure: a round icon button, in the cards' and the popups' top right corner
+   and at the end of the play bar. The name beside it leaves room for it. */
+.share-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--forest);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.share-button:active {
+  background: var(--mist);
+}
+
+.share-button:focus-visible {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+.share-button--card {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 1;
+}
+
+.adventure-card__name {
+  padding-right: 2.25rem;
+}
+
+.adventure-popup {
+  position: relative;
+}
+
+.share-button--popup {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 0 0.15rem 0.6rem color-mix(in srgb, var(--night) 35%, transparent);
+}
+
+.adventure-popup__name {
+  padding-right: 2.5rem;
+}
+
+.share-button--bar {
+  margin: 0 -0.75rem 0 auto;
+}
+
+/* The message after copying a link. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 1.25rem);
+  z-index: 3000;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--night);
+  opacity: 0;
+  translate: -50% 0.5rem;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+
+.toast--visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
+
 /* A button that reads as a link, for rare actions below the main ones. Tall enough to
    tap, though it looks small. */
 .text-button {

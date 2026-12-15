@@ -61,7 +61,9 @@
       </div>
     </form>
   </dialog>
+  <p class="toast" id="toast" role="status" data-copied="{% translate 'Link copied' %}" data-failed="{% translate 'Could not copy the link' %}"></p>
   <script src="{% static 'js/confirm.js' %}" defer></script>
+  <script src="{% static 'js/share.js' %}" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("{% url 'service-worker' %}");

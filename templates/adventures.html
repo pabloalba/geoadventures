@@ -35,6 +35,7 @@
 {% for adventure in adventures %}
 <template id="adventure-popup-{{ adventure.pk }}">
   <article class="adventure-popup">
+    {% include "includes/share_button.html" with modifier="share-button--popup" %}
     <div class="adventure-popup__body">
       {% if adventure.image %}
       <img class="adventure-popup__image" alt="" width="320" height="160" src="{{ adventure.image.url }}">

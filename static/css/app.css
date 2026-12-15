@@ -2274,7 +2274,7 @@ body.full-screen {
 /* Full width: it reaches under the space the header keeps for the map's buttons, which
    sit above it. */
 .list-view__tabs {
-  margin: 0.6rem min(0px, var(--column-inset) - 8.75rem) 0 0;
+  margin: 1.1rem min(0px, var(--column-inset) - 8.75rem) 0 0;
 }
 
 .list-view__subtitle {

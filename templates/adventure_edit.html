@@ -20,7 +20,7 @@
   {% csrf_token %}
 
   <div class="field">
-    <label class="field__label" for="{{ form.name.id_for_label }}">{% translate "Name" %}</label>
+    <label class="field__label" for="{{ form.name.id_for_label }}">{% translate "Name" %} <span class="field__required" aria-hidden="true">*</span></label>
     <input class="field__input" type="text" name="{{ form.name.html_name }}" id="{{ form.name.id_for_label }}"
            value="{{ form.name.value|default:'' }}" maxlength="120" autocomplete="off" required
            {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
@@ -28,13 +28,13 @@
   </div>
 
   <div class="field">
-    <label class="field__label" for="{{ form.description.id_for_label }}">{% translate "Description" %}</label>
+    <label class="field__label" for="{{ form.description.id_for_label }}">{% translate "Description" %} <span class="field__optional">{% translate "(optional)" %}</span></label>
     <textarea class="field__input field__input--area" name="{{ form.description.html_name }}"
               id="{{ form.description.id_for_label }}" rows="5">{{ form.description.value|default:'' }}</textarea>
   </div>
 
   <div class="field">
-    <span class="field__label" id="image-label">{% translate "Image" %}</span>
+    <span class="field__label" id="image-label">{% translate "Image" %} <span class="field__optional">{% translate "(optional)" %}</span></span>
     {% include "includes/image_picker.html" with field=form.image image=form.initial.image label_id="image-label" clearable=True %}
   </div>
 
@@ -53,7 +53,7 @@
   </fieldset>
 
   <div class="field when-private">
-    <label class="field__label" for="{{ form.invited_emails.id_for_label }}">{% translate "People invited" %}</label>
+    <label class="field__label" for="{{ form.invited_emails.id_for_label }}">{% translate "People invited" %} <span class="field__optional">{% translate "(optional)" %}</span></label>
     <textarea class="field__input field__input--area" name="{{ form.invited_emails.html_name }}"
               id="{{ form.invited_emails.id_for_label }}" rows="4" inputmode="email"
               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
@@ -120,7 +120,7 @@
   </fieldset>
 
   <fieldset class="field">
-    <legend class="field__label">{% translate "Tags" %}</legend>
+    <legend class="field__label">{% translate "Tags" %} <span class="field__optional">{% translate "(optional)" %}</span></legend>
     <div class="chips">
       {% for tag in tags %}
       <label class="chip">

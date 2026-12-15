@@ -25,7 +25,7 @@
   {% csrf_token %}
 
   <div class="field position-field" id="position-field">
-    <span class="field__label" id="position-label">{% translate "Position" %}</span>
+    <span class="field__label" id="position-label">{% translate "Position" %} <span class="field__required" aria-hidden="true">*</span></span>
     {# A preview: the position is chosen in the full-screen picker below. #}
     <div class="mini-map mini-map--preview" id="position-map"
          {% if form.lat.errors or form.lng.errors %}data-invalid{% endif %}></div>
@@ -42,7 +42,7 @@
   </div>
 
   <div class="field">
-    <label class="field__label" for="id_name">{% translate "Name" %}</label>
+    <label class="field__label" for="id_name">{% translate "Name" %} <span class="field__required" aria-hidden="true">*</span></label>
     <input class="field__input" type="text" name="{{ form.name.html_name }}" id="id_name"
            value="{{ form.name.value|default:'' }}" maxlength="120" autocomplete="off" required
            {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
@@ -50,13 +50,13 @@
   </div>
 
   <div class="field">
-    <label class="field__label" for="id_description">{% translate "Description" %}</label>
+    <label class="field__label" for="id_description">{% translate "Description" %} <span class="field__optional">{% translate "(optional)" %}</span></label>
     <textarea class="field__input field__input--area" name="{{ form.description.html_name }}"
               id="id_description" rows="4">{{ form.description.value|default:'' }}</textarea>
   </div>
 
   <div class="field">
-    <span class="field__label" id="image-label">{% translate "Image" %}</span>
+    <span class="field__label" id="image-label">{% translate "Image" %} <span class="field__optional">{% translate "(optional)" %}</span></span>
     {% include "includes/image_picker.html" with field=form.image image=form.initial.image label_id="image-label" clearable=True %}
   </div>
 
@@ -65,7 +65,7 @@
     <p class="form-section__intro">{% translate "What players do when they get there." %}</p>
 
     <div class="field">
-      <span class="field__label" id="challenge-image-label">{% translate "Challenge image" %}</span>
+      <span class="field__label" id="challenge-image-label">{% translate "Challenge image" %} <span class="field__optional">{% translate "(optional)" %}</span></span>
       {% include "includes/image_picker.html" with field=form.challenge_image image=form.initial.challenge_image label_id="challenge-image-label" clearable=True %}
     </div>
 
@@ -84,8 +84,8 @@
 
     <div class="field">
       <label class="field__label" for="id_challenge_text">
-        <span class="when-question">{% translate "Question" %}</span>
-        <span class="when-task">{% translate "Task" %}</span>
+        <span class="when-question">{% translate "Question" %} <span class="field__required" aria-hidden="true">*</span></span>
+        <span class="when-task">{% translate "Task" %} <span class="field__required" aria-hidden="true">*</span></span>
       </label>
       <textarea class="field__input field__input--area" name="{{ form.challenge_text.html_name }}"
                 id="id_challenge_text" rows="3"
@@ -95,7 +95,7 @@
     </div>
 
     <div class="field when-free">
-      <label class="field__label" for="id_accepted_answers">{% translate "Accepted answers" %}</label>
+      <label class="field__label" for="id_accepted_answers">{% translate "Accepted answers" %} <span class="field__required" aria-hidden="true">*</span></label>
       <textarea class="field__input field__input--area" name="{{ form.accepted_answers.html_name }}"
                 id="id_accepted_answers" rows="3" aria-describedby="answers-help{% if form.accepted_answers.errors %} answers-error{% endif %}"
                 {% if form.accepted_answers.errors %}aria-invalid="true"{% endif %}>{{ form.accepted_answers.value|default:'' }}</textarea>
@@ -104,7 +104,7 @@
     </div>
 
     <fieldset class="field when-choice">
-      <legend class="field__label">{% translate "Options" %}</legend>
+      <legend class="field__label">{% translate "Options" %} <span class="field__required" aria-hidden="true">*</span></legend>
       <p class="field__help options-help">{% translate "Each option needs a text, an image or both. Mark the correct one." %}</p>
       {{ options.management_form }}
       {% if options.non_form_errors %}<p class="field__error options-error">{{ options.non_form_errors.0 }}</p>{% endif %}

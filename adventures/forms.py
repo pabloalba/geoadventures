@@ -101,10 +101,11 @@ class QuestForm(forms.ModelForm):
         if lat is not None and lng is not None and not (-90 <= lat <= 90 and -180 <= lng <= 180):
             self.add_error("lat", _("The position is outside the map."))
         challenge_type = cleaned.get("challenge_type")
-        if challenge_type in (Quest.ChallengeType.FREE, Quest.ChallengeType.CHOICE) and not cleaned.get(
-            "challenge_text", ""
-        ).strip():
-            self.add_error("challenge_text", _("Write the question."))
+        if not cleaned.get("challenge_text", "").strip():
+            if challenge_type == Quest.ChallengeType.COMPLETE:
+                self.add_error("challenge_text", _("Write the task."))
+            else:
+                self.add_error("challenge_text", _("Write the question."))
         if challenge_type == Quest.ChallengeType.FREE and not accepted_answers(
             cleaned.get("accepted_answers", "")
         ):

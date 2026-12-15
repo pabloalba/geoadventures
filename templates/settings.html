@@ -9,7 +9,7 @@
 <form class="settings" method="post" novalidate>
   {% csrf_token %}
   <div class="field">
-    <label class="field__label" for="{{ form.name.id_for_label }}">{% translate "Name" %}</label>
+    <label class="field__label" for="{{ form.name.id_for_label }}">{% translate "Name" %} <span class="field__required" aria-hidden="true">*</span></label>
     <input class="field__input" type="text" name="{{ form.name.html_name }}" id="{{ form.name.id_for_label }}"
            value="{{ form.name.value|default:'' }}" maxlength="150" autocomplete="name" required
            {% if form.name.errors %}aria-invalid="true" aria-describedby="name-error"{% endif %}>

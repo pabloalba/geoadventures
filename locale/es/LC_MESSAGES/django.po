@@ -38,6 +38,9 @@ msgstr "La posición está fuera del mapa."
 msgid "Write the question."
 msgstr "Escribe la pregunta."
 
+msgid "Write the task."
+msgstr "Escribe la tarea."
+
 #: adventures/forms.py:111
 msgid "Write at least one accepted answer."
 msgstr "Escribe al menos una respuesta aceptada."
@@ -1034,6 +1037,9 @@ msgid "No quests yet. Add the places players will walk to, each with something t
 msgstr "Todavía no hay retos. Añade los lugares a los que caminarán los jugadores, cada uno con algo que resolver allí."
 
 #: templates/quests.html:91
+msgid "(optional)"
+msgstr "(opcional)"
+
 msgid "Go back"
 msgstr "Volver"
 

@@ -252,6 +252,15 @@ a {
   font-weight: 700;
 }
 
+.field__required {
+  color: var(--pin);
+}
+
+.field__optional {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
 .field__input {
   width: 100%;
   min-height: 3.25rem;

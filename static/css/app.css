@@ -804,6 +804,28 @@ a.segmented__option {
   margin: 0 0 1.5rem;
 }
 
+/* Tells the author that other people are playing the adventure being edited. */
+.page .players-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--glow) 45%, #fff);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.players-notice svg {
+  flex: none;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
 /* Back to the parent page, above the title. */
 .back-link {
   display: inline-flex;
@@ -1995,6 +2017,12 @@ body.full-screen {
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--forest);
+}
+
+.map .adventure-progress__note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink);
 }
 
 /* A button that reads as a link, for rare actions below the main ones. Tall enough to

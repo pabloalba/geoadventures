@@ -18,6 +18,7 @@
 </a>
 <h1>{% translate "Quests" %}</h1>
 {% if saved %}<p class="settings__status" role="status">{% translate "Adventure saved." %}</p>{% endif %}
+{% include "includes/players_notice.html" %}
 
 {% if quests %}
 <div class="mini-map" id="quests-map" role="region" aria-label="{% translate 'Map of the quests' %}"

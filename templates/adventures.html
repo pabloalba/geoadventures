@@ -53,6 +53,9 @@
           {% for is_done in adventure.progress %}<li{% if is_done %} class="adventure-progress__done"{% endif %}></li>{% endfor %}
         </ol>
         <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=adventure.done %}{{ done }} of {{ total }} quest completed{% plural %}{{ done }} of {{ total }} quests completed{% endblocktranslate %}</p>
+        {% if adventure.pk in completed and adventure.done < adventure.progress|length %}
+        <p class="adventure-progress__note">{% translate "New quests were added after you completed it." %}</p>
+        {% endif %}
       </div>
       {% endif %}
       <form method="post" action="{% url 'adventure-play' adventure.pk %}">

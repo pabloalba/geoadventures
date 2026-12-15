@@ -6,6 +6,7 @@ from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, QuestForm, option_formset
@@ -307,12 +308,32 @@ def adventure_edit(request, pk=None):
             "adventure": adventure,
             "tags": tags,
             "selected_tags": form["tags"].value() or [],
+            "players": player_count(adventure, request.user) if adventure.pk else 0,
         },
     )
 
 
 def own_adventure(request, pk):
     return get_object_or_404(Adventure, pk=pk, created_by=request.user)
+
+
+def player_count(adventure, author):
+    """How many people, other than its author, have started the adventure: the author's
+    changes apply to them at once."""
+    return adventure.playthroughs.exclude(user=author).count()
+
+
+def finish_playthroughs(adventure):
+    """Marks as finished the playthroughs whose player has done every quest left (all of
+    them, when no quest is left), at the time of their last right answer (now, without
+    one). Called when a quest is deleted. Adding quests never unfinishes a playthrough."""
+    quest_ids = set(adventure.quests.values_list("pk", flat=True))
+    for playthrough in adventure.playthroughs.filter(finished_at__isnull=True):
+        right = playthrough.attempts.filter(is_correct=True)
+        if set(right.values_list("quest_id", flat=True)) >= quest_ids:
+            last = right.order_by("-created_at").first()
+            playthrough.finished_at = last.created_at if last else timezone.now()
+            playthrough.save(update_fields=["finished_at"])
 
 
 def marker(quest, number):
@@ -337,6 +358,7 @@ def quests(request, pk):
             "quests": quests,
             "markers": [marker(q, n) for n, q in enumerate(quests, 1)],
             "saved": "saved" in request.GET,
+            "players": player_count(adventure, request.user),
         },
     )
 
@@ -426,5 +448,8 @@ def save_quest(form, options):
 @require_POST
 def quest_delete(request, pk, quest_pk):
     adventure = own_adventure(request, pk)
-    get_object_or_404(Quest, pk=quest_pk, adventure=adventure).delete()
+    quest = get_object_or_404(Quest, pk=quest_pk, adventure=adventure)
+    with transaction.atomic():
+        quest.delete()
+        finish_playthroughs(adventure)
     return redirect("quests", adventure.pk)

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:51+0000\n"
+"POT-Creation-Date: 2026-12-15 10:38+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -376,106 +376,106 @@ msgid "attempts"
 msgstr "intentos"
 
 #: templates/adventure_edit.html:4 templates/adventure_edit.html:11
-#: templates/adventure_edit.html:135 templates/my_adventures.html:17
+#: templates/adventure_edit.html:136 templates/my_adventures.html:17
 msgid "Create adventure"
 msgstr "Crear aventura"
 
-#: templates/adventure_edit.html:11 templates/adventures.html:66
+#: templates/adventure_edit.html:11 templates/adventures.html:69
 msgid "Edit adventure"
 msgstr "Editar aventura"
 
-#: templates/adventure_edit.html:15 templates/includes/adventure_facts.html:15
+#: templates/adventure_edit.html:16 templates/includes/adventure_facts.html:15
 #: templates/quest_edit.html:17 templates/quests.html:4
 #: templates/quests.html:19
 msgid "Quests"
 msgstr "Retos"
 
-#: templates/adventure_edit.html:22 templates/quest_edit.html:45
+#: templates/adventure_edit.html:23 templates/quest_edit.html:45
 #: templates/settings.html:12
 msgid "Name"
 msgstr "Nombre"
 
-#: templates/adventure_edit.html:26
+#: templates/adventure_edit.html:27
 msgid "Enter a name for the adventure."
 msgstr "Escribe un nombre para la aventura."
 
-#: templates/adventure_edit.html:30 templates/quest_edit.html:53
+#: templates/adventure_edit.html:31 templates/quest_edit.html:53
 msgid "Description"
 msgstr "Descripción"
 
-#: templates/adventure_edit.html:36 templates/quest_edit.html:59
+#: templates/adventure_edit.html:37 templates/quest_edit.html:59
 msgid "Image"
 msgstr "Imagen"
 
-#: templates/adventure_edit.html:41
+#: templates/adventure_edit.html:42
 msgid "Visibility"
 msgstr "Visibilidad"
 
-#: templates/adventure_edit.html:51
+#: templates/adventure_edit.html:52
 msgid "Public: anyone can see it. Private: only the people you invite."
 msgstr ""
 "Pública: cualquiera puede verla. Privada: solo las personas que invites."
 
-#: templates/adventure_edit.html:55
+#: templates/adventure_edit.html:56
 msgid "People invited"
 msgstr "Personas invitadas"
 
-#: templates/adventure_edit.html:62
+#: templates/adventure_edit.html:63
 msgid ""
 "One email per line. They will find the adventure on their map when they sign "
 "in with that email. They are not notified, so let them know."
 msgstr ""
-"Un correo por línea. Encontrarán la aventura en su mapa cuando entren con ese "
-"correo. No reciben ningún aviso, así que cuéntaselo tú."
+"Un correo por línea. Encontrarán la aventura en su mapa cuando entren con "
+"ese correo. No reciben ningún aviso, así que cuéntaselo tú."
 
-#: templates/adventure_edit.html:66 templates/adventures.html:121
+#: templates/adventure_edit.html:67 templates/adventures.html:124
 #: templates/includes/adventure_facts.html:5
 msgid "Estimated time"
 msgstr "Tiempo estimado"
 
-#: templates/adventure_edit.html:76
+#: templates/adventure_edit.html:77
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:80 templates/adventures.html:129
+#: templates/adventure_edit.html:81 templates/adventures.html:132
 #: templates/includes/adventure_facts.html:21
 #: templates/includes/adventure_facts.html:25
 msgid "Order of the quests"
 msgstr "Orden de los retos"
 
-#: templates/adventure_edit.html:89 templates/adventures.html:131
+#: templates/adventure_edit.html:90 templates/adventures.html:134
 msgid "Any order"
 msgstr "Cualquier orden"
 
-#: templates/adventure_edit.html:90
+#: templates/adventure_edit.html:91
 msgid "Players visit the quests in the order they like."
 msgstr "Los jugadores visitan los retos en el orden que quieran."
 
-#: templates/adventure_edit.html:101 templates/adventures.html:132
+#: templates/adventure_edit.html:102 templates/adventures.html:135
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: templates/adventure_edit.html:102
+#: templates/adventure_edit.html:103
 msgid "Players must reach the quests in order: each one unlocks the next."
 msgstr ""
 "Los jugadores deben llegar a los retos en orden: cada uno desbloquea el "
 "siguiente."
 
-#: templates/adventure_edit.html:108
+#: templates/adventure_edit.html:109
 msgid "Distance to unlock a quest"
 msgstr "Distancia para desbloquear un reto"
 
-#: templates/adventure_edit.html:118
+#: templates/adventure_edit.html:119
 msgid "How close players must be to a quest to unlock it."
 msgstr ""
 "A qué distancia de un reto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:122 templates/adventures.html:136
+#: templates/adventure_edit.html:123 templates/adventures.html:139
 #: templates/includes/adventure_tags.html:3
 msgid "Tags"
 msgstr "Etiquetas"
 
-#: templates/adventure_edit.html:135 templates/quest_edit.html:127
+#: templates/adventure_edit.html:136 templates/quest_edit.html:127
 #: templates/settings.html:30
 msgid "Save changes"
 msgstr "Guardar cambios"
@@ -484,7 +484,7 @@ msgstr "Guardar cambios"
 msgid "Back to the map"
 msgstr "Volver al mapa"
 
-#: templates/adventure_play.html:24 templates/quests.html:23
+#: templates/adventure_play.html:24 templates/quests.html:24
 msgid "Map of the quests"
 msgstr "Mapa de los retos"
 
@@ -527,7 +527,7 @@ msgstr "Cómo llegar con tu app de mapas"
 msgid "Close"
 msgstr "Cerrar"
 
-#: templates/adventure_play.html:89 templates/adventures.html:80
+#: templates/adventure_play.html:89 templates/adventures.html:83
 msgid "Map key"
 msgstr "Leyenda del mapa"
 
@@ -551,7 +551,7 @@ msgctxt "quests on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:101 templates/adventures.html:151
+#: templates/adventure_play.html:101 templates/adventures.html:154
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -587,64 +587,68 @@ msgstr[0] "%(done)s de %(total)s reto completado"
 msgstr[1] "%(done)s de %(total)s retos completados"
 msgstr[2] "%(done)s de %(total)s retos completados"
 
-#: templates/adventures.html:62
+#: templates/adventures.html:57
+msgid "New quests were added after you completed it."
+msgstr "Se añadieron retos nuevos después de que la completaras."
+
+#: templates/adventures.html:65
 msgid "Continue this adventure"
 msgstr "Continuar esta aventura"
 
-#: templates/adventures.html:62
+#: templates/adventures.html:65
 msgid "Play this adventure"
 msgstr "Jugar esta aventura"
 
-#: templates/adventures.html:70
+#: templates/adventures.html:73
 msgid ""
 "Delete your progress in this adventure? It will be marked as not played."
 msgstr "¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada."
 
-#: templates/adventures.html:72
+#: templates/adventures.html:75
 msgid "Delete my progress"
 msgstr "Borrar mi progreso"
 
-#: templates/adventures.html:81 templates/adventures.html:116
+#: templates/adventures.html:84 templates/adventures.html:119
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:82 templates/adventures.html:115
+#: templates/adventures.html:85 templates/adventures.html:118
 msgctxt "adventures on the map"
 msgid "Completed"
 msgstr "Completadas"
 
-#: templates/adventures.html:83 templates/adventures.html:117
+#: templates/adventures.html:86 templates/adventures.html:120
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:84
+#: templates/adventures.html:87
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"
 
-#: templates/adventures.html:88 templates/adventures.html:89
+#: templates/adventures.html:91 templates/adventures.html:92
 msgid "Show as a list"
 msgstr "Ver como lista"
 
-#: templates/adventures.html:89
+#: templates/adventures.html:92
 msgid "Show the map"
 msgstr "Ver el mapa"
 
-#: templates/adventures.html:102 templates/adventures.html:111
+#: templates/adventures.html:105 templates/adventures.html:114
 msgid "Filter adventures"
 msgstr "Filtrar aventuras"
 
-#: templates/adventures.html:113
+#: templates/adventures.html:116
 msgid "Progress"
 msgstr "Progreso"
 
-#: templates/adventures.html:145
+#: templates/adventures.html:148
 msgid "Reset filters"
 msgstr "Quitar filtros"
 
-#: templates/adventures.html:146
+#: templates/adventures.html:149
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -735,6 +739,24 @@ msgstr "Respuesta correcta"
 #: templates/includes/option_form.html:25
 msgid "Remove option"
 msgstr "Quitar la opción"
+
+#: templates/includes/players_notice.html:5
+#, python-format
+msgid ""
+"%(counter)s person has started this adventure. Your changes apply to them at "
+"once."
+msgid_plural ""
+"%(counter)s people have started this adventure. Your changes apply to them "
+"at once."
+msgstr[0] ""
+"%(counter)s persona ha empezado esta aventura. Tus cambios le afectan al "
+"momento."
+msgstr[1] ""
+"%(counter)s personas han empezado esta aventura. Tus cambios les afectan al "
+"momento."
+msgstr[2] ""
+"%(counter)s personas han empezado esta aventura. Tus cambios les afectan al "
+"momento."
 
 #: templates/manifest.webmanifest:4
 msgid "Create and play geo-positioned adventures."
@@ -833,7 +855,7 @@ msgid "That's not the answer. Give it another go."
 msgstr "Esa no es la respuesta. Inténtalo otra vez."
 
 #: templates/quest_edit.html:4 templates/quest_edit.html:21
-#: templates/quest_edit.html:127 templates/quests.html:86
+#: templates/quest_edit.html:127 templates/quests.html:87
 msgid "Add quest"
 msgstr "Añadir reto"
 
@@ -932,8 +954,12 @@ msgid "Confirm position"
 msgstr "Confirmar posición"
 
 #: templates/quest_edit.html:174
-msgid "Delete this quest? Its challenge and images are deleted too."
-msgstr "¿Borrar este reto? También se borran su desafío y sus imágenes."
+msgid ""
+"Delete this quest? Its challenge, its images and the players’ answers to it "
+"are deleted too."
+msgstr ""
+"¿Borrar este reto? También se borran su desafío, sus imágenes y las "
+"respuestas de los jugadores."
 
 #: templates/quest_edit.html:176
 msgid "Delete quest"
@@ -943,16 +969,16 @@ msgstr "Borrar reto"
 msgid "Adventure saved."
 msgstr "Aventura guardada."
 
-#: templates/quests.html:28
+#: templates/quests.html:29
 msgid "Drag a quest by its handle to change the order."
 msgstr ""
 "Para cambiar el orden, arrastra los retos desde el icono de la derecha."
 
-#: templates/quests.html:40
+#: templates/quests.html:41
 msgid "Quest"
 msgstr "Reto"
 
-#: templates/quests.html:46
+#: templates/quests.html:47
 #, python-format
 msgid "Multiple choice, %(counter)s option"
 msgid_plural "Multiple choice, %(counter)s options"
@@ -960,24 +986,24 @@ msgstr[0] "Opción múltiple, %(counter)s opción"
 msgstr[1] "Opción múltiple, %(counter)s opciones"
 msgstr[2] "Opción múltiple, %(counter)s opciones"
 
-#: templates/quests.html:58
+#: templates/quests.html:59
 #, python-format
 msgid "Move %(name)s"
 msgstr "Mover %(name)s"
 
-#: templates/quests.html:70
+#: templates/quests.html:71
 msgid "Use the up and down arrow keys to move it."
 msgstr "Usa las flechas arriba y abajo para moverlo."
 
-#: templates/quests.html:72
+#: templates/quests.html:73
 msgid "Order saved."
 msgstr "Orden guardado."
 
-#: templates/quests.html:73
+#: templates/quests.html:74
 msgid "The order could not be saved. Reload the page and try again."
 msgstr "No se pudo guardar el orden. Recarga la página y vuelve a intentarlo."
 
-#: templates/quests.html:80
+#: templates/quests.html:81
 msgid ""
 "No quests yet. Add the places players will walk to, each with a challenge to "
 "solve there."
@@ -985,7 +1011,7 @@ msgstr ""
 "Todavía no hay retos. Añade los lugares a los que caminarán los jugadores, "
 "cada uno con un desafío que resolver allí."
 
-#: templates/quests.html:90
+#: templates/quests.html:91
 msgid "Go back"
 msgstr "Volver"
 

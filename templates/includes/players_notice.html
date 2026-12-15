@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if players %}
+<p class="players-notice">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="8" r="3.25"/><path d="M3 19.5c.6-3.3 3-5.25 6-5.25s5.4 1.95 6 5.25"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 5.1"/></svg>
+  <span>{% blocktranslate count counter=players %}{{ counter }} person has started this adventure. Your changes apply to them at once.{% plural %}{{ counter }} people have started this adventure. Your changes apply to them at once.{% endblocktranslate %}</span>
+</p>
+{% endif %}

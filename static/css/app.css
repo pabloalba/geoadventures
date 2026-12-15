@@ -1835,9 +1835,14 @@ body.full-screen {
 }
 
 /* An adventure the player has completed: glow pin, dark check. The only light pin, so it
-   stands apart from the dark ones in colour as well as in mark. */
+   stands apart from the dark ones in colour as well as in mark. A thin dark ring marks
+   the edge of its fill: without it the pale fill runs into the white border and the pin
+   looks bigger than the others. */
 .adventure-pin--completed::before {
   background: var(--glow);
+  box-shadow:
+    inset 0 0 0 1.5px var(--forest),
+    0 2px 6px color-mix(in srgb, var(--night) 40%, transparent);
 }
 
 .adventure-pin--completed::after {
@@ -1851,6 +1856,13 @@ body.full-screen {
 .adventure-pin--own::before {
   border-color: var(--night);
   box-shadow:
+    0 0 0 2px #fff,
+    0 2px 6px color-mix(in srgb, var(--night) 40%, transparent);
+}
+
+.adventure-pin--own.adventure-pin--completed::before {
+  box-shadow:
+    inset 0 0 0 1.5px var(--forest),
     0 0 0 2px #fff,
     0 2px 6px color-mix(in srgb, var(--night) 40%, transparent);
 }

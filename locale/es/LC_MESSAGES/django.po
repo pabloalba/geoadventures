@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoAdventures\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 08:47+0000\n"
+"POT-Creation-Date: 2026-12-15 09:19+0000\n"
 "PO-Revision-Date: 2026-12-11 12:54+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -398,7 +398,8 @@ msgid "Public: anyone can see it. Private: only the people you invite."
 msgstr ""
 "Pública: cualquiera puede verla. Privada: solo las personas que invites."
 
-#: templates/adventure_edit.html:55 templates/includes/adventure_facts.html:5
+#: templates/adventure_edit.html:55 templates/adventures.html:95
+#: templates/includes/adventure_facts.html:5
 msgid "Estimated time"
 msgstr "Tiempo estimado"
 
@@ -406,12 +407,13 @@ msgstr "Tiempo estimado"
 msgid "Choose how long it takes."
 msgstr "Elige cuánto se tarda."
 
-#: templates/adventure_edit.html:69 templates/includes/adventure_facts.html:21
+#: templates/adventure_edit.html:69 templates/adventures.html:103
+#: templates/includes/adventure_facts.html:21
 #: templates/includes/adventure_facts.html:25
 msgid "Order of the quests"
 msgstr "Orden de los retos"
 
-#: templates/adventure_edit.html:78
+#: templates/adventure_edit.html:78 templates/adventures.html:105
 msgid "Any order"
 msgstr "Cualquier orden"
 
@@ -419,7 +421,7 @@ msgstr "Cualquier orden"
 msgid "Players visit the quests in the order they like."
 msgstr "Los jugadores visitan los retos en el orden que quieran."
 
-#: templates/adventure_edit.html:90
+#: templates/adventure_edit.html:90 templates/adventures.html:106
 msgid "Sequential"
 msgstr "Secuencial"
 
@@ -438,7 +440,8 @@ msgid "How close players must be to a quest to unlock it."
 msgstr ""
 "A qué distancia de un reto deben estar los jugadores para desbloquearlo."
 
-#: templates/adventure_edit.html:111 templates/includes/adventure_tags.html:3
+#: templates/adventure_edit.html:111 templates/adventures.html:110
+#: templates/includes/adventure_tags.html:3
 msgid "Tags"
 msgstr "Etiquetas"
 
@@ -518,7 +521,7 @@ msgctxt "quests on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:100 templates/adventures.html:76
+#: templates/adventure_play.html:100 templates/adventures.html:125
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -555,17 +558,17 @@ msgstr "¿Borrar tu progreso en esta aventura? Volverá a quedar como no jugada.
 msgid "Delete my progress"
 msgstr "Borrar mi progreso"
 
-#: templates/adventures.html:68
+#: templates/adventures.html:68 templates/adventures.html:90
 msgctxt "adventures on the map"
 msgid "You're playing"
 msgstr "Jugando"
 
-#: templates/adventures.html:69
+#: templates/adventures.html:69 templates/adventures.html:89
 msgctxt "adventures on the map"
 msgid "Completed"
 msgstr "Completadas"
 
-#: templates/adventures.html:70
+#: templates/adventures.html:70 templates/adventures.html:91
 msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
@@ -574,6 +577,22 @@ msgstr "Por jugar"
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"
+
+#: templates/adventures.html:76 templates/adventures.html:85
+msgid "Filter adventures"
+msgstr "Filtrar aventuras"
+
+#: templates/adventures.html:87
+msgid "Progress"
+msgstr "Progreso"
+
+#: templates/adventures.html:119
+msgid "Reset filters"
+msgstr "Quitar filtros"
+
+#: templates/adventures.html:120
+msgid "Apply"
+msgstr "Aplicar"
 
 #: templates/base.html:24 templates/base.html:29
 msgid "Menu"

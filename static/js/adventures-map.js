@@ -29,6 +29,8 @@ function adventurePopup(id) {
   return document.importNode(template.content, true).firstElementChild;
 }
 
+const markers = [];
+
 for (const adventure of adventures) {
   const marker = L.marker([adventure.lat, adventure.lng], {
     icon: adventureIcon(adventure),
@@ -36,17 +38,101 @@ for (const adventure of adventures) {
     // Where pins overlap, the ones in play stay on top, then the completed ones, then
     // the player's own.
     zIndexOffset: adventure.completed ? 1500 : adventure.played ? 2000 : adventure.mine ? 1000 : 0,
-  }).addTo(map);
+  });
   marker.bindPopup(() => adventurePopup(adventure.id), {
     closeButton: false,
     className: "adventure-popup-wrapper",
     // Its width is set by the stylesheet.
     maxWidth: 320,
-    // Panned clear of the zoom and map type buttons.
-    autoPanPaddingTopLeft: [16, 112],
+    // Panned clear of the zoom, map type and filter buttons.
+    autoPanPaddingTopLeft: [16, 136],
     autoPanPaddingBottomRight: [16, 16],
   });
+  markers.push({ adventure, marker });
 }
+
+// Filters, chosen in a sheet and kept for the browser session. Within a group, an
+// adventure matches any chosen option; it must match every group with options chosen.
+const FILTERS_KEY = "geoadventures:map-filters";
+const filtersDialog = document.getElementById("filters");
+const filtersForm = filtersDialog.querySelector("form");
+const filtersCount = document.getElementById("filters-count");
+let filters = {};
+
+function progressOf(adventure) {
+  return adventure.completed ? "completed" : adventure.played ? "playing" : "to-play";
+}
+
+function matches(adventure) {
+  const { progress = [], time = [], order = [], tags = [] } = filters;
+  return (
+    (!progress.length || progress.includes(progressOf(adventure))) &&
+    (!time.length || time.includes(adventure.time)) &&
+    (!order.length || order.includes(adventure.sequential ? "sequential" : "any")) &&
+    (!tags.length || tags.some((tag) => adventure.tags.includes(tag)))
+  );
+}
+
+// The chosen options of the form, by group: { progress: ["completed"], ... }.
+function readForm() {
+  const chosen = {};
+  for (const input of filtersForm.querySelectorAll("input:checked")) {
+    (chosen[input.name] ??= []).push(input.value);
+  }
+  return chosen;
+}
+
+function fillForm() {
+  for (const input of filtersForm.querySelectorAll("input")) {
+    input.checked = (filters[input.name] || []).includes(input.value);
+  }
+}
+
+function applyFilters() {
+  for (const { adventure, marker } of markers) {
+    if (matches(adventure)) marker.addTo(map);
+    else marker.remove();
+  }
+  const count = Object.values(filters).flat().length;
+  filtersCount.textContent = count;
+  filtersCount.hidden = !count;
+  try {
+    sessionStorage.setItem(FILTERS_KEY, JSON.stringify(filters));
+  } catch {
+    // Without storage the filters last until the page is left.
+  }
+}
+
+document.getElementById("filters-button").addEventListener("click", () => {
+  fillForm();
+  filtersDialog.returnValue = "";
+  filtersDialog.showModal();
+});
+
+document.getElementById("filters-reset").addEventListener("click", () => {
+  for (const input of filtersForm.querySelectorAll("input")) input.checked = false;
+});
+
+// A tap on the backdrop closes the sheet without applying.
+filtersDialog.addEventListener("click", (event) => {
+  if (event.target === filtersDialog) filtersDialog.close();
+});
+
+filtersDialog.addEventListener("close", () => {
+  if (filtersDialog.returnValue !== "apply") return;
+  filters = readForm();
+  applyFilters();
+});
+
+// The kept filters, through the form: options that no longer exist are dropped.
+try {
+  filters = JSON.parse(sessionStorage.getItem(FILTERS_KEY)) || {};
+} catch {
+  filters = {};
+}
+fillForm();
+filters = readForm();
+applyFilters();
 
 // An open popup hides the legend and the centre button, which would cover its bottom.
 map.on("popupopen popupclose", (event) => {

@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, QuestForm, option_formset
-from .models import TAG_ICONS, Adventure, Attempt, Playthrough, Quest
+from .models import TAG_ICONS, TAGS, Adventure, Attempt, Playthrough, Quest
 
 
 def playable(user):
@@ -55,9 +55,18 @@ def adventures_map(request):
             "mine": adventure.created_by_id == request.user.pk,
             "played": adventure.pk in played,
             "completed": adventure.pk in completed,
+            # For the filters.
+            "time": adventure.estimated_time,
+            "sequential": adventure.is_sequential,
+            "tags": adventure.tags,
         }
         for adventure in adventures
     ]
+    # The filters' tags, in alphabetical order in the user's language.
+    tags = sorted(
+        ({"slug": slug, "icon": icon, "label": label} for slug, icon, label in TAGS),
+        key=lambda tag: str(tag["label"]).casefold(),
+    )
     return render(
         request,
         "adventures.html",
@@ -66,6 +75,8 @@ def adventures_map(request):
             "markers": markers,
             "played": played,
             "completed": completed,
+            "estimated_times": Adventure.EstimatedTime.choices,
+            "tags": tags,
         },
     )
 

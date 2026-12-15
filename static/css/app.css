@@ -2012,6 +2012,91 @@ body.full-screen {
   color: color-mix(in srgb, #b3360b 70%, var(--ink));
 }
 
+/* Below the map type button. */
+.map-button--filters {
+  top: 4.5rem;
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+}
+
+/* How many filters are on, on the button's corner. */
+.map-button__count {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: calc(1.4rem - 4px);
+  text-align: center;
+  color: #fff;
+  background: var(--pin);
+}
+
+.map-button__count[hidden] {
+  display: none;
+}
+
+/* Filters: the confirm dialog's sheet, as tall as the chips need; they scroll under the
+   buttons, which stay in thumb reach. */
+.filters {
+  max-height: 88svh;
+  overflow: hidden;
+}
+
+.filters[open] {
+  display: flex;
+}
+
+.filters__form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.filters__body {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.filters__title {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.filters__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .filters.confirm {
+    max-width: var(--measure);
+    max-height: 85vh;
+  }
+
+  .filters__body,
+  .filters__actions {
+    padding-inline: 1.75rem;
+  }
+}
+
 .map--popup-open ~ .map-legend,
 .map--popup-open ~ .map-button--center {
   visibility: hidden;

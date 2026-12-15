@@ -48,8 +48,9 @@ for (const adventure of adventures) {
     className: "adventure-popup-wrapper",
     // Its width is set by the stylesheet.
     maxWidth: 320,
-    // Panned to fit whole on the map; it may cover the map's buttons.
-    autoPanPadding: [16, 16],
+    // Panned to fit whole on the map; it may cover the map's buttons. Sideways, the
+    // stylesheet leaves 1.5rem (24px) each side on phones: the same padding centres it.
+    autoPanPadding: [24, 16],
   });
   markers.push({ adventure, marker });
 }

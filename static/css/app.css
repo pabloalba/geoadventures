@@ -1894,6 +1894,7 @@ body.full-screen {
 }
 
 .map .adventure-popup-wrapper .leaflet-popup-content {
+  /* The 3rem match the popup's sideways autoPanPadding (adventures-map.js). */
   width: min(20rem, 100vw - 3rem) !important;
   margin: 0;
   font: var(--step-0) / 1.35 var(--font);

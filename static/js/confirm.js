@@ -1,5 +1,6 @@
-// Forms with data-confirm ask in the confirm dialog before they are submitted. The
-// confirm button repeats the label of the form's submit button.
+// Forms with data-confirm ask in the confirm dialog before they are submitted, and links
+// with data-confirm before they are followed. The confirm button repeats the label of the
+// form's submit button, or of the link.
 const dialog = document.getElementById("confirm-dialog");
 let pending = null;
 
@@ -15,12 +16,26 @@ document.addEventListener("submit", (event) => {
   dialog.showModal();
 });
 
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-confirm]");
+  if (!link || !link.href) return;
+  event.preventDefault();
+  pending = link;
+  dialog.querySelector(".confirm__message").textContent = link.dataset.confirm;
+  dialog.querySelector(".confirm__ok").textContent = link.textContent.trim();
+  dialog.returnValue = "";
+  dialog.showModal();
+});
+
 // A tap on the backdrop cancels.
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
 dialog.addEventListener("close", () => {
-  if (dialog.returnValue === "ok") pending.submit();
+  if (dialog.returnValue === "ok") {
+    if (pending instanceof HTMLFormElement) pending.submit();
+    else location.href = pending.href;
+  }
   pending = null;
 });

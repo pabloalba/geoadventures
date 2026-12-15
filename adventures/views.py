@@ -91,25 +91,27 @@ def adventures_map(request):
 def play_states(user, adventure):
     """The adventure's quests, each with its number and its state for the user: done
     (its challenge answered right), blocked (in sequential adventures, every quest after
-    the first one not done) or available. Also the number of the quest to complete
-    before the blocked ones (None if none is blocked)."""
-    done = set(
-        Attempt.objects.filter(
-            playthrough__user=user, playthrough__adventure=adventure, is_correct=True
-        ).values_list("quest_id", flat=True)
+    the first one not completed in order) or available. A quest answered right while
+    blocked is done but doesn't unblock the next ones. Also the number of the quest to
+    complete before the blocked ones (None if none is blocked)."""
+    correct = Attempt.objects.filter(
+        playthrough__user=user, playthrough__adventure=adventure, is_correct=True
+    )
+    done = set(correct.values_list("quest_id", flat=True))
+    done_in_order = set(
+        correct.filter(out_of_order=False).values_list("quest_id", flat=True)
     )
     quests = list(adventure.quests.all())
     next_number = None
     for number, quest in enumerate(quests, 1):
         quest.number = number
-        if quest.pk in done:
+        if adventure.is_sequential and next_number is None and quest.pk not in done_in_order:
+            next_number = number
+            quest.state = "done" if quest.pk in done else "available"
+        elif quest.pk in done:
             quest.state = "done"
-        elif next_number:
-            quest.state = "blocked"
         else:
-            quest.state = "available"
-            if adventure.is_sequential:
-                next_number = number
+            quest.state = "blocked" if next_number else "available"
     return quests, next_number
 
 
@@ -172,15 +174,14 @@ def quest_page(request, pk, quest_pk):
 def quest_challenge(request, pk, quest_pk):
     """A quest's challenge: the question (or task) and its answer. POST checks the answer,
     stores it as an attempt and comes back with ?attempt=<id>, which shows whether it was
-    right. Blocked quests can't be played. How close the player is is checked only on the
+    right. Blocked quests can be played too (the quest page asks first), but their
+    attempts don't unblock the next quest. How close the player is is checked only on the
     quest page (cheating is not a concern)."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
     quests, next_number = play_states(request.user, adventure)
     quest = next((q for q in quests if q.pk == quest_pk), None)
     if quest is None:
         raise Http404
-    if quest.state == "blocked":
-        return redirect("quest", adventure.pk, quest.pk)
     options = list(quest.options.all())
 
     if request.method == "POST":
@@ -191,7 +192,9 @@ def quest_challenge(request, pk, quest_pk):
             user=request.user, adventure=adventure
         )
         attempt = Attempt.objects.create(
-            playthrough=playthrough, quest=quest, given=given, is_correct=is_correct
+            playthrough=playthrough, quest=quest, given=given,
+            is_correct=is_correct,
+            out_of_order=quest.state == "blocked",
         )
         if is_correct and not playthrough.finished_at:
             done = set(

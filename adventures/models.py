@@ -355,6 +355,8 @@ class Attempt(models.Model):
     )
     given = models.TextField(_("answer given"), blank=True)
     is_correct = models.BooleanField(_("correct"), default=False)
+    # Made on a quest that was blocked: it doesn't unblock the next quest.
+    out_of_order = models.BooleanField(_("out of order"), default=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:

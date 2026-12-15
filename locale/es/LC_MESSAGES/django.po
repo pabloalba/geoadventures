@@ -508,6 +508,14 @@ msgstr "Completado"
 
 #: templates/adventure_play.html:60 templates/quest.html:57
 #, python-format
+msgid "The creator of this adventure prefers it to be played sequentially. Do you want to play this challenge anyway?"
+msgstr "El creador de esta aventura prefiere que se juegue de forma secuencial. ¿Quieres jugar este reto de todas formas?"
+
+#: adventures/models.py
+msgid "out of order"
+msgstr "fuera de orden"
+
+#: adventures/models.py
 msgid "Complete quest %(number)s first"
 msgstr "Completa antes el reto %(number)s"
 

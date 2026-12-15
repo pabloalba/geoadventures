@@ -10,6 +10,23 @@ addMapTypes(map);
 const mapElement = document.getElementById("map");
 const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
 
+// A guest's progress is in their browser, not in the page: which adventures are started
+// or completed comes from it, and the legend shows the matching entries.
+const guest = mapElement.dataset.guest !== undefined;
+if (guest) {
+  for (const adventure of adventures) {
+    const entry = guestProgress.get(adventure.id);
+    adventure.played = entry !== null;
+    adventure.completed = Boolean(entry?.finishedAt);
+  }
+  const playing = adventures.filter((a) => a.played && !a.completed).length;
+  document.querySelector("[data-legend=playing]")?.toggleAttribute("hidden", !playing);
+  document.querySelector("[data-legend=completed]")?.toggleAttribute(
+    "hidden",
+    !adventures.some((a) => a.completed),
+  );
+}
+
 function adventureIcon(adventure) {
   const state = adventure.completed ? "completed" : adventure.played ? "played" : "";
   const classes = `adventure-pin${state ? ` adventure-pin--${state}` : ""}${adventure.mine ? " adventure-pin--own" : ""}`;
@@ -24,9 +41,43 @@ function adventureIcon(adventure) {
   });
 }
 
-function adventurePopup(id) {
-  const template = document.getElementById(`adventure-popup-${id}`);
-  return document.importNode(template.content, true).firstElementChild;
+function adventurePopup(adventure) {
+  const template = document.getElementById(`adventure-popup-${adventure.id}`);
+  const popup = document.importNode(template.content, true).firstElementChild;
+  if (guest) fillGuestPopup(popup, adventure);
+  return popup;
+}
+
+// The popup is rendered as for a player who hasn't started: a guest's progress, the
+// "Continue" label and the link to delete the progress are filled in and shown here.
+function fillGuestPopup(popup, adventure) {
+  const play = popup.querySelector("[data-play]");
+  play.addEventListener("submit", () => guestProgress.start(adventure.id));
+  const entry = guestProgress.get(adventure.id);
+  if (!entry) return;
+  const { done } = playStates({
+    guest: true,
+    adventure: adventure.id,
+    quests: adventure.quests,
+    sequential: adventure.sequential,
+  });
+  const progress = popup.querySelector(".adventure-progress");
+  progress.querySelectorAll("li").forEach((segment, index) => {
+    segment.classList.toggle("adventure-progress__done", index < done);
+  });
+  const count = progress.querySelector(".adventure-progress__count");
+  count.textContent = count.textContent.replace("{done}", done);
+  progress.querySelector("[data-note]").hidden = !(entry.finishedAt && done < adventure.quests.length);
+  progress.hidden = false;
+  for (const label of play.querySelectorAll("[data-label]")) {
+    label.hidden = label.dataset.label !== "continue";
+  }
+  const remove = popup.querySelector("[data-delete]");
+  remove.hidden = false;
+  remove.addEventListener("confirmed", () => {
+    guestProgress.remove(adventure.id);
+    location.reload();
+  });
 }
 
 const markers = [];
@@ -43,7 +94,7 @@ for (const adventure of adventures) {
     // the player's own.
     zIndexOffset: adventure.completed ? 1500 : adventure.played ? 2000 : adventure.mine ? 1000 : 0,
   });
-  marker.bindPopup(() => adventurePopup(adventure.id), {
+  marker.bindPopup(() => adventurePopup(adventure), {
     closeButton: false,
     className: "adventure-popup-wrapper",
     // Its width is set by the stylesheet.

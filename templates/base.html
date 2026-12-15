@@ -1,4 +1,4 @@
-{% load static i18n %}<!DOCTYPE html>
+{% load static i18n socialaccount %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
@@ -10,23 +10,26 @@
   <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/overpass-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/guest-progress.js' %}" defer></script>
   {% block head %}{% endblock %}
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  {% if user.is_authenticated %}<script src="{% static 'js/guest-migrate.js' %}" defer></script>{% endif %}
 </head>
-<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      {% if user.is_authenticated %}data-migrate-url="{% url 'guest-migrate' %}" data-csrf="{{ csrf_token }}"{% endif %}>
   {% block app_bar %}
   <header class="app-bar">
     <a class="app-bar__brand" href="{% url 'home' %}" aria-label="GeoAdventures">
       <img src="{% static 'icons/logo-128.png' %}" alt="" width="36" height="36">
     </a>
     <span class="app-bar__title" aria-hidden="true">GeoAdventures</span>
-    {% if user.is_authenticated %}
     <button class="app-bar__menu-button" type="button" popovertarget="app-menu" aria-label="{% translate 'Menu' %}">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16"/>
       </svg>
     </button>
     <nav class="app-menu" id="app-menu" popover aria-label="{% translate 'Menu' %}">
+      {% if user.is_authenticated %}
       <p class="app-menu__user">{{ user }}</p>
       <hr class="app-menu__separator">
       <a class="app-menu__item" href="{% url 'my-adventures' %}">{% translate "My adventures" %}</a>
@@ -36,8 +39,15 @@
         {% csrf_token %}
         <button class="app-menu__item" type="submit">{% translate "Log out" %}</button>
       </form>
+      {% else %}
+      {# A guest's only way in. #}
+      <form method="post" action="{% provider_login_url 'google' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="app-menu__item" type="submit">{% translate "Log in with Google" %}</button>
+      </form>
+      {% endif %}
     </nav>
-    {% endif %}
   </header>
   {% endblock %}
   <main class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>

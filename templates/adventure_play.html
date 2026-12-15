@@ -32,6 +32,7 @@
 </div>
 {% endif %}
 {{ points|json_script:"play-points" }}
+{{ play_context|json_script:"play-context" }}
 {% for quest in quests %}
 <template id="point-card-{{ quest.pk }}">
   <article class="point-card">
@@ -49,22 +50,19 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
           <span data-distance></span>
         </p>
-        {% if quest.state == "done" %}
-        <p class="point-card__line point-card__line--done">
+        {# The line for the quest's state shows (play-map.js). #}
+        <p class="point-card__line point-card__line--done" data-state="done" hidden>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
           {% translate "Completed" %}
         </p>
-        {% elif quest.state == "blocked" %}
-        <p class="point-card__line point-card__line--blocked">
+        <p class="point-card__line point-card__line--blocked" data-state="blocked" hidden>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-          {% blocktranslate with number=next_number %}Complete quest {{ number }} first{% endblocktranslate %}
+          <span data-next-number>{% blocktranslate with number="{n}" %}Complete quest {{ number }} first{% endblocktranslate %}</span>
         </p>
-        {% else %}
         <p class="point-card__line point-card__line--near" data-near hidden>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2.5 2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8Z"/></svg>
           {% translate "You're close enough to solve it" %}
         </p>
-        {% endif %}
       </div>
     </div>
     <div class="point-card__actions">
@@ -92,8 +90,8 @@
     <span class="legend-star" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2 31.64 13.48 44.92 17.2 36.36 28.02 36.93 41.8 24 37 11.07 41.8 11.64 28.02 3.08 17.2 16.36 13.48Z"/></svg></span>
     {% translate "Close enough to solve" context "quests on the map" %}
   </li>
-  {% if "done" in states %}<li><span class="point point--done" aria-hidden="true"></span>{% translate "Completed" context "quests on the map" %}</li>{% endif %}
-  {% if "blocked" in states %}<li><span class="point point--blocked" aria-hidden="true"></span>{% translate "Locked" context "quests on the map" %}</li>{% endif %}
+  <li data-legend="done" hidden><span class="point point--done" aria-hidden="true"></span>{% translate "Completed" context "quests on the map" %}</li>
+  <li data-legend="blocked" hidden><span class="point point--blocked" aria-hidden="true"></span>{% translate "Locked" context "quests on the map" %}</li>
 </ul>
 {% endif %}
 {% include "includes/map_layers.html" %}

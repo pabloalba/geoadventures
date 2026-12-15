@@ -15,8 +15,9 @@
 </a>
 {# A wrong answer stays in the form, to fix it. #}
 {% with given=attempt.given|default:"" %}
-<form class="quest-page__body challenge" method="post">
+<form class="quest-page__body challenge" method="post"{% if play_context.guest %} data-guest{% endif %}>
   {% csrf_token %}
+  <input type="hidden" name="out_of_order" value="">
   <p class="quest-page__number">
     {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }}{% endblocktranslate %}
   </p>
@@ -91,5 +92,34 @@
     {% endif %}
   </form>
 </dialog>
+{% elif play_context.guest %}
+{# A guest's answers are kept in their browser: the script (challenge.js) shows the part that fits the result. #}
+<dialog class="confirm result" id="result" tabindex="-1" aria-labelledby="result-title" data-guest>
+  <form class="confirm__body" method="dialog">
+    <span class="result__badge" data-result="right finished" hidden aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <span class="result__badge" data-result="wrong unsent" hidden aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </span>
+    <h2 class="result__title" id="result-title" data-result="finished" hidden>{% translate "You completed the adventure!" %}</h2>
+    <p class="result__text" data-result="finished" hidden>
+      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is done.{% endblocktranslate %}
+    </p>
+    <h2 class="result__title" data-result="right" hidden>
+      {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}
+    </h2>
+    <p class="result__text" data-result="right" hidden>
+      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is done.{% endblocktranslate %}
+    </p>
+    <a class="button button--wide" data-result="right finished" hidden href="{% url 'adventure-play' adventure.pk %}">{% translate "Back to the map" %}</a>
+    <h2 class="result__title" data-result="wrong" hidden>{% translate "Not quite" %}</h2>
+    <p class="result__text" data-result="wrong" hidden>{% translate "That's not the answer. Give it another go." %}</p>
+    <h2 class="result__title" data-result="unsent" hidden>{% translate "Answer not sent" %}</h2>
+    <p class="result__text" data-result="unsent" hidden>{% translate "Check your connection and try again." %}</p>
+    <button class="button button--wide" type="submit" data-result="wrong unsent" hidden>{% translate "Try again" %}</button>
+  </form>
+</dialog>
 {% endif %}
+{{ play_context|json_script:"play-context" }}
 {% endblock %}

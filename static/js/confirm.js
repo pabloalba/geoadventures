@@ -1,6 +1,7 @@
 // Forms with data-confirm ask in the confirm dialog before they are submitted, and links
 // with data-confirm before they are followed. The confirm button repeats the label of the
-// form's submit button, or of the link.
+// form's submit button, or of the link. A form with data-local is not sent: it gets a
+// "confirmed" event.
 const dialog = document.getElementById("confirm-dialog");
 let pending = null;
 
@@ -34,8 +35,13 @@ dialog.addEventListener("click", (event) => {
 
 dialog.addEventListener("close", () => {
   if (dialog.returnValue === "ok") {
-    if (pending instanceof HTMLFormElement) pending.submit();
-    else location.href = pending.href;
+    if (pending instanceof HTMLFormElement) {
+      // A form with data-local is handled by a script, which is told instead.
+      if ("local" in pending.dataset) pending.dispatchEvent(new Event("confirmed"));
+      else pending.submit();
+    } else {
+      location.href = pending.href;
+    }
   }
   pending = null;
 });

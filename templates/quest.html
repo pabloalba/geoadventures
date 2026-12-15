@@ -24,13 +24,12 @@
   <img class="quest-page__image" src="{{ quest.image.url }}" alt="">
   {% endif %}
   <p class="quest-page__number{% if quest.image %} quest-page__number--on-photo{% endif %}">
+    {# The symbol, the lines and the button follow the quest's state and distance (quest-page.js). #}
     <span class="quest-page__symbol" aria-hidden="true">
-      {% if quest.state == "available" %}
-      <span class="point point--near" data-when="near"{% if not near %} hidden{% endif %}><svg viewBox="0 0 48 48"><path d="M24 2 31.64 13.48 44.92 17.2 36.36 28.02 36.93 41.8 24 37 11.07 41.8 11.64 28.02 3.08 17.2 16.36 13.48Z"/><text x="24" y="25.5">{{ quest.number }}</text></svg></span>
-      <span class="point" data-when="far"{% if near %} hidden{% endif %}><span class="point__number">{{ quest.number }}</span></span>
-      {% else %}
-      <span class="point point--{{ quest.state }}"><span class="point__number">{{ quest.number }}</span></span>
-      {% endif %}
+      <span class="point point--near" data-state="available" data-when="near" hidden><svg viewBox="0 0 48 48"><path d="M24 2 31.64 13.48 44.92 17.2 36.36 28.02 36.93 41.8 24 37 11.07 41.8 11.64 28.02 3.08 17.2 16.36 13.48Z"/><text x="24" y="25.5">{{ quest.number }}</text></svg></span>
+      <span class="point" data-state="available" data-when="far" hidden><span class="point__number">{{ quest.number }}</span></span>
+      <span class="point point--done" data-state="done" hidden><span class="point__number">{{ quest.number }}</span></span>
+      <span class="point point--blocked" data-state="blocked" hidden><span class="point__number">{{ quest.number }}</span></span>
     </span>
     {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }}{% endblocktranslate %}
   </p>
@@ -45,18 +44,14 @@
       <span data-distance>{% translate "Finding your location…" %}</span>
     </p>
     <div aria-live="polite">
-      {% if quest.state == "done" %}
-      <p class="point-card__line point-card__line--done">
+      <p class="point-card__line point-card__line--done" data-state="done" hidden>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
         {% translate "Completed" %}
       </p>
-      {% endif %}
-      {% if quest.state == "blocked" %}
-      <p class="point-card__line point-card__line--blocked">
+      <p class="point-card__line point-card__line--blocked" data-state="blocked" hidden>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-        {% blocktranslate with number=next_number %}Complete quest {{ number }} first{% endblocktranslate %}
+        <span data-next-number>{% blocktranslate with number="{n}" %}Complete quest {{ number }} first{% endblocktranslate %}</span>
       </p>
-      {% endif %}
       <p class="point-card__line point-card__line--near" data-when="near"{% if not near %} hidden{% endif %}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2.5 2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8Z"/></svg>
         {% translate "You're close enough to solve it" %}
@@ -69,10 +64,10 @@
       {% endif %}
     </div>
     <div class="point-card__actions">
-      {# Without href (and aria-disabled) while the player is too far. On a blocked quest it asks first. #}
-      <a class="button button--challenge{% if quest.state == "blocked" %} button--out-of-order{% endif %}"
+      {# Without href (and aria-disabled) while the player is too far. On a blocked quest it asks first (quest-page.js sets data-confirm from data-blocked-confirm). #}
+      <a class="button button--challenge"
          data-challenge data-href="{% url 'quest-challenge' adventure.pk quest.pk %}"
-         {% if quest.state == "blocked" %}data-confirm="{% translate 'The creator of this adventure prefers it to be played sequentially. Do you want to solve this challenge anyway?' %}"{% endif %}
+         data-blocked-confirm="{% translate 'The creator of this adventure prefers it to be played sequentially. Do you want to solve this challenge anyway?' %}"
          {% if near %}href="{% url 'quest-challenge' adventure.pk quest.pk %}"{% else %}aria-disabled="true"{% endif %}>
         {% translate "Solve this challenge" %}
       </a>
@@ -88,4 +83,5 @@
   </div>
 </article>
 {% endwith %}
+{{ play_context|json_script:"play-context" }}
 {% endblock %}

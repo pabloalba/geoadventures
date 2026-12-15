@@ -1,9 +1,12 @@
+import json
 import unicodedata
+from functools import wraps
 
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
 from django.db.models import Count, Q
-from django.http import Http404, HttpResponse, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -15,40 +18,100 @@ from .models import TAG_ICONS, TAGS, Adventure, Attempt, Invitation, Playthrough
 
 def playable(user):
     """The adventures the user can play: the public ones, their own and the private ones
-    they are invited to (by their email)."""
-    allowed = Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=user)
-    if user.email:
-        # A subquery, not a join: joining the invitations would repeat adventures.
-        invited = Invitation.objects.filter(email=user.email.lower()).values("adventure")
-        allowed |= Q(visibility=Adventure.Visibility.PRIVATE, pk__in=invited)
+    they are invited to (by their email). A guest (not logged in) can play the public
+    ones only."""
+    allowed = Q(visibility=Adventure.Visibility.PUBLIC)
+    if user.is_authenticated:
+        allowed |= Q(created_by=user)
+        if user.email:
+            # A subquery, not a join: joining the invitations would repeat adventures.
+            invited = Invitation.objects.filter(email=user.email.lower()).values("adventure")
+            allowed |= Q(visibility=Adventure.Visibility.PRIVATE, pk__in=invited)
     return Adventure.objects.filter(allowed)
 
 
-@login_required
+def login_if_private(view):
+    """For a guest, a play view of an adventure that isn't public asks to log in (with the
+    page to come back to) instead of not finding it: once logged in it may be playable."""
+
+    @wraps(view)
+    def wrapped(request, pk, *args, **kwargs):
+        if (
+            not request.user.is_authenticated
+            and Adventure.objects.filter(pk=pk)
+            .exclude(visibility=Adventure.Visibility.PUBLIC)
+            .exists()
+        ):
+            return redirect_to_login(request.get_full_path())
+        return view(request, pk, *args, **kwargs)
+
+    return wrapped
+
+
+def numbered_quests(adventure):
+    """The adventure's quests, in order, each with its number."""
+    quests = list(adventure.quests.all())
+    for number, quest in enumerate(quests, 1):
+        quest.number = number
+    return quests
+
+
+def play_context(request, adventure, quests, quest=None):
+    """What the play scripts need to work out the state of each quest (static/js/
+    guest-progress.js, playStates): done (its challenge answered right), blocked (in
+    sequential adventures, every quest after the first one not completed in order) or
+    available. The browser works it out, from the right answers sent here, or for a guest
+    from the progress it keeps itself."""
+    guest = not request.user.is_authenticated
+    right = []
+    if not guest:
+        right = list(
+            Attempt.objects.filter(
+                playthrough__user=request.user,
+                playthrough__adventure=adventure,
+                is_correct=True,
+            ).values("quest_id", "out_of_order")
+        )
+    return {
+        "guest": guest,
+        "adventure": adventure.pk,
+        "sequential": adventure.is_sequential,
+        "quests": [q.pk for q in quests],
+        "quest": quest.pk if quest else None,
+        "right": [
+            {"quest": a["quest_id"], "outOfOrder": a["out_of_order"]} for a in right
+        ],
+    }
+
+
 def adventures_map(request):
     """The map of adventures: the ones the user can play (see playable), each at its
-    first quest. Adventures without quests have no place on the map yet."""
+    first quest. Adventures without quests have no place on the map yet. A guest's
+    progress is in their browser: the page's script fills it in."""
+    guest = not request.user.is_authenticated
     adventures = playable(request.user).prefetch_related("quests")
     adventures = [adventure for adventure in adventures if adventure.quests.all()]
-    # The ones on the map the user has started.
-    played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
-        adventure.pk for adventure in adventures
-    }
-    # The started ones the user has finished.
-    completed = played & set(
-        request.user.playthroughs.filter(finished_at__isnull=False).values_list(
-            "adventure_id", flat=True
+    played, completed, done = set(), set(), {}
+    if not guest:
+        # The ones on the map the user has started.
+        played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
+            adventure.pk for adventure in adventures
+        }
+        # The started ones the user has finished.
+        completed = played & set(
+            request.user.playthroughs.filter(finished_at__isnull=False).values_list(
+                "adventure_id", flat=True
+            )
         )
-    )
-    # The quests completed in each of them: one segment per quest, filled when done.
-    done = dict(
-        Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
-        .values("playthrough__adventure_id")
-        .annotate(count=Count("quest", distinct=True))
-        .values_list("playthrough__adventure_id", "count")
-    )
+        # The quests completed in each of them: one segment per quest, filled when done.
+        done = dict(
+            Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
+            .values("playthrough__adventure_id")
+            .annotate(count=Count("quest", distinct=True))
+            .values_list("playthrough__adventure_id", "count")
+        )
     for adventure in adventures:
-        if adventure.pk in played:
+        if guest or adventure.pk in played:
             adventure.done = done.get(adventure.pk, 0)
             adventure.progress = [
                 number < adventure.done for number in range(len(adventure.quests.all()))
@@ -59,13 +122,19 @@ def adventures_map(request):
             "name": adventure.name,
             "lat": adventure.quests.all()[0].lat,
             "lng": adventure.quests.all()[0].lng,
-            "mine": adventure.created_by_id == request.user.pk,
+            "mine": not guest and adventure.created_by_id == request.user.pk,
             "played": adventure.pk in played,
             "completed": adventure.pk in completed,
             # For the filters.
             "time": adventure.estimated_time,
             "sequential": adventure.is_sequential,
             "tags": adventure.tags,
+            # For a guest's progress.
+            **(
+                {"quests": [quest.pk for quest in adventure.quests.all()]}
+                if guest
+                else {}
+            ),
         }
         for adventure in adventures
     ]
@@ -80,6 +149,7 @@ def adventures_map(request):
         {
             "adventures": adventures,
             "markers": markers,
+            "guest": guest,
             "played": played,
             "completed": completed,
             "estimated_times": Adventure.EstimatedTime.choices,
@@ -88,54 +158,26 @@ def adventures_map(request):
     )
 
 
-def play_states(user, adventure):
-    """The adventure's quests, each with its number and its state for the user: done
-    (its challenge answered right), blocked (in sequential adventures, every quest after
-    the first one not completed in order) or available. A quest answered right while
-    blocked is done but doesn't unblock the next ones. Also the number of the quest to
-    complete before the blocked ones (None if none is blocked)."""
-    correct = Attempt.objects.filter(
-        playthrough__user=user, playthrough__adventure=adventure, is_correct=True
-    )
-    done = set(correct.values_list("quest_id", flat=True))
-    done_in_order = set(
-        correct.filter(out_of_order=False).values_list("quest_id", flat=True)
-    )
-    quests = list(adventure.quests.all())
-    next_number = None
-    for number, quest in enumerate(quests, 1):
-        quest.number = number
-        if adventure.is_sequential and next_number is None and quest.pk not in done_in_order:
-            next_number = number
-            quest.state = "done" if quest.pk in done else "available"
-        elif quest.pk in done:
-            quest.state = "done"
-        else:
-            quest.state = "blocked" if next_number else "available"
-    return quests, next_number
-
-
-@login_required
+@login_if_private
 def adventure_play(request, pk):
     """Play an adventure the user can play (see playable). POST starts it (or
     continues it, if already started). GET shows the map of its quests, by state."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
+    guest = not request.user.is_authenticated
     if request.method == "POST":
-        Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
+        # A guest's start is kept in their browser.
+        if not guest:
+            Playthrough.objects.get_or_create(user=request.user, adventure=adventure)
         return redirect("adventure-play", adventure.pk)
-    quests, next_number = play_states(request.user, adventure)
+    quests = numbered_quests(adventure)
     return render(
         request,
         "adventure_play.html",
         {
             "adventure": adventure,
             "quests": quests,
-            "next_number": next_number,
-            "states": {quest.state for quest in quests},
-            "points": [
-                {**marker(quest, quest.number), "state": quest.state}
-                for quest in quests
-            ],
+            "play_context": play_context(request, adventure, quests),
+            "points": [marker(quest, quest.number) for quest in quests],
         },
     )
 
@@ -149,12 +191,12 @@ def adventure_progress_delete(request, pk):
     return redirect("adventures")
 
 
-@login_required
+@login_if_private
 def quest_page(request, pk, quest_pk):
     """A quest's page, from play mode: its name, image and description, and the button
     to play its challenge. The page enables the button when the player is close enough."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
-    quests, next_number = play_states(request.user, adventure)
+    quests = numbered_quests(adventure)
     quest = next((q for q in quests if q.pk == quest_pk), None)
     if quest is None:
         raise Http404
@@ -165,20 +207,22 @@ def quest_page(request, pk, quest_pk):
             "adventure": adventure,
             "quest": quest,
             "count": len(quests),
-            "next_number": next_number,
+            "play_context": play_context(request, adventure, quests, quest),
         },
     )
 
 
-@login_required
+@login_if_private
 def quest_challenge(request, pk, quest_pk):
     """A quest's challenge: the question (or task) and its answer. POST checks the answer,
     stores it as an attempt and comes back with ?attempt=<id>, which shows whether it was
     right. Blocked quests can be played too (the quest page asks first), but their
     attempts don't unblock the next quest. How close the player is is checked only on the
-    quest page (cheating is not a concern)."""
+    quest page (cheating is not a concern). A guest's answers are kept in their browser:
+    the POST only checks the answer and returns it as JSON."""
+    guest = not request.user.is_authenticated
     adventure = get_object_or_404(playable(request.user), pk=pk)
-    quests, next_number = play_states(request.user, adventure)
+    quests = numbered_quests(adventure)
     quest = next((q for q in quests if q.pk == quest_pk), None)
     if quest is None:
         raise Http404
@@ -187,28 +231,28 @@ def quest_challenge(request, pk, quest_pk):
     if request.method == "POST":
         given, is_correct = check_answer(quest, options, request.POST.get("answer", ""))
         if given is None:
+            if guest:
+                return JsonResponse({"given": None})
             return redirect("quest-challenge", adventure.pk, quest.pk)
+        if guest:
+            return JsonResponse({"given": given, "isCorrect": is_correct})
         playthrough, _created = Playthrough.objects.get_or_create(
             user=request.user, adventure=adventure
         )
         attempt = Attempt.objects.create(
             playthrough=playthrough, quest=quest, given=given,
             is_correct=is_correct,
-            out_of_order=quest.state == "blocked",
+            # Sent by the page, which knows if the quest is blocked.
+            out_of_order=request.POST.get("out_of_order") == "1",
         )
-        if is_correct and not playthrough.finished_at:
-            done = set(
-                playthrough.attempts.filter(is_correct=True).values_list("quest_id", flat=True)
-            )
-            if done >= {q.pk for q in quests}:
-                playthrough.finished_at = attempt.created_at
-                playthrough.save(update_fields=["finished_at"])
+        if is_correct:
+            finish_if_done(playthrough, quests, attempt.created_at)
         url = reverse("quest-challenge", args=[adventure.pk, quest.pk])
         return redirect(f"{url}?attempt={attempt.pk}")
 
     # The attempt just made, to show its result and keep a wrong answer in the form.
     attempt = None
-    if request.GET.get("attempt", "").isdigit():
+    if not guest and request.GET.get("attempt", "").isdigit():
         attempt = (
             Attempt.objects.filter(
                 pk=request.GET["attempt"], quest=quest, playthrough__user=request.user
@@ -226,11 +270,65 @@ def quest_challenge(request, pk, quest_pk):
             "options": options,
             "has_option_images": any(option.image for option in options),
             "attempt": attempt,
+            "play_context": play_context(request, adventure, quests, quest),
             # The answer that completed the last quest finished the adventure.
             "finished": attempt is not None
             and attempt.playthrough.finished_at == attempt.created_at,
         },
     )
+
+
+def finish_if_done(playthrough, quests, finished_at):
+    """Marks the playthrough as finished, at finished_at, if every one of the quests has
+    a right answer."""
+    if playthrough.finished_at:
+        return
+    done = set(playthrough.attempts.filter(is_correct=True).values_list("quest_id", flat=True))
+    if done >= {quest.pk for quest in quests}:
+        playthrough.finished_at = finished_at
+        playthrough.save(update_fields=["finished_at"])
+
+
+@login_required
+@require_POST
+def guest_migrate(request):
+    """Merges the progress the user made as a guest, sent by the browser, into their own
+    (static/js/guest-progress.js has its shape). The attempts are taken as they come.
+    Per quest, right answers win: a quest the user already did keeps its attempts and the
+    guest's are dropped; otherwise the guest's are added. Nothing is deleted. Answers to
+    adventures the user can't play are ignored. Returns how many adventures were merged."""
+    try:
+        progress = json.loads(request.body)
+        adventures = list(
+            playable(request.user)
+            .filter(pk__in=[int(pk) for pk in progress])
+            .prefetch_related("quests")
+        )
+        with transaction.atomic():
+            for adventure in adventures:
+                quests = list(adventure.quests.all())
+                playthrough, _created = Playthrough.objects.get_or_create(
+                    user=request.user, adventure=adventure
+                )
+                done = set(
+                    playthrough.attempts.filter(is_correct=True).values_list(
+                        "quest_id", flat=True
+                    )
+                )
+                quest_ids = {quest.pk for quest in quests}
+                for attempt in progress[str(adventure.pk)]["attempts"]:
+                    if attempt["quest"] in quest_ids - done:
+                        Attempt.objects.create(
+                            playthrough=playthrough,
+                            quest_id=attempt["quest"],
+                            given=attempt["given"],
+                            is_correct=attempt["isCorrect"],
+                            out_of_order=attempt["outOfOrder"],
+                        )
+                finish_if_done(playthrough, quests, timezone.now())
+    except (KeyError, TypeError, ValueError):
+        return HttpResponseBadRequest()
+    return JsonResponse({"migrated": len(adventures)})
 
 
 def normalize_answer(text):

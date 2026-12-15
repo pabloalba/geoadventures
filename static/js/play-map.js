@@ -9,6 +9,16 @@ const unlockDistance = Number(mapElement.dataset.unlockDistance);
 const slot = document.getElementById("point-card");
 const centerButton = document.getElementById("center-on-me");
 
+// The quests' states are worked out here (see playStates), and so is which legend
+// entries apply (there is no legend without quests).
+const context = JSON.parse(document.getElementById("play-context").textContent);
+const { states, nextNumber } = playStates(context);
+for (const point of points) point.state = states[point.id];
+for (const state of ["done", "blocked"]) {
+  const entry = document.querySelector(`[data-legend=${state}]`);
+  if (entry) entry.hidden = !points.some((point) => point.state === state);
+}
+
 const map = L.map(mapElement);
 addMapTypes(map);
 
@@ -84,8 +94,12 @@ function updateCard() {
   slot.querySelector("[data-distance]").textContent = player
     ? formatDistance(player.distanceTo(selected.latlng))
     : mapElement.dataset.unavailable;
-  const near = slot.querySelector("[data-near]");
-  if (near) near.hidden = !selected.near;
+  for (const line of slot.querySelectorAll("[data-state]")) {
+    line.hidden = line.dataset.state !== selected.state;
+  }
+  const next = slot.querySelector("[data-next-number]");
+  if (nextNumber) next.textContent = next.textContent.replace("{n}", nextNumber);
+  slot.querySelector("[data-near]").hidden = !selected.near;
   slot.querySelector("[data-symbol]").innerHTML = pointSymbol(selected);
 }
 

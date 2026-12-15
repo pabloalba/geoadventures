@@ -14,7 +14,7 @@
 {% block main_class %}map-page{% endblock %}
 
 {% block content %}
-<div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"></div>
+<div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"{% if guest %} data-guest{% endif %}></div>
 <section class="list-view" id="list-view" hidden aria-labelledby="list-view-title">
   <header class="list-view__header">
     <h1 class="list-view__title" id="list-view-title">{% translate "Adventures" %}</h1>
@@ -47,28 +47,37 @@
       </div>
     </div>
     <div class="adventure-popup__actions">
-      {% if adventure.pk in played %}
-      <div class="adventure-progress">
+      {# A guest's progress is in their browser: the script (adventures-map.js) fills in and shows what depends on it. #}
+      {% if guest or adventure.pk in played %}
+      <div class="adventure-progress"{% if guest %} data-guest-view hidden{% endif %}>
         <ol class="adventure-progress__trail" aria-hidden="true">
           {% for is_done in adventure.progress %}<li{% if is_done %} class="adventure-progress__done"{% endif %}></li>{% endfor %}
         </ol>
-        <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=adventure.done %}{{ done }} of {{ total }} quest completed{% plural %}{{ done }} of {{ total }} quests completed{% endblocktranslate %}</p>
-        {% if adventure.pk in completed and adventure.done < adventure.progress|length %}
-        <p class="adventure-progress__note">{% translate "New quests were added after you completed it." %}</p>
+        {# For a guest the count holds "{done}", for the script to fill in. #}
+        <p class="adventure-progress__count">{% blocktranslate count total=adventure.progress|length with done=guest|yesno:"{done},"|default:adventure.done %}{{ done }} of {{ total }} quest completed{% plural %}{{ done }} of {{ total }} quests completed{% endblocktranslate %}</p>
+        {% if guest or adventure.pk in completed and adventure.done < adventure.progress|length %}
+        <p class="adventure-progress__note"{% if guest %} data-note hidden{% endif %}>{% translate "New quests were added after you completed it." %}</p>
         {% endif %}
       </div>
       {% endif %}
-      <form method="post" action="{% url 'adventure-play' adventure.pk %}">
+      <form method="post" action="{% url 'adventure-play' adventure.pk %}" data-play>
         {% csrf_token %}
         <button class="button button--wide" type="submit">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
-          {% if adventure.pk in played %}{% translate "Continue this adventure" %}{% else %}{% translate "Play this adventure" %}{% endif %}
+          {% if guest %}<span data-label="play">{% translate "Play this adventure" %}</span><span data-label="continue" hidden>{% translate "Continue this adventure" %}</span>
+          {% elif adventure.pk in played %}{% translate "Continue this adventure" %}{% else %}{% translate "Play this adventure" %}{% endif %}
         </button>
       </form>
       {% if adventure.created_by_id == user.pk %}
       <a class="button button--secondary button--wide" href="{% url 'adventure-edit' adventure.pk %}">{% translate "Edit adventure" %}</a>
       {% endif %}
-      {% if adventure.pk in played %}
+      {% if guest %}
+      {# Confirmed in the shared dialog (confirm.js), then handled by the script, not sent. #}
+      <form data-local data-delete hidden data-guest-view
+            data-confirm="{% translate 'Delete your progress in this adventure? It will be marked as not played.' %}">
+        <button class="text-button text-button--danger" type="submit">{% translate "Delete my progress" %}</button>
+      </form>
+      {% elif adventure.pk in played %}
       <form method="post" action="{% url 'adventure-progress-delete' adventure.pk %}"
             data-confirm="{% translate 'Delete your progress in this adventure? It will be marked as not played.' %}">
         {% csrf_token %}
@@ -81,10 +90,11 @@
 {% endfor %}
 {% if markers %}
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
-  {% if played|length > completed|length %}<li><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "You're playing" context "adventures on the map" %}</li>{% endif %}
-  {% if completed %}<li><span class="adventure-pin adventure-pin--completed" aria-hidden="true"></span>{% translate "Completed" context "adventures on the map" %}</li>{% endif %}
+  {# A guest's progress is in their browser: the script shows these two when it applies. #}
+  {% if guest or played|length > completed|length %}<li{% if guest %} data-legend="playing" data-guest-view hidden{% endif %}><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "You're playing" context "adventures on the map" %}</li>{% endif %}
+  {% if guest or completed %}<li{% if guest %} data-legend="completed" data-guest-view hidden{% endif %}><span class="adventure-pin adventure-pin--completed" aria-hidden="true"></span>{% translate "Completed" context "adventures on the map" %}</li>{% endif %}
   <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "To play" context "adventures on the map" %}</li>
-  <li><span class="adventure-pin__badge" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
+  {% if not guest %}<li><span class="adventure-pin__badge" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>{% endif %}
 </ul>
 {% endif %}
 <button class="map-button map-button--view" id="view-button" type="button"

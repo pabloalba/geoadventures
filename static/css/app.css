@@ -2882,8 +2882,51 @@ body.full-screen {
 }
 
 /* Google's sign-in button guidelines: white, grey outline, the multicolour "G". */
-.hero__login {
+.hero__actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
   margin: clamp(1.25rem, 4svh, 2.25rem) 0 0;
+}
+
+.hero__login {
+  display: contents;
+}
+
+/* The way in without an account: outlined, so Google's button stays the main one. */
+.guest-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid color-mix(in srgb, var(--mist) 70%, transparent);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--mist);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.guest-button:active {
+  background: color-mix(in srgb, var(--mist) 15%, transparent);
+}
+
+.guest-button:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}
+
+/* Elements a script shows or hides by state stay hidden even when a class sets their display. */
+[data-state][hidden],
+[data-when][hidden],
+[data-result][hidden],
+[data-legend][hidden],
+[data-guest-view][hidden] {
+  display: none;
 }
 
 .google-button {

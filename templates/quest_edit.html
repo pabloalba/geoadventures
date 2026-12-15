@@ -124,6 +124,7 @@
   </section>
 
   <div class="form-actions">
+    <a class="button button--secondary" href="{% url 'quests' adventure.pk %}">{% translate "Cancel" %}</a>
     <button class="button button--wide" type="submit">{% if quest.pk %}{% translate "Save changes" %}{% else %}{% translate "Add quest" %}{% endif %}</button>
   </div>
 </form>

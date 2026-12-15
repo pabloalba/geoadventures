@@ -638,6 +638,16 @@ a.segmented__option {
   backdrop-filter: blur(6px);
 }
 
+/* Cancel beside the save button: as wide as its text, the save button takes the rest. */
+.form-actions {
+  flex-wrap: nowrap;
+}
+
+.form-actions .button--wide {
+  flex: 1;
+  width: auto;
+}
+
 .page .settings__status {
   margin: 0;
   font-weight: 600;

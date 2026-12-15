@@ -485,12 +485,8 @@ msgid "Save changes"
 msgstr "Guardar cambios"
 
 #: templates/adventure_edit.html:142
-msgid ""
-"Delete this adventure? Its quests, its challenges, its images and the "
-"players’ progress are deleted too."
-msgstr ""
-"¿Borrar esta aventura? También se borran sus retos, sus desafíos, sus "
-"imágenes y el progreso de los jugadores."
+msgid "Delete this adventure? Its quests, its images and the players’ progress are deleted too."
+msgstr "¿Borrar esta aventura? También se borran sus retos, sus imágenes y el progreso de los jugadores."
 
 #: templates/adventure_edit.html:144
 msgid "Delete adventure"
@@ -695,12 +691,8 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: templates/home.html:11
-msgid ""
-"Walk to each quest on the map and solve its challenge. Create adventures of "
-"your own for others to play."
-msgstr ""
-"Camina hasta cada reto del mapa y supera su desafío. Crea tus propias "
-"aventuras para que otros las jueguen."
+msgid "Walk to each quest on the map and solve it. Create adventures of your own for others to play."
+msgstr "Camina hasta cada reto del mapa y resuélvelo. Crea tus propias aventuras para que otros las jueguen."
 
 #: templates/home.html:23
 msgid "Continue with Google"
@@ -835,15 +827,11 @@ msgid "Get within %(distance)s to solve it"
 msgstr "Acércate a menos de %(distance)s para resolverlo"
 
 #: templates/quest.html:70
-msgid ""
-"The creator of this adventure prefers it to be played sequentially. Do you "
-"want to solve this challenge anyway?"
-msgstr ""
-"El creador de esta aventura prefiere que se juegue de forma secuencial. "
-"¿Quieres resolver este reto de todas formas?"
+msgid "The creator of this adventure prefers it to be played sequentially. Do you want to solve this quest anyway?"
+msgstr "El creador de esta aventura prefiere que se juegue de forma secuencial. ¿Quieres resolver este reto de todas formas?"
 
 #: templates/quest.html:72
-msgid "Solve this challenge"
+msgid "Solve this quest"
 msgstr "Resolver este reto"
 
 #: templates/quest_challenge.html:49
@@ -864,7 +852,7 @@ msgstr "¡Has completado la aventura!"
 
 #: templates/quest_challenge.html:74 templates/quest_challenge.html:107
 #, python-format
-msgid "Every quest of %(name)s is done."
+msgid "Every quest of %(name)s is completed."
 msgstr "Has completado todos los retos de %(name)s."
 
 #: templates/quest_challenge.html:78 templates/quest_challenge.html:110
@@ -877,7 +865,7 @@ msgstr "¡Respuesta correcta!"
 
 #: templates/quest_challenge.html:81 templates/quest_challenge.html:113
 #, python-format
-msgid "Quest %(number)s of %(count)s is done."
+msgid "Quest %(number)s of %(count)s is completed."
 msgstr "Has completado el reto %(number)s de %(count)s."
 
 #: templates/quest_challenge.html:89 templates/quest_challenge.html:116
@@ -996,12 +984,8 @@ msgid "Confirm position"
 msgstr "Confirmar posición"
 
 #: templates/quest_edit.html:174
-msgid ""
-"Delete this quest? Its challenge, its images and the players’ answers to it "
-"are deleted too."
-msgstr ""
-"¿Borrar este reto? También se borran su desafío, sus imágenes y las "
-"respuestas de los jugadores."
+msgid "Delete this quest? Its challenge, its images and the players’ answers to it are deleted too."
+msgstr "¿Borrar este reto? También se borran su desafío, sus imágenes y las respuestas de los jugadores."
 
 #: templates/quest_edit.html:176
 msgid "Delete quest"
@@ -1046,12 +1030,8 @@ msgid "The order could not be saved. Reload the page and try again."
 msgstr "No se pudo guardar el orden. Recarga la página y vuelve a intentarlo."
 
 #: templates/quests.html:81
-msgid ""
-"No quests yet. Add the places players will walk to, each with a challenge to "
-"solve there."
-msgstr ""
-"Todavía no hay retos. Añade los lugares a los que caminarán los jugadores, "
-"cada uno con un desafío que resolver allí."
+msgid "No quests yet. Add the places players will walk to, each with something to solve there."
+msgstr "Todavía no hay retos. Añade los lugares a los que caminarán los jugadores, cada uno con algo que resolver allí."
 
 #: templates/quests.html:91
 msgid "Go back"

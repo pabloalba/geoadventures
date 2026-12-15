@@ -67,9 +67,9 @@
       {# Without href (and aria-disabled) while the player is too far. On a blocked quest it asks first (quest-page.js sets data-confirm from data-blocked-confirm). #}
       <a class="button button--challenge"
          data-challenge data-href="{% url 'quest-challenge' adventure.pk quest.pk %}"
-         data-blocked-confirm="{% translate 'The creator of this adventure prefers it to be played sequentially. Do you want to solve this challenge anyway?' %}"
+         data-blocked-confirm="{% translate 'The creator of this adventure prefers it to be played sequentially. Do you want to solve this quest anyway?' %}"
          {% if near %}href="{% url 'quest-challenge' adventure.pk quest.pk %}"{% else %}aria-disabled="true"{% endif %}>
-        {% translate "Solve this challenge" %}
+        {% translate "Solve this quest" %}
       </a>
       <a class="button button--secondary point-card__directions" target="_blank" rel="noopener"
          href="https://www.google.com/maps/dir/?api=1&amp;destination={{ quest.lat|stringformat:'.6f' }},{{ quest.lng|stringformat:'.6f' }}"

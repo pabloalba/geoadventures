@@ -71,14 +71,14 @@
     {% if finished %}
     <h2 class="result__title" id="result-title">{% translate "You completed the adventure!" %}</h2>
     <p class="result__text">
-      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is done.{% endblocktranslate %}
+      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is completed.{% endblocktranslate %}
     </p>
     {% else %}
     <h2 class="result__title" id="result-title">
       {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}
     </h2>
     <p class="result__text">
-      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is done.{% endblocktranslate %}
+      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is completed.{% endblocktranslate %}
     </p>
     {% endif %}
     <a class="button button--wide" href="{% url 'adventure-play' adventure.pk %}">{% translate "Back to the map" %}</a>
@@ -104,13 +104,13 @@
     </span>
     <h2 class="result__title" id="result-title" data-result="finished" hidden>{% translate "You completed the adventure!" %}</h2>
     <p class="result__text" data-result="finished" hidden>
-      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is done.{% endblocktranslate %}
+      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is completed.{% endblocktranslate %}
     </p>
     <h2 class="result__title" data-result="right" hidden>
       {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}
     </h2>
     <p class="result__text" data-result="right" hidden>
-      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is done.{% endblocktranslate %}
+      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is completed.{% endblocktranslate %}
     </p>
     <a class="button button--wide" data-result="right finished" hidden href="{% url 'adventure-play' adventure.pk %}">{% translate "Back to the map" %}</a>
     <h2 class="result__title" data-result="wrong" hidden>{% translate "Not quite" %}</h2>

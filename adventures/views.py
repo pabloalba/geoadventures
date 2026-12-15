@@ -140,12 +140,85 @@ def quest_page(request, pk, quest_pk):
 
 @login_required
 def quest_challenge(request, pk, quest_pk):
-    """Playing a quest's challenge. Not built yet: the page says so."""
+    """A quest's challenge: the question (or task) and its answer. POST checks the answer,
+    stores it as an attempt and comes back with ?attempt=<id>, which shows whether it was
+    right. Blocked quests can't be played. How close the player is is checked only on the
+    quest page (cheating is not a concern)."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
-    quest = get_object_or_404(adventure.quests, pk=quest_pk)
+    quests, next_number = play_states(request.user, adventure)
+    quest = next((q for q in quests if q.pk == quest_pk), None)
+    if quest is None:
+        raise Http404
+    if quest.state == "blocked":
+        return redirect("quest", adventure.pk, quest.pk)
+    options = list(quest.options.all())
+
+    if request.method == "POST":
+        given, is_correct = check_answer(quest, options, request.POST.get("answer", ""))
+        if given is None:
+            return redirect("quest-challenge", adventure.pk, quest.pk)
+        playthrough, _created = Playthrough.objects.get_or_create(
+            user=request.user, adventure=adventure
+        )
+        attempt = Attempt.objects.create(
+            playthrough=playthrough, quest=quest, given=given, is_correct=is_correct
+        )
+        if is_correct and not playthrough.finished_at:
+            done = set(
+                playthrough.attempts.filter(is_correct=True).values_list("quest_id", flat=True)
+            )
+            if done >= {q.pk for q in quests}:
+                playthrough.finished_at = attempt.created_at
+                playthrough.save(update_fields=["finished_at"])
+        url = reverse("quest-challenge", args=[adventure.pk, quest.pk])
+        return redirect(f"{url}?attempt={attempt.pk}")
+
+    # The attempt just made, to show its result and keep a wrong answer in the form.
+    attempt = None
+    if request.GET.get("attempt", "").isdigit():
+        attempt = (
+            Attempt.objects.filter(
+                pk=request.GET["attempt"], quest=quest, playthrough__user=request.user
+            )
+            .select_related("playthrough")
+            .first()
+        )
     return render(
-        request, "quest_challenge.html", {"adventure": adventure, "quest": quest}
+        request,
+        "quest_challenge.html",
+        {
+            "adventure": adventure,
+            "quest": quest,
+            "count": len(quests),
+            "options": options,
+            "has_option_images": any(option.image for option in options),
+            "attempt": attempt,
+            # The answer that completed the last quest finished the adventure.
+            "finished": attempt is not None
+            and attempt.playthrough.finished_at == attempt.created_at,
+        },
     )
+
+
+def normalize_answer(text):
+    """Compares free answers ignoring case, accents and extra spaces."""
+    return " ".join(sort_key(text).split())
+
+
+def check_answer(quest, options, answer):
+    """What to store as the answer given (None if there is no answer) and whether it is
+    right. Multiple choice answers are the chosen option's id."""
+    if quest.challenge_type == Quest.ChallengeType.COMPLETE:
+        return "", True
+    if quest.challenge_type == Quest.ChallengeType.CHOICE:
+        option = next((o for o in options if str(o.pk) == answer), None)
+        return (str(option.pk), option.is_correct) if option else (None, False)
+    answer = answer.strip()
+    if not answer:
+        return None, False
+    accepted = {normalize_answer(line) for line in quest.accepted_answers.splitlines()}
+    accepted.discard("")
+    return answer, normalize_answer(answer) in accepted
 
 
 @login_required

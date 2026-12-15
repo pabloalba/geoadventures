@@ -2751,3 +2751,211 @@ body:has(.confirm[open]) {
     animation: none;
   }
 }
+
+/* A quest's challenge: the question, its image and the answers; the answer field and the
+   button in the panel held at the bottom of the screen, as on the quest page. */
+.challenge__image {
+  width: 100%;
+  max-height: 45svh;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--night) 8%, #fff);
+}
+
+.page .challenge__question {
+  margin-bottom: 1.25rem;
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.challenge__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Options: a list of large rows, or a grid of two columns when they have images. The
+   chosen one takes the forest colour and a check. */
+.choices {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.choices--images {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choices--images .choice {
+  justify-content: flex-start;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 3.5rem;
+  justify-content: center;
+  border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.choice__text {
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.choices--images .choice__text {
+  padding: 0.6rem 0.75rem;
+}
+
+/* An empty ring, filled with a check once chosen. */
+.choice__mark {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.8rem;
+  border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.choices--images .choice__mark {
+  top: 0.6rem;
+  right: 0.6rem;
+  margin: 0;
+  border-color: #fff;
+  background: color-mix(in srgb, var(--night) 35%, transparent);
+}
+
+.choice:has(:checked) {
+  border-color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 8%, #fff);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+.choice:has(:checked) .choice__mark {
+  border-color: var(--forest);
+  background: var(--forest) center / 1rem no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='%23e4ef8f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.choices--images .choice:has(:checked) .choice__mark {
+  border-color: #fff;
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
+/* An answer's result, in the confirm dialog's sheet: the badge of a completed quest on the
+   map when right, an orange cross when wrong. */
+.result:focus-visible {
+  outline: none;
+}
+
+.result .confirm__body {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.result__badge {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.9rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: color-mix(in srgb, var(--pin) 80%, #000);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--night) 30%, transparent);
+}
+
+.result--right .result__badge {
+  color: var(--glow);
+  background: var(--forest);
+}
+
+.result__badge svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.result--right[open] .result__badge {
+  animation: result-stamp 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.result__title {
+  margin: 0 0 0.35rem;
+  font-size: var(--step-2);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.result__text {
+  margin: 0 0 1.5rem;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  text-wrap: pretty;
+}
+
+@keyframes result-stamp {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* The confetti's canvas, a popover above the dialog that lets every tap through. */
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result--right[open] .result__badge {
+    animation: none;
+  }
+}

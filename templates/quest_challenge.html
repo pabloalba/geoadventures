@@ -1,24 +1,95 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load static i18n %}
 
 {% block title %}{{ quest.name }} · {{ adventure.name }} · GeoAdventures{% endblock %}
-{% block main_class %}page{% endblock %}
+{% block head %}
+  <script src="{% static 'js/confetti.js' %}" defer></script>
+  <script src="{% static 'js/challenge.js' %}" defer></script>
+{% endblock %}
+{% block main_class %}page quest-page{% endblock %}
 
 {% block content %}
 <a class="back-link" href="{% url 'quest' adventure.pk quest.pk %}">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
   <span>{{ quest.name }}</span>
 </a>
-<h1>{{ quest.name }}</h1>
-<div class="empty-trail">
-  <svg viewBox="0 0 240 90" aria-hidden="true">
-    <path d="M14 70 C60 70 70 24 116 24 S170 62 214 40"/>
-    <circle cx="214" cy="40" r="10"/>
-  </svg>
-  <p>{% translate "Challenges are coming soon. For now you can look around the adventure's map." %}</p>
-</div>
-<a class="button button--secondary button--wide page-end-action" href="{% url 'adventure-play' adventure.pk %}">
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
-  {% translate "Back to the map" %}
-</a>
+{# A wrong answer stays in the form, to fix it. #}
+{% with given=attempt.given|default:"" %}
+<form class="quest-page__body challenge" method="post">
+  {% csrf_token %}
+  <p class="quest-page__number">
+    {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }}{% endblocktranslate %}
+  </p>
+  {% if quest.challenge_image %}
+  <img class="challenge__image" src="{{ quest.challenge_image.url }}" alt="">
+  {% endif %}
+  <h1 class="challenge__question" id="challenge-question">{{ quest.challenge_text|default:quest.name|linebreaksbr }}</h1>
+
+  {% if quest.challenge_type == "choice" %}
+  <fieldset class="choices{% if has_option_images %} choices--images{% endif %}" aria-labelledby="challenge-question">
+    {% for option in options %}
+    <label class="choice">
+      <input class="choice__input" type="radio" name="answer" value="{{ option.pk }}" required
+             {% if given == option.pk|stringformat:"d" %}checked{% endif %}>
+      {% if option.image %}
+      <img class="choice__image" src="{{ option.image.url }}" alt="{{ option.text }}">
+      {% endif %}
+      {% if option.text %}<span class="choice__text">{{ option.text }}</span>{% endif %}
+      <span class="choice__mark" aria-hidden="true"></span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+
+  <div class="quest-page__actions challenge__actions">
+    {% if quest.challenge_type == "free" %}
+    <input class="field__input" type="text" name="answer" value="{{ given }}" required
+           maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"
+           placeholder="{% translate 'Your answer' %}" aria-labelledby="challenge-question">
+    <button class="button button--challenge button--wide" type="submit">{% translate "Check answer" %}</button>
+    {% elif quest.challenge_type == "choice" %}
+    <button class="button button--challenge button--wide" type="submit">{% translate "Check answer" %}</button>
+    {% else %}
+    <button class="button button--challenge button--wide" type="submit">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9.5"/></svg>
+      {% translate "Mark as done" %}
+    </button>
+    {% endif %}
+  </div>
+</form>
+{% endwith %}
+
+{% if attempt %}
+{# The answer's result, opened when the page loads (js/challenge.js). Focus goes to the dialog itself, not to its button. #}
+<dialog class="confirm result{% if attempt.is_correct %} result--right{% endif %}" id="result" tabindex="-1" aria-labelledby="result-title">
+  <form class="confirm__body" method="dialog">
+    {% if attempt.is_correct %}
+    <span class="result__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    {% if finished %}
+    <h2 class="result__title" id="result-title">{% translate "You completed the adventure!" %}</h2>
+    <p class="result__text">
+      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is done.{% endblocktranslate %}
+    </p>
+    {% else %}
+    <h2 class="result__title" id="result-title">
+      {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}
+    </h2>
+    <p class="result__text">
+      {% blocktranslate with number=quest.number count=count %}Quest {{ number }} of {{ count }} is done.{% endblocktranslate %}
+    </p>
+    {% endif %}
+    <a class="button button--wide" href="{% url 'adventure-play' adventure.pk %}">{% translate "Back to the map" %}</a>
+    {% else %}
+    <span class="result__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>
+    </span>
+    <h2 class="result__title" id="result-title">{% translate "Not quite" %}</h2>
+    <p class="result__text">{% translate "That's not the answer. Give it another go." %}</p>
+    <button class="button button--wide" type="submit">{% translate "Try again" %}</button>
+    {% endif %}
+  </form>
+</dialog>
+{% endif %}
 {% endblock %}

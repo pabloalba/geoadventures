@@ -313,6 +313,13 @@ def adventure_edit(request, pk=None):
     )
 
 
+@login_required
+@require_POST
+def adventure_delete(request, pk):
+    own_adventure(request, pk).delete()
+    return redirect(reverse("my-adventures") + "?tab=created")
+
+
 def own_adventure(request, pk):
     return get_object_or_404(Adventure, pk=pk, created_by=request.user)
 

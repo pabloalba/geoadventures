@@ -1110,3 +1110,15 @@ msgstr "Cambios guardados."
 #~ "create your own here."
 #~ msgstr ""
 #~ "Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."
+
+#: templates/adventure_edit.html
+msgid ""
+"Delete this adventure? Its quests, its challenges, its images and the "
+"players’ progress are deleted too."
+msgstr ""
+"¿Borrar esta aventura? También se borran sus retos, sus desafíos, sus "
+"imágenes y el progreso de los jugadores."
+
+#: templates/adventure_edit.html
+msgid "Delete adventure"
+msgstr "Borrar aventura"

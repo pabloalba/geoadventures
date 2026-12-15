@@ -6,6 +6,7 @@ from django.views.generic import RedirectView, TemplateView
 
 from accounts.views import home, user_settings
 from adventures.views import (
+    adventure_delete,
     adventure_edit,
     adventure_play,
     adventure_progress_delete,
@@ -25,6 +26,7 @@ urlpatterns = [
     path("my-adventures/", my_adventures, name="my-adventures"),
     path("adventures/new/", adventure_edit, name="adventure-create"),
     path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),
+    path("adventures/<int:pk>/delete/", adventure_delete, name="adventure-delete"),
     path("adventures/<int:pk>/play/", adventure_play, name="adventure-play"),
     path(
         "adventures/<int:pk>/progress/delete/",

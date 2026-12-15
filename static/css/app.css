@@ -648,6 +648,10 @@ a.segmented__option {
   width: auto;
 }
 
+.adventure-form .form-actions {
+  border-top: 2px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
 .page .settings__status {
   margin: 0;
   font-weight: 600;

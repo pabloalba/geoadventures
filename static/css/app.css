@@ -451,6 +451,23 @@ a.segmented__option {
   display: inline;
 }
 
+/* Camera button under the image picker: opens the camera instead of the photo picker. */
+.image-camera {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.image-camera input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-camera:has(input:focus-visible) {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+}
+
 /* A single checkbox with its label, large enough to tap. */
 .check {
   display: flex;

@@ -36,6 +36,17 @@ async function shrink(file) {
   }
 }
 
+// The camera button's photo goes into the picker's input, which is the one the form sends.
+document.addEventListener("change", (event) => {
+  const camera = event.target;
+  if (!camera.matches(".image-camera input[type=file]")) return;
+  const input = camera.closest(".image-camera").previousElementSibling.querySelector("input");
+  if (camera.files[0]) {
+    input.files = camera.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+});
+
 // Photos being shrunk: the form's submit button stays disabled until all are done.
 let shrinking = 0;
 

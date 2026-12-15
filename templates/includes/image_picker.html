@@ -6,7 +6,8 @@ Image picker: the frame opens the phone's photo picker and shows the chosen phot
   image: the image stored now (a FieldFile, may be empty).
   label_id: id of the element that labels the picker.
   clearable: show "Remove the image" when there is an image.
-  small: a small square picker, with an icon and no text.
+  small: a small square picker, with an icon and no text. It has no camera button: the
+         phone's photo picker already offers the camera.
 {% endcomment %}
 {# JPEG, PNG and WebP only: iOS then converts HEIC photos to JPEG before uploading. #}
 <label class="image-picker{% if small %} image-picker--small{% endif %}">
@@ -26,6 +27,17 @@ Image picker: the frame opens the phone's photo picker and shows the chosen phot
     {% endif %}
   </span>
 </label>
+{% if not small %}
+{# Opens the camera directly. Its photo is handed to the field's input by static/js/image-picker.js. #}
+<label class="button button--secondary image-camera">
+  <input type="file" accept="image/*" capture="environment">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/>
+    <circle cx="12" cy="13" r="3.25"/>
+  </svg>
+  {% translate "Take a photo" %}
+</label>
+{% endif %}
 {% if field.errors %}<p class="field__error" id="{{ label_id }}-error">{{ field.errors.0 }}</p>{% endif %}
 {% if image and clearable %}
 <label class="check">

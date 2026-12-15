@@ -732,6 +732,10 @@ msgstr "Añadir una imagen"
 msgid "Change image"
 msgstr "Cambiar imagen"
 
+#: templates/includes/image_picker.html:43
+msgid "Take a photo"
+msgstr "Hacer una foto"
+
 #: templates/includes/image_picker.html:33
 msgid "Remove the image"
 msgstr "Quitar la imagen"

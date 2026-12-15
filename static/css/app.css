@@ -761,6 +761,25 @@ a.segmented__option {
   stroke-linejoin: round;
 }
 
+.adventure-card__creator {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.adventure-card__creator svg {
+  flex: none;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .adventure-card__tags {
   grid-column: 1 / -1;
   display: flex;

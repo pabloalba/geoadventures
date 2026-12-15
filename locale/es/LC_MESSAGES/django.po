@@ -1176,3 +1176,16 @@ msgstr "¿Solo mirando?"
 
 msgid "Play any public adventure right now. Your progress stays on this phone, and joins your account if you log in later."
 msgstr "Juega cualquier aventura pública ya. Tu progreso se queda en este móvil y se une a tu cuenta si inicias sesión después."
+
+#: templates/includes/adventure_creator.html
+msgid "Private adventure."
+msgstr "Aventura privada."
+
+#: templates/includes/adventure_creator.html
+#, python-format
+msgid "Created by %(name)s"
+msgstr "Creada por %(name)s"
+
+#: templates/includes/adventure_creator.html
+msgid "Created by you"
+msgstr "Creada por ti"

@@ -89,7 +89,7 @@ def adventures_map(request):
     first quest. Adventures without quests have no place on the map yet. A guest's
     progress is in their browser: the page's script fills it in."""
     guest = not request.user.is_authenticated
-    adventures = playable(request.user).prefetch_related("quests")
+    adventures = playable(request.user).select_related("created_by").prefetch_related("quests")
     adventures = [adventure for adventure in adventures if adventure.quests.all()]
     played, completed, done = set(), set(), {}
     if not guest:
@@ -366,6 +366,7 @@ def my_adventures(request):
             playable(request.user)
             .filter(playthroughs__user=request.user)
             .order_by("-playthroughs__started_at")
+            .select_related("created_by")
             .prefetch_related("quests")
         )
     return render(request, "my_adventures.html", {"tab": tab, "adventures": adventures})

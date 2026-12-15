@@ -43,6 +43,7 @@
         <h2 class="adventure-popup__name">{{ adventure.name }}</h2>
         {% if adventure.description %}<p class="adventure-popup__description">{{ adventure.description }}</p>{% endif %}
         {% include "includes/adventure_facts.html" %}
+        {% include "includes/adventure_creator.html" %}
         {% include "includes/adventure_tags.html" %}
       </div>
     </div>

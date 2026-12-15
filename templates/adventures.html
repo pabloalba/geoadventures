@@ -36,9 +36,10 @@
       {% translate "Create adventure" %}
     </a>
     {% endif %}
+    {% translate "You haven't created any adventures yet." as none_created %}
     <p class="empty" id="list-view-empty" hidden
        data-empty="{% if adventures %}{% translate 'No adventures match the filters.' %}{% else %}{% translate 'There are no adventures yet.' %}{% endif %}"
-       data-created="{% translate 'You haven't created any adventures yet.' %}"></p>
+       data-created="{{ none_created }}"></p>
     {% if drafts %}
     <section class="list-view__drafts" id="list-view-drafts" hidden>
       <h2 class="list-view__subtitle">{% translate "Without quests yet" %}</h2>

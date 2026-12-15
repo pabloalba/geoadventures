@@ -208,7 +208,7 @@ fillForm();
 filters = readForm();
 applyFilters();
 
-// An open popup hides the legend and the centre button, which would cover its bottom.
+// An open popup hides the legend and the map's buttons, which would cover it.
 map.on("popupopen popupclose", (event) => {
   mapElement.classList.toggle("map--popup-open", event.type === "popupopen");
 });

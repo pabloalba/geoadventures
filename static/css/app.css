@@ -2210,8 +2210,11 @@ body.full-screen {
   }
 }
 
+/* Popups are drawn inside the map's pane, below everything floating over the map, so an
+   open popup hides it all instead. */
+.map--popup-open .leaflet-control-zoom,
 .map--popup-open ~ .map-legend,
-.map--popup-open ~ .map-button--center {
+.map--popup-open ~ .map-button {
   visibility: hidden;
 }
 

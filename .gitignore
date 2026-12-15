@@ -234,3 +234,6 @@ staticfiles/
 
 # Secrets
 client_secret.json
+
+# Local seeding tools for real adventures
+seed-adventures/

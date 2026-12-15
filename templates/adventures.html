@@ -92,7 +92,7 @@
 <ul class="map-legend" aria-label="{% translate 'Map key' %}">
   {# A guest's progress is in their browser: the script shows these two when it applies. #}
   {% if guest or played|length > completed|length %}<li{% if guest %} data-legend="playing" data-guest-view hidden{% endif %}><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "You're playing" context "adventures on the map" %}</li>{% endif %}
-  {% if guest or completed %}<li{% if guest %} data-legend="completed" data-guest-view hidden{% endif %}><span class="adventure-pin adventure-pin--completed" aria-hidden="true"></span>{% translate "Completed" context "adventures on the map" %}</li>{% endif %}
+  <li><span class="adventure-pin adventure-pin--completed" aria-hidden="true"></span>{% translate "Completed" context "adventures on the map" %}</li>
   <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "To play" context "adventures on the map" %}</li>
   {% if not guest %}<li><span class="adventure-pin__badge" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>{% endif %}
 </ul>

@@ -11,7 +11,7 @@ const mapElement = document.getElementById("map");
 const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
 
 // A guest's progress is in their browser, not in the page: which adventures are started
-// or completed comes from it, and the legend shows the matching entries.
+// or completed comes from it, and the legend shows the "playing" entry when it applies.
 const guest = mapElement.dataset.guest !== undefined;
 if (guest) {
   for (const adventure of adventures) {
@@ -21,10 +21,6 @@ if (guest) {
   }
   const playing = adventures.filter((a) => a.played && !a.completed).length;
   document.querySelector("[data-legend=playing]")?.toggleAttribute("hidden", !playing);
-  document.querySelector("[data-legend=completed]")?.toggleAttribute(
-    "hidden",
-    !adventures.some((a) => a.completed),
-  );
 }
 
 function adventureIcon(adventure) {
@@ -300,7 +296,7 @@ map.on("locationfound", (event) => {
     interactive: false,
   }).addTo(map);
   dot = L.circleMarker(event.latlng, {
-    radius: 8,
+    radius: 6,
     className: "player-dot",
     interactive: false,
     pane: "player",

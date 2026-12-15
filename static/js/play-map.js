@@ -14,7 +14,7 @@ const centerButton = document.getElementById("center-on-me");
 const context = JSON.parse(document.getElementById("play-context").textContent);
 const { states, nextNumber } = playStates(context);
 for (const point of points) point.state = states[point.id];
-for (const state of ["done", "blocked"]) {
+for (const state of ["blocked"]) {
   const entry = document.querySelector(`[data-legend=${state}]`);
   if (entry) entry.hidden = !points.some((point) => point.state === state);
 }
@@ -174,7 +174,7 @@ map.on("locationfound", (event) => {
       interactive: false,
     }).addTo(map);
     dot = L.circleMarker(player, {
-      radius: 8,
+      radius: 6,
       className: "player-dot",
       interactive: false,
       pane: "player",

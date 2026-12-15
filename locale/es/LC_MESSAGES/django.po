@@ -518,7 +518,7 @@ msgctxt "quests on the map"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: templates/adventure_play.html:100 templates/adventures.html:75
+#: templates/adventure_play.html:100 templates/adventures.html:76
 msgid "Center on me"
 msgstr "Centrar en mí"
 
@@ -562,10 +562,15 @@ msgstr "Jugando"
 
 #: templates/adventures.html:69
 msgctxt "adventures on the map"
+msgid "Completed"
+msgstr "Completadas"
+
+#: templates/adventures.html:70
+msgctxt "adventures on the map"
 msgid "To play"
 msgstr "Por jugar"
 
-#: templates/adventures.html:70
+#: templates/adventures.html:71
 msgctxt "adventures on the map"
 msgid "Created by you"
 msgstr "Creadas por ti"

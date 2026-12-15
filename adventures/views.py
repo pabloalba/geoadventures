@@ -27,6 +27,12 @@ def adventures_map(request):
     played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
         adventure.pk for adventure in adventures
     }
+    # The started ones the user has finished.
+    completed = played & set(
+        request.user.playthroughs.filter(finished_at__isnull=False).values_list(
+            "adventure_id", flat=True
+        )
+    )
     # The quests completed in each of them: one segment per quest, filled when done.
     done = dict(
         Attempt.objects.filter(playthrough__user=request.user, is_correct=True)
@@ -48,13 +54,19 @@ def adventures_map(request):
             "lng": adventure.quests.all()[0].lng,
             "mine": adventure.created_by_id == request.user.pk,
             "played": adventure.pk in played,
+            "completed": adventure.pk in completed,
         }
         for adventure in adventures
     ]
     return render(
         request,
         "adventures.html",
-        {"adventures": adventures, "markers": markers, "played": played},
+        {
+            "adventures": adventures,
+            "markers": markers,
+            "played": played,
+            "completed": completed,
+        },
     )
 
 

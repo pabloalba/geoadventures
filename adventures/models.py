@@ -217,6 +217,30 @@ class Adventure(ImagesModel):
         return sum(distance_m(a, b) for a, b in zip(quests, quests[1:])) / 1000
 
 
+class Invitation(models.Model):
+    """Someone invited to a private adventure, by email: they see it once they sign in with
+    that email, even if they have no account yet. Stored in lowercase."""
+
+    adventure = models.ForeignKey(
+        Adventure,
+        on_delete=models.CASCADE,
+        related_name="invitations",
+        verbose_name=_("adventure"),
+    )
+    email = models.EmailField(_("email"))
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["adventure", "email"], name="unique_invitation")
+        ]
+        verbose_name = _("invitation")
+        verbose_name_plural = _("invitations")
+
+    def __str__(self):
+        return f"{self.adventure} · {self.email}"
+
+
 class Quest(ImagesModel):
     class ChallengeType(models.TextChoices):
         FREE = "free", _("Free response")

@@ -1189,6 +1189,15 @@ a.segmented__option {
   display: none;
 }
 
+/* The people invited, only for private adventures. */
+.adventure-form .when-private {
+  display: none;
+}
+
+.adventure-form:has([name="visibility"][value="private"]:checked) .when-private {
+  display: revert;
+}
+
 /* Back to the adventure, below the quests. */
 .page-end-action {
   margin-top: 0.75rem;

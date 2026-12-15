@@ -1,7 +1,11 @@
+import re
+
 from django import forms
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.utils.translation import gettext_lazy as _
 
-from .models import TAG_CHOICES, Adventure, Option, Quest
+from .models import TAG_CHOICES, Adventure, Invitation, Option, Quest
 
 
 class AdventureForm(forms.ModelForm):
@@ -9,6 +13,9 @@ class AdventureForm(forms.ModelForm):
     is_sequential = forms.TypedChoiceField(
         choices=[("0", ""), ("1", "")], coerce=lambda value: value == "1"
     )
+    # The emails of the people invited to a private adventure, separated by new lines,
+    # spaces, commas or semicolons.
+    invited_emails = forms.CharField(required=False)
 
     class Meta:
         model = Adventure
@@ -28,6 +35,48 @@ class AdventureForm(forms.ModelForm):
         self.initial["is_sequential"] = "1" if self.instance.is_sequential else "0"
         # In alphabetical order in the user's language.
         self.fields["tags"].choices = sorted(TAG_CHOICES, key=lambda c: str(c[1]).casefold())
+        if self.instance.pk:
+            self.initial["invited_emails"] = "\n".join(
+                self.instance.invitations.values_list("email", flat=True)
+            )
+
+    def clean_invited_emails(self):
+        """The emails in lowercase, without repeats, in the order written."""
+        emails = re.split(r"[\s,;]+", self.cleaned_data["invited_emails"].lower())
+        return list(dict.fromkeys(email for email in emails if email))
+
+    def clean(self):
+        cleaned = super().clean()
+        # The emails only matter, and are only checked, in private adventures.
+        if cleaned.get("visibility") == Adventure.Visibility.PRIVATE:
+            invalid = []
+            for email in cleaned.get("invited_emails", []):
+                try:
+                    validate_email(email)
+                except ValidationError:
+                    invalid.append(email)
+            if invalid:
+                self.add_error(
+                    "invited_emails",
+                    _("These emails are not valid: %(emails)s")
+                    % {"emails": ", ".join(invalid)},
+                )
+        return cleaned
+
+    def save(self, commit=True):
+        """Also stores the invitations of a private adventure. A public one keeps its
+        invitations as they were, for when it goes back to private."""
+        adventure = super().save(commit)
+        if commit and adventure.visibility == Adventure.Visibility.PRIVATE:
+            emails = self.cleaned_data["invited_emails"]
+            adventure.invitations.exclude(email__in=emails).delete()
+            existing = set(adventure.invitations.values_list("email", flat=True))
+            Invitation.objects.bulk_create(
+                Invitation(adventure=adventure, email=email)
+                for email in emails
+                if email not in existing
+            )
+        return adventure
 
 
 class QuestForm(forms.ModelForm):

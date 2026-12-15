@@ -15,7 +15,7 @@
   {% translate "Quests" %}
 </a>
 {% endif %}
-<form class="settings" method="post" enctype="multipart/form-data">
+<form class="settings adventure-form" method="post" enctype="multipart/form-data">
   {% csrf_token %}
 
   <div class="field">
@@ -50,6 +50,17 @@
     </div>
     <p class="field__help">{% translate "Public: anyone can see it. Private: only the people you invite." %}</p>
   </fieldset>
+
+  <div class="field when-private">
+    <label class="field__label" for="{{ form.invited_emails.id_for_label }}">{% translate "People invited" %}</label>
+    <textarea class="field__input field__input--area" name="{{ form.invited_emails.html_name }}"
+              id="{{ form.invited_emails.id_for_label }}" rows="4" inputmode="email"
+              autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+              aria-describedby="invited-help{% if form.invited_emails.errors %} invited-error{% endif %}"
+              {% if form.invited_emails.errors %}aria-invalid="true"{% endif %}>{{ form.invited_emails.value|default:'' }}</textarea>
+    {% if form.invited_emails.errors %}<p class="field__error" id="invited-error">{{ form.invited_emails.errors.0 }}</p>{% endif %}
+    <p class="field__help" id="invited-help">{% translate "One email per line. They will find the adventure on their map when they sign in with that email. They are not notified, so let them know." %}</p>
+  </div>
 
   <fieldset class="field">
     <legend class="field__label">{% translate "Estimated time" %}</legend>

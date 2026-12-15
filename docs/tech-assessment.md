@@ -107,6 +107,11 @@ Adventure
   unlock_distance_m int    10 | 50 | 100 | 1000 | 0 (any distance), default 50
   created_at, updated_at
 
+Invitation                 private adventures only
+  adventure     → Adventure
+  email         lowercase; matched against the user's email at sign in
+  unique (adventure, email)
+
 Waypoint
   adventure     → Adventure
   order         int        (not unique: reordering rewrites them all)

@@ -9,18 +9,24 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, QuestForm, option_formset
-from .models import TAG_ICONS, TAGS, Adventure, Attempt, Playthrough, Quest
+from .models import TAG_ICONS, TAGS, Adventure, Attempt, Invitation, Playthrough, Quest
 
 
 def playable(user):
-    """The adventures the user can play: the public ones and their own."""
-    return Adventure.objects.filter(Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=user))
+    """The adventures the user can play: the public ones, their own and the private ones
+    they are invited to (by their email)."""
+    allowed = Q(visibility=Adventure.Visibility.PUBLIC) | Q(created_by=user)
+    if user.email:
+        # A subquery, not a join: joining the invitations would repeat adventures.
+        invited = Invitation.objects.filter(email=user.email.lower()).values("adventure")
+        allowed |= Q(visibility=Adventure.Visibility.PRIVATE, pk__in=invited)
+    return Adventure.objects.filter(allowed)
 
 
 @login_required
 def adventures_map(request):
-    """The map of adventures: the public ones and the user's own (also private), each at
-    its first quest. Adventures without quests have no place on the map yet."""
+    """The map of adventures: the ones the user can play (see playable), each at its
+    first quest. Adventures without quests have no place on the map yet."""
     adventures = playable(request.user).prefetch_related("quests")
     adventures = [adventure for adventure in adventures if adventure.quests.all()]
     # The ones on the map the user has started.
@@ -108,7 +114,7 @@ def play_states(user, adventure):
 
 @login_required
 def adventure_play(request, pk):
-    """Play an adventure: a public one or one of the user's own. POST starts it (or
+    """Play an adventure the user can play (see playable). POST starts it (or
     continues it, if already started). GET shows the map of its quests, by state."""
     adventure = get_object_or_404(playable(request.user), pk=pk)
     if request.method == "POST":

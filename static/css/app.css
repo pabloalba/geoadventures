@@ -1789,10 +1789,10 @@ body.full-screen {
   fill: currentColor;
 }
 
-/* Adventures on the map: the logo's pin with a mark instead of a number. The player's own
-   are a dark pin with a glow star, the others' the orange pin with a white flag: they
-   differ in colour and in mark, so they tell apart in sunlight and without colour. The
-   tip must match the marker's anchor (adventures-map.js). */
+/* Adventures on the map: the logo's pin with a mark instead of a number. Not played, the
+   orange pin with a white flag; the states differ in colour and in mark, so they tell
+   apart in sunlight and without colour. The tip must match the marker's anchor
+   (adventures-map.js). */
 .adventure-pin {
   --size: 36px;
   --border: 3px;
@@ -1824,15 +1824,6 @@ body.full-screen {
     center / contain no-repeat;
 }
 
-.adventure-pin--mine::before {
-  background: var(--night);
-}
-
-.adventure-pin--mine::after {
-  inset: 22%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.5 2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8Z' fill='%23e4ef8f'/%3E%3C/svg%3E");
-}
-
 /* An adventure the player has started: green pin, light footprints. */
 .adventure-pin--played::before {
   background: var(--forest);
@@ -1854,9 +1845,9 @@ body.full-screen {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4 12.5 5.2 5.2L20 6.5' fill='none' stroke='%23034e49' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* The player's own adventure, started or completed: its pin keeps the state's colour and
-   mark, with the own pin's dark edge (a thin white ring keeps it apart from dark tiles)
-   and its glow star as a badge on the top right corner. */
+/* The player's own adventure, in any state: its pin keeps the state's colour and mark,
+   with a dark edge (a thin white ring keeps it apart from dark tiles) and a glow star
+   badge on the top right corner. */
 .adventure-pin--own::before {
   border-color: var(--night);
   box-shadow:
@@ -2044,6 +2035,15 @@ body.full-screen {
   --border: 2px;
   /* Room for the rotated tip and the shadow. */
   margin: 2px 2px 4px;
+}
+
+/* "Created by you": the badge alone, centred in the pins' column. */
+.map-legend .adventure-pin__badge {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: none;
+  margin: 0 1.5px;
 }
 
 /* Play mode: below the app bar, a bar with the way back and the adventure's name, then

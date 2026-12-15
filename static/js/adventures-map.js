@@ -4,19 +4,16 @@ const map = L.map("map", { worldCopyJump: true }).setView([20, 0], 2);
 addMapTypes(map);
 
 // The adventures, each at its first quest: the ones the player has completed on a glow
-// pin with a check, the ones in play on a green pin with footprints, the player's own on
-// a dark pin with a star, the others' on the orange pin with a flag. The player's own
-// completed or in play keep their state's pin, with a dark edge and a star badge. Tapping
-// one shows its popup, rendered by the page in a <template> (its image loads only then).
+// pin with a check, the ones in play on a green pin with footprints, the others on the
+// orange pin with a flag. The player's own add a dark edge and a star badge. Tapping one
+// shows its popup, rendered by the page in a <template> (its image loads only then).
 const mapElement = document.getElementById("map");
 const adventures = JSON.parse(document.getElementById("adventure-markers").textContent);
 
 function adventureIcon(adventure) {
   const state = adventure.completed ? "completed" : adventure.played ? "played" : "";
-  const own = adventure.mine && state;
-  const kind = state || (adventure.mine ? "mine" : "");
-  const classes = `adventure-pin${kind ? ` adventure-pin--${kind}` : ""}${own ? " adventure-pin--own" : ""}`;
-  const badge = own ? '<span class="adventure-pin__badge"></span>' : "";
+  const classes = `adventure-pin${state ? ` adventure-pin--${state}` : ""}${adventure.mine ? " adventure-pin--own" : ""}`;
+  const badge = adventure.mine ? '<span class="adventure-pin__badge"></span>' : "";
   return L.divIcon({
     className: "adventure-marker",
     html: `<span class="${classes}">${badge}</span>`,

@@ -68,7 +68,7 @@
   {% if played|length > completed|length %}<li><span class="adventure-pin adventure-pin--played" aria-hidden="true"></span>{% translate "You're playing" context "adventures on the map" %}</li>{% endif %}
   {% if completed %}<li><span class="adventure-pin adventure-pin--completed" aria-hidden="true"></span>{% translate "Completed" context "adventures on the map" %}</li>{% endif %}
   <li><span class="adventure-pin" aria-hidden="true"></span>{% translate "To play" context "adventures on the map" %}</li>
-  <li><span class="adventure-pin adventure-pin--mine" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
+  <li><span class="adventure-pin__badge" aria-hidden="true"></span>{% translate "Created by you" context "adventures on the map" %}</li>
 </ul>
 {% endif %}
 {% include "includes/map_layers.html" %}

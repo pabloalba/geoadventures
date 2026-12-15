@@ -147,6 +147,10 @@
   <form class="filters__form" method="dialog">
     <div class="filters__body">
       <h2 class="filters__title" id="filters-title">{% translate "Filter adventures" %}</h2>
+      <div class="field">
+        <label class="field__label" for="filter-name">{% translate "Name" %}</label>
+        <input class="field__input" id="filter-name" name="name" type="search" enterkeyhint="search" autocomplete="off">
+      </div>
       <fieldset class="field">
         <legend class="field__label">{% translate "Progress" %}</legend>
         <div class="chips">

@@ -214,10 +214,16 @@ function progressOf(adventure) {
   return adventure.completed ? "completed" : adventure.played ? "playing" : "to-play";
 }
 
+// The lowercase words of a text, ignoring accents.
+function words(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/\s+/).filter(Boolean);
+}
+
 function matches(adventure) {
-  const { progress = [], time = [], order = [], tags = [] } = filters;
+  const { name = [], progress = [], time = [], order = [], tags = [] } = filters;
   return (
     (!createdOnly || adventure.mine) &&
+    words(name[0] ?? "").every((word) => words(adventure.name).some((w) => w.includes(word))) &&
     (!progress.length || progress.includes(progressOf(adventure))) &&
     (!time.length || time.includes(adventure.time)) &&
     (!order.length || order.includes(adventure.sequential ? "sequential" : "any")) &&
@@ -231,13 +237,16 @@ function readForm() {
   for (const input of filtersForm.querySelectorAll("input:checked")) {
     (chosen[input.name] ??= []).push(input.value);
   }
+  const name = filtersForm.elements.name.value.trim();
+  if (name) chosen.name = [name];
   return chosen;
 }
 
 function fillForm() {
-  for (const input of filtersForm.querySelectorAll("input")) {
+  for (const input of filtersForm.querySelectorAll("input[type=checkbox]")) {
     input.checked = (filters[input.name] || []).includes(input.value);
   }
+  filtersForm.elements.name.value = filters.name?.[0] ?? "";
 }
 
 function applyFilters() {
@@ -263,7 +272,8 @@ document.getElementById("filters-button").addEventListener("click", () => {
 });
 
 document.getElementById("filters-reset").addEventListener("click", () => {
-  for (const input of filtersForm.querySelectorAll("input")) input.checked = false;
+  for (const input of filtersForm.querySelectorAll("input[type=checkbox]")) input.checked = false;
+  filtersForm.elements.name.value = "";
 });
 
 // A tap on the backdrop closes the sheet without applying.

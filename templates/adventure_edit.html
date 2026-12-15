@@ -133,7 +133,7 @@
   </fieldset>
 
   <div class="form-actions">
-    <a class="button button--secondary" href="{% url 'my-adventures' %}?tab=created">{% translate "Cancel" %}</a>
+    <a class="button button--secondary" href="{% url 'adventures' %}?tab=created">{% translate "Cancel" %}</a>
     <button class="button button--wide" type="submit">{% if adventure.pk %}{% translate "Save changes" %}{% else %}{% translate "Create adventure" %}{% endif %}</button>
   </div>
 </form>

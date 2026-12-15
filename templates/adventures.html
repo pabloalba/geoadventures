@@ -18,13 +18,33 @@
 <section class="list-view" id="list-view" hidden aria-labelledby="list-view-title">
   <header class="list-view__header">
     <h1 class="list-view__title" id="list-view-title">{% translate "Adventures" %}</h1>
+    {% if not guest %}
+    <nav class="segmented list-view__tabs" id="list-view-tabs" aria-label="{% translate 'Adventures' %}">
+      <button class="segmented__option" type="button" data-tab="all" aria-current="page">{% translate "All" %}</button>
+      <button class="segmented__option" type="button" data-tab="created">{% translate "Created by you" context "adventures tab" %}</button>
+    </nav>
+    {% endif %}
     <p class="list-view__order" id="list-view-order"
        data-sorted="{% translate 'Closest to you first' %}"
        data-unsorted="{% translate 'Without your location they are not sorted by distance' %}"></p>
   </header>
   <div class="list-view__scroll">
     {% include "includes/adventure_list.html" with link="map" %}
-    <p class="empty" id="list-view-empty" hidden>{% if adventures %}{% translate "No adventures match the filters." %}{% else %}{% translate "There are no adventures yet." %}{% endif %}</p>
+    {% if not guest %}
+    <a class="button button--create button--wide" id="create-adventure" href="{% url 'adventure-create' %}" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      {% translate "Create adventure" %}
+    </a>
+    {% endif %}
+    <p class="empty" id="list-view-empty" hidden
+       data-empty="{% if adventures %}{% translate 'No adventures match the filters.' %}{% else %}{% translate 'There are no adventures yet.' %}{% endif %}"
+       data-created="{% translate 'You haven't created any adventures yet.' %}"></p>
+    {% if drafts %}
+    <section class="list-view__drafts" id="list-view-drafts" hidden>
+      <h2 class="list-view__subtitle">{% translate "Without quests yet" %}</h2>
+      {% include "includes/adventure_list.html" with adventures=drafts link="edit" %}
+    </section>
+    {% endif %}
   </div>
 </section>
 <div class="map-locating" id="map-locating" role="status">

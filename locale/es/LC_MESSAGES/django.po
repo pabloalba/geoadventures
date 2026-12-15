@@ -689,11 +689,6 @@ msgstr "Aplicar"
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/base.html:35 templates/my_adventures.html:4
-#: templates/my_adventures.html:8 templates/my_adventures.html:9
-msgid "My adventures"
-msgstr "Mis aventuras"
-
 #: templates/base.html:36 templates/settings.html:4 templates/settings.html:8
 msgid "Settings"
 msgstr "Ajustes"
@@ -865,25 +860,9 @@ msgstr "Compartir esta aventura"
 msgid "Create and play geo-positioned adventures."
 msgstr "Crea y juega aventuras geolocalizadas."
 
-#: templates/my_adventures.html:10
-msgid "Played"
-msgstr "Jugadas"
-
-#: templates/my_adventures.html:11
-msgid "Created"
-msgstr "Creadas"
-
 #: templates/my_adventures.html:26
 msgid "You haven't created any adventures yet."
 msgstr "Todavía no has creado ninguna aventura."
-
-#: templates/my_adventures.html:28
-msgid "You haven't played any adventures yet."
-msgstr "Todavía no has jugado ninguna aventura."
-
-#: templates/my_adventures.html:28
-msgid "Find one on the map."
-msgstr "Busca una en el mapa."
 
 #: templates/offline.html:6 templates/offline.html:39
 msgid "No connection"
@@ -1230,3 +1209,13 @@ msgstr "Cambios guardados."
 #~ "create your own here."
 #~ msgstr ""
 #~ "Todavía no hay aventuras. Pronto podrás jugarlas y crear las tuyas aquí."
+
+msgid "All"
+msgstr "Todas"
+
+msgctxt "adventures tab"
+msgid "Created by you"
+msgstr "Creadas por ti"
+
+msgid "Without quests yet"
+msgstr "Aún sin misiones"

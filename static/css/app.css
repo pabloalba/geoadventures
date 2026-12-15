@@ -312,9 +312,17 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Tabs are links styled as a segmented control. */
+/* Tabs are links or buttons styled as a segmented control. */
 a.segmented__option {
   text-decoration: none;
+}
+
+button.segmented__option {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
 }
 
 .segmented__option input {
@@ -668,20 +676,8 @@ a.segmented__option {
   white-space: nowrap;
 }
 
-/* My adventures */
-
 .button--create {
   margin-top: 1.25rem;
-}
-
-.page .empty {
-  margin: 1.5rem 0 0;
-  color: color-mix(in srgb, var(--ink) 75%, transparent);
-}
-
-.page .empty a {
-  font-weight: 700;
-  color: var(--forest);
 }
 
 /* Adventure cards: photo on the left, name and facts beside it, tags along the bottom.
@@ -2273,6 +2269,25 @@ body.full-screen {
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.list-view__tabs {
+  margin-top: 0.6rem;
+}
+
+.list-view__subtitle {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.list-view .button--create {
+  margin: 0 0 1rem;
+}
+
+.list-view__drafts[hidden],
+.list-view .button--create[hidden] {
+  display: none;
 }
 
 .list-view__order {

@@ -113,8 +113,8 @@ const listView = document.getElementById("list-view");
 const listOrder = document.getElementById("list-view-order");
 const listEmpty = document.getElementById("list-view-empty");
 const viewButton = document.getElementById("view-button");
-const cards = [...listView.querySelectorAll(".adventure-card")];
 const cardList = listView.querySelector(".adventure-list");
+const cards = [...cardList.querySelectorAll(".adventure-card")];
 
 function distanceOf(card) {
   const { adventure } = markersById.get(card.dataset.adventure);
@@ -135,6 +135,9 @@ function updateList({ reorder = false } = {}) {
     if (distance !== null) away.textContent = formatDistance(distance);
   }
   listEmpty.hidden = shown > 0;
+  listEmpty.textContent = createdOnly && !filtered() ? listEmpty.dataset.created : listEmpty.dataset.empty;
+  if (drafts) drafts.hidden = !createdOnly;
+  if (createButton) createButton.hidden = !createdOnly;
   listOrder.textContent = dot ? listOrder.dataset.sorted : listOrder.dataset.unsorted;
   if (reorder && dot) {
     const sorted = cards.map((card) => [distanceOf(card), card]).sort((a, b) => a[0] - b[0]);
@@ -172,6 +175,33 @@ listView.addEventListener("click", (event) => {
   marker.openPopup();
 });
 
+// The "Created by you" tab of the list shows only the player's own adventures, on the
+// list and on the map. It is kept for the browser session, and ?tab=created opens it.
+const TAB_KEY = "geoadventures:list-tab";
+const tabs = document.getElementById("list-view-tabs");
+const createButton = document.getElementById("create-adventure");
+const drafts = document.getElementById("list-view-drafts");
+let createdOnly = false;
+
+// Whether any filter is chosen.
+function filtered() {
+  return Object.values(filters).flat().length > 0;
+}
+
+function showTab(tab) {
+  createdOnly = tab === "created";
+  for (const option of tabs?.querySelectorAll("[data-tab]") ?? []) {
+    if (option.dataset.tab === tab) option.setAttribute("aria-current", "page");
+    else option.removeAttribute("aria-current");
+  }
+  try {
+    sessionStorage.setItem(TAB_KEY, tab);
+  } catch {
+    // Without storage the tab lasts until the page is left.
+  }
+  applyFilters();
+}
+
 // Filters, chosen in a sheet and kept for the browser session. Within a group, an
 // adventure matches any chosen option; it must match every group with options chosen.
 const FILTERS_KEY = "geoadventures:map-filters";
@@ -187,6 +217,7 @@ function progressOf(adventure) {
 function matches(adventure) {
   const { progress = [], time = [], order = [], tags = [] } = filters;
   return (
+    (!createdOnly || adventure.mine) &&
     (!progress.length || progress.includes(progressOf(adventure))) &&
     (!time.length || time.includes(adventure.time)) &&
     (!order.length || order.includes(adventure.sequential ? "sequential" : "any")) &&
@@ -256,6 +287,19 @@ fillForm();
 filters = readForm();
 applyFilters();
 
+tabs?.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-tab]");
+  if (option) showTab(option.dataset.tab);
+});
+let savedTab = null;
+try {
+  savedTab = sessionStorage.getItem(TAB_KEY);
+} catch {
+  // No kept tab.
+}
+const opened = new URLSearchParams(location.search).get("tab") || savedTab;
+if (tabs && opened === "created") showTab("created");
+
 // An open popup hides the legend and the map's buttons, which would cover it.
 map.on("popupopen popupclose", (event) => {
   mapElement.classList.toggle("map--popup-open", event.type === "popupopen");
@@ -320,7 +364,7 @@ map.on("locationfound", (event) => {
 map.on("locationerror", stopLocating);
 
 try {
-  showView(sessionStorage.getItem(VIEW_KEY) || "map");
+  showView(new URLSearchParams(location.search).get("tab") === "created" ? "list" : sessionStorage.getItem(VIEW_KEY) || "map");
 } catch {
   showView("map");
 }

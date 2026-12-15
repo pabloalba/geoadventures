@@ -32,7 +32,6 @@
       {% if user.is_authenticated %}
       <p class="app-menu__user">{{ user }}</p>
       <hr class="app-menu__separator">
-      <a class="app-menu__item" href="{% url 'my-adventures' %}">{% translate "My adventures" %}</a>
       <a class="app-menu__item" href="{% url 'settings' %}">{% translate "Settings" %}</a>
       <hr class="app-menu__separator">
       <form method="post" action="{% url 'account_logout' %}">

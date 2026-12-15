@@ -92,7 +92,13 @@ def adventures_map(request):
     adventures = playable(request.user).select_related("created_by").prefetch_related("quests")
     adventures = [adventure for adventure in adventures if adventure.quests.all()]
     played, completed, done = set(), set(), {}
+    # The user's own adventures without quests: not on the map, but still theirs to edit.
+    drafts = []
     if not guest:
+        drafts = sorted(
+            request.user.adventures.filter(quests__isnull=True),
+            key=lambda adventure: sort_key(adventure.name),
+        )
         # The ones on the map the user has started.
         played = set(request.user.playthroughs.values_list("adventure_id", flat=True)) & {
             adventure.pk for adventure in adventures
@@ -152,6 +158,7 @@ def adventures_map(request):
             "guest": guest,
             "played": played,
             "completed": completed,
+            "drafts": drafts,
             "estimated_times": Adventure.EstimatedTime.choices,
             "tags": tags,
         },
@@ -352,26 +359,6 @@ def check_answer(quest, options, answer):
     return answer, normalize_answer(answer) in accepted
 
 
-@login_required
-def my_adventures(request):
-    tab = "created" if request.GET.get("tab") == "created" else "played"
-    if tab == "created":
-        adventures = sorted(
-            request.user.adventures.order_by("pk").prefetch_related("quests"),
-            key=lambda adventure: sort_key(adventure.name),
-        )
-    else:
-        # The most recently started first.
-        adventures = (
-            playable(request.user)
-            .filter(playthroughs__user=request.user)
-            .order_by("-playthroughs__started_at")
-            .select_related("created_by")
-            .prefetch_related("quests")
-        )
-    return render(request, "my_adventures.html", {"tab": tab, "adventures": adventures})
-
-
 def sort_key(text):
     """Sorts text alphabetically ignoring case and accents: "Ávila" goes with the A's."""
     decomposed = unicodedata.normalize("NFKD", text.casefold())
@@ -394,7 +381,7 @@ def adventure_edit(request, pk=None):
             if pk is None:
                 # A new adventure goes on to get its quests.
                 return redirect(reverse("quests", args=[adventure.pk]) + "?saved=1")
-            return redirect(reverse("my-adventures") + "?tab=created")
+            return redirect(reverse("adventures") + "?tab=created")
     else:
         form = AdventureForm(instance=adventure)
 
@@ -419,7 +406,7 @@ def adventure_edit(request, pk=None):
 @require_POST
 def adventure_delete(request, pk):
     own_adventure(request, pk).delete()
-    return redirect(reverse("my-adventures") + "?tab=created")
+    return redirect(reverse("adventures") + "?tab=created")
 
 
 def own_adventure(request, pk):

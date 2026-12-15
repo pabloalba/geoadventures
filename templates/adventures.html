@@ -17,16 +17,18 @@
 <div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"{% if guest %} data-guest{% endif %}></div>
 <section class="list-view" id="list-view" hidden aria-labelledby="list-view-title">
   <header class="list-view__header">
+    <div class="list-view__heading">
     <h1 class="list-view__title" id="list-view-title">{% translate "Adventures" %}</h1>
+    <p class="list-view__order" id="list-view-order"
+       data-sorted="{% translate 'Closest to you first' %}"
+       data-unsorted="{% translate 'Without your location they are not sorted by distance' %}"></p>
+    </div>
     {% if not guest %}
     <nav class="segmented list-view__tabs" id="list-view-tabs" aria-label="{% translate 'Adventures' %}">
       <button class="segmented__option" type="button" data-tab="all" aria-current="page">{% translate "All" %}</button>
       <button class="segmented__option" type="button" data-tab="created">{% translate "Created by you" context "adventures tab" %}</button>
     </nav>
     {% endif %}
-    <p class="list-view__order" id="list-view-order"
-       data-sorted="{% translate 'Closest to you first' %}"
-       data-unsorted="{% translate 'Without your location they are not sorted by distance' %}"></p>
   </header>
   <div class="list-view__scroll">
     {% include "includes/adventure_list.html" with link="map" %}

@@ -2271,10 +2271,14 @@ body.full-screen {
   letter-spacing: -0.02em;
 }
 
-/* Full width: it reaches under the space the header keeps for the map's buttons, which
-   sit above it. */
+/* The heading is as tall as the map's buttons beside it, so the tabs, which are full
+   width and reach under the space the header keeps for those buttons, clear them. */
+.list-view__heading {
+  min-height: 3.3rem;
+}
+
 .list-view__tabs {
-  margin: 1.1rem min(0px, var(--column-inset) - 8.75rem) 0 0;
+  margin: 0.5rem min(0px, var(--column-inset) - 8.75rem) 0 0;
 }
 
 .list-view__subtitle {

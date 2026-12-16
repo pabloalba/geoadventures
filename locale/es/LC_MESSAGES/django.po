@@ -1219,3 +1219,7 @@ msgstr "Creadas por ti"
 
 msgid "Without quests yet"
 msgstr "Aún sin misiones"
+
+#: templates/base.html
+msgid "Not now"
+msgstr "Ahora no"

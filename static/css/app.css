@@ -3552,3 +3552,12 @@ body:has(.confirm[open]) {
     animation: none;
   }
 }
+
+/* Login prompt: the confirm dialog's sheet, with the login's perks and Google's button. */
+.login-prompt .way__perks {
+  margin-bottom: 1.5rem;
+}
+
+.login-prompt .google-button {
+  max-width: none;
+}

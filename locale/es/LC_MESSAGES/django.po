@@ -742,8 +742,8 @@ msgid "Continue with Google"
 msgstr "Continuar con Google"
 
 #: templates/home.html:36
-msgid "Just looking?"
-msgstr "¿Solo mirando?"
+msgid "Play without logging in"
+msgstr "Juega sin iniciar sesión"
 
 #: templates/home.html:37
 msgid ""
@@ -1219,7 +1219,3 @@ msgstr "Creadas por ti"
 
 msgid "Without quests yet"
 msgstr "Aún sin misiones"
-
-#: templates/base.html
-msgid "Not now"
-msgstr "Ahora no"

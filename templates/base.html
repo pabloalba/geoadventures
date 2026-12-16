@@ -64,14 +64,16 @@
   {# Offered to a guest who lands here from outside the app (see js/login-prompt.js). #}
   <dialog class="confirm login-prompt" id="login-prompt" aria-labelledby="login-prompt-title">
     <div class="confirm__body">
-      <h2 class="confirm__message" id="login-prompt-title">{% translate "Log in" %}</h2>
-      <ul class="way__perks">
-        <li><span aria-hidden="true">🔄</span> {% translate "Your progress follows you to any device" %}</li>
-        <li><span aria-hidden="true">🛠️</span> {% translate "Build and share your own adventures" %}</li>
-        <li><span aria-hidden="true">💌</span> {% translate "Play private adventures you're invited to" %}</li>
-      </ul>
-      <div class="confirm__actions">
-        <form method="post" action="{% provider_login_url 'google' %}">
+      <img class="login-prompt__logo" src="{% static 'icons/logo-128.png' %}" alt="" width="56" height="56">
+      <p class="login-prompt__tagline">{% translate "Treasure hunts in the real world." %}</p>
+      <section class="way way--login">
+        <h2 id="login-prompt-title">{% translate "Log in" %}</h2>
+        <ul class="way__perks">
+          <li><span aria-hidden="true">🔄</span> {% translate "Your progress follows you to any device" %}</li>
+          <li><span aria-hidden="true">🛠️</span> {% translate "Build and share your own adventures" %}</li>
+          <li><span aria-hidden="true">💌</span> {% translate "Play private adventures you're invited to" %}</li>
+        </ul>
+        <form class="hero__login" method="post" action="{% provider_login_url 'google' %}">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.get_full_path }}">
           <button class="google-button" type="submit">
@@ -84,10 +86,14 @@
             {% translate "Continue with Google" %}
           </button>
         </form>
-        <form method="dialog">
-          <button class="button button--secondary button--wide" type="submit" autofocus>{% translate "Not now" %}</button>
+      </section>
+      <section class="way way--guest">
+        <h2>{% translate "Play without logging in" %}</h2>
+        <p>{% translate "Play any public adventure right now. Your progress stays on this phone, and joins your account if you log in later." %}</p>
+        <form class="hero__login" method="dialog">
+          <button class="guest-button" type="submit" autofocus>{% translate "Play as Guest" %}</button>
         </form>
-      </div>
+      </section>
     </div>
   </dialog>
   <script src="{% static 'js/login-prompt.js' %}" defer></script>

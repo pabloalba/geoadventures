@@ -3553,11 +3553,54 @@ body:has(.confirm[open]) {
   }
 }
 
-/* Login prompt: the confirm dialog's sheet, with the login's perks and Google's button. */
-.login-prompt .way__perks {
-  margin-bottom: 1.5rem;
+/* Login prompt: the confirm dialog's sheet in the home page's look: the night-to-forest
+   gradient, the lit login panel, and the outlined guest button to dismiss. */
+.login-prompt {
+  color: var(--mist);
+  background: linear-gradient(180deg, var(--night), var(--forest));
+  box-shadow: 0 -0.5rem 2rem color-mix(in srgb, var(--night) 60%, transparent);
 }
 
-.login-prompt .google-button {
+.login-prompt .confirm__body {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.login-prompt__logo {
+  width: 3.5rem;
+  height: auto;
+}
+
+.login-prompt__tagline {
+  margin: 0 0 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--glow);
+  text-wrap: balance;
+}
+
+.login-prompt .way {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-prompt .google-button,
+.login-prompt .guest-button {
   max-width: none;
+}
+
+.login-prompt .way--guest p {
+  margin: 0;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--mist) 85%, transparent);
+}
+
+.login-prompt .guest-button {
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
 }

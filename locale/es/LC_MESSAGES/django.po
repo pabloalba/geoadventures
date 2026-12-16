@@ -207,8 +207,8 @@ msgid "120+ min"
 msgstr "120+ min"
 
 #: adventures/models.py:154
-msgid "10 m"
-msgstr "10 m"
+msgid "25 m"
+msgstr "25 m"
 
 #: adventures/models.py:155
 msgid "50 m"

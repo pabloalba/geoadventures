@@ -151,7 +151,7 @@ class Adventure(ImagesModel):
 
     # How close the player must be to a quest to unlock it; 0 means from any distance.
     class UnlockDistance(models.IntegerChoices):
-        M10 = 10, _("10 m")
+        M25 = 25, _("25 m")
         M50 = 50, _("50 m")
         M100 = 100, _("100 m")
         KM1 = 1000, _("1 km")

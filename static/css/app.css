@@ -3567,21 +3567,6 @@ body:has(.confirm[open]) {
   justify-items: center;
 }
 
-.login-prompt__logo {
-  width: 3.5rem;
-  height: auto;
-}
-
-.login-prompt__tagline {
-  margin: 0 0 0.5rem;
-  font-size: var(--step-1);
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--glow);
-  text-wrap: balance;
-}
-
 .login-prompt .way {
   width: 100%;
   box-sizing: border-box;

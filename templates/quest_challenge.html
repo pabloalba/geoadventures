@@ -62,18 +62,26 @@
 
 {% if attempt %}
 {# The answer's result, opened when the page loads (js/challenge.js). Focus goes to the dialog itself, not to its button. #}
-<dialog class="confirm result{% if attempt.is_correct %} result--right{% endif %}" id="result" tabindex="-1" aria-labelledby="result-title">
+<dialog class="confirm result{% if attempt.is_correct %} result--right{% endif %}{% if finished %} result--finished{% endif %}" id="result" tabindex="-1" aria-labelledby="result-title">
   <form class="confirm__body" method="dialog">
     {% if attempt.is_correct %}
+    {% if finished %}
+    <span class="result__trophy" aria-hidden="true">
+      <svg class="result__trophy-icon" viewBox="0 0 64 64">
+        <path class="trophy__handle" d="M18 14H8c0 11 4 17 12 19M46 14h10c0 11-4 17-12 19"/>
+        <path class="trophy__cup" d="M16 8h32v16c0 9-7 16-16 16S16 33 16 24Z"/>
+        <path class="trophy__stem" d="M32 40v9M22 56h20M25 49h14v7H25Z"/>
+        <path class="trophy__star" d="m32 13 2.6 5.3 5.8.8-4.2 4.1 1 5.8L32 26.3l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/>
+      </svg>
+    </span>
+    <h2 class="result__title" id="result-title">{% translate "Congratulations!" %}</h2>
+    <p class="result__text">
+      {% blocktranslate with name=adventure.name %}You completed every quest of {{ name }}.{% endblocktranslate %}
+    </p>
+    {% else %}
     <span class="result__badge" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
     </span>
-    {% if finished %}
-    <h2 class="result__title" id="result-title">{% translate "You completed the adventure!" %}</h2>
-    <p class="result__text">
-      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is completed.{% endblocktranslate %}
-    </p>
-    {% else %}
     <h2 class="result__title" id="result-title">
       {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}
     </h2>
@@ -96,15 +104,23 @@
 {# A guest's answers are kept in their browser: the script (challenge.js) shows the part that fits the result. #}
 <dialog class="confirm result" id="result" tabindex="-1" aria-labelledby="result-title" data-guest>
   <form class="confirm__body" method="dialog">
-    <span class="result__badge" data-result="right finished" hidden aria-hidden="true">
+    <span class="result__trophy" data-result="finished" hidden aria-hidden="true">
+      <svg class="result__trophy-icon" viewBox="0 0 64 64">
+        <path class="trophy__handle" d="M18 14H8c0 11 4 17 12 19M46 14h10c0 11-4 17-12 19"/>
+        <path class="trophy__cup" d="M16 8h32v16c0 9-7 16-16 16S16 33 16 24Z"/>
+        <path class="trophy__stem" d="M32 40v9M22 56h20M25 49h14v7H25Z"/>
+        <path class="trophy__star" d="m32 13 2.6 5.3 5.8.8-4.2 4.1 1 5.8L32 26.3l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/>
+      </svg>
+    </span>
+    <span class="result__badge" data-result="right" hidden aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
     </span>
     <span class="result__badge" data-result="wrong unsent" hidden aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>
     </span>
-    <h2 class="result__title" id="result-title" data-result="finished" hidden>{% translate "You completed the adventure!" %}</h2>
+    <h2 class="result__title" id="result-title" data-result="finished" hidden>{% translate "Congratulations!" %}</h2>
     <p class="result__text" data-result="finished" hidden>
-      {% blocktranslate with name=adventure.name %}Every quest of {{ name }} is completed.{% endblocktranslate %}
+      {% blocktranslate with name=adventure.name %}You completed every quest of {{ name }}.{% endblocktranslate %}
     </p>
     <h2 class="result__title" data-result="right" hidden>
       {% if quest.challenge_type == "complete" %}{% translate "Quest completed!" %}{% else %}{% translate "Right answer!" %}{% endif %}

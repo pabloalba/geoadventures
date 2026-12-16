@@ -916,12 +916,12 @@ msgid "Mark as done"
 msgstr "Marcar como hecho"
 
 #: templates/quest_challenge.html:72 templates/quest_challenge.html:105
-msgid "You completed the adventure!"
-msgstr "¡Has completado la aventura!"
+msgid "Congratulations!"
+msgstr "¡Enhorabuena!"
 
 #: templates/quest_challenge.html:74 templates/quest_challenge.html:107
 #, python-format
-msgid "Every quest of %(name)s is completed."
+msgid "You completed every quest of %(name)s."
 msgstr "Has completado todos los retos de %(name)s."
 
 #: templates/quest_challenge.html:78 templates/quest_challenge.html:110

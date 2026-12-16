@@ -49,6 +49,7 @@ function showResult(kind) {
   for (const title of result.querySelectorAll(".result__title")) title.removeAttribute("id");
   result.querySelector(".result__title:not([hidden])").id = "result-title";
   result.classList.toggle("result--right", kind === "right" || kind === "finished");
+  result.classList.toggle("result--finished", kind === "finished");
   openResult();
 }
 

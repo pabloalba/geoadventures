@@ -747,10 +747,10 @@ msgstr "Juega sin iniciar sesión"
 
 #: templates/home.html:37
 msgid ""
-"Play any public adventure right now. Your progress stays on this phone, and "
+"Play any public adventure right now. Your progress stays on this device, and "
 "joins your account if you log in later."
 msgstr ""
-"Juega cualquier aventura pública ya. Tu progreso se queda en este móvil y se "
+"Juega cualquier aventura pública ya. Tu progreso se queda en este dispositivo y se "
 "une a tu cuenta si inicias sesión después."
 
 #: templates/home.html:38

@@ -3238,6 +3238,75 @@ body.full-screen {
   stroke-width: 4;
 }
 
+/* Desktop: copy on the left, the two ways in stacked on the right, centred as one block.
+   The trail grows with the width so its stroke and pin stay in proportion. */
+@media (min-width: 64rem) {
+  .hero {
+    --trail-h: clamp(9rem, 13vw, 16rem);
+
+    padding-top: 4rem;
+  }
+
+  .hero__content {
+    width: 100%;
+    max-width: 74rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-content: center;
+    align-items: start;
+  }
+
+  .hero__content > :not(.hero__actions) {
+    grid-column: 1;
+  }
+
+  .hero__logo {
+    width: 9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 6vw, 5.75rem);
+  }
+
+  .hero .hero__tagline {
+    font-size: var(--step-2);
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    font-size: var(--step-1);
+  }
+
+  .hero .way--guest p {
+    font-size: 0.95rem;
+  }
+
+  .hero__actions {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .way {
+    padding: 1.5rem;
+  }
+
+  .way .google-button,
+  .way .guest-button {
+    max-width: none;
+  }
+
+  .hero__trail path {
+    stroke-width: 4;
+  }
+}
+
 @keyframes trail-walk {
   from {
     stroke-dashoffset: 300;

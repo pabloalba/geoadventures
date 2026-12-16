@@ -19,7 +19,7 @@
       {% if user.is_authenticated %}data-migrate-url="{% url 'guest-migrate' %}" data-csrf="{{ csrf_token }}"{% endif %}>
   {% block app_bar %}
   <header class="app-bar">
-    <a class="app-bar__brand" href="{% url 'home' %}" aria-label="GeoAdventures">
+    <a class="app-bar__brand" href="{% url 'adventures' %}" aria-label="GeoAdventures">
       <img src="{% static 'icons/logo-128.png' %}" alt="" width="36" height="36">
     </a>
     <span class="app-bar__title" aria-hidden="true">GeoAdventures</span>

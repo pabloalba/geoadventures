@@ -1219,3 +1219,85 @@ msgstr "Creadas por ti"
 
 msgid "Without quests yet"
 msgstr "Aún sin misiones"
+
+#: templates/adventure_import.html
+msgid "Import adventure"
+msgstr "Importar aventura"
+
+#: templates/adventure_import.html
+msgid "Zip file"
+msgstr "Archivo zip"
+
+#: templates/adventure_import.html
+msgid ""
+"A zip with an adventure.json and its images. The adventure is created as "
+"private: make it public when it is ready."
+msgstr ""
+"Un zip con un adventure.json y sus imágenes. La aventura se crea privada: "
+"hazla pública cuando esté lista."
+
+#: templates/adventure_import.html
+msgid "Import"
+msgstr "Importar"
+
+#: adventures/views.py
+msgid "Choose a zip file."
+msgstr "Elige un archivo zip."
+
+#: adventures/importing.py
+msgid "The file is not a zip."
+msgstr "El archivo no es un zip."
+
+#: adventures/importing.py
+#, python-format
+msgid "The zip has no file %(name)s."
+msgstr "El zip no tiene el archivo %(name)s."
+
+#: adventures/importing.py
+#, python-format
+msgid "The file %(name)s is too big."
+msgstr "El archivo %(name)s es demasiado grande."
+
+#: adventures/importing.py
+msgid "An image path is not valid."
+msgstr "Una ruta de imagen no es válida."
+
+#: adventures/importing.py
+#, python-format
+msgid "The adventure is not valid: %(errors)s"
+msgstr "La aventura no es válida: %(errors)s"
+
+#: adventures/importing.py
+#, python-format
+msgid "Quest %(number)d is not valid."
+msgstr "La misión %(number)d no es válida."
+
+#: adventures/importing.py
+#, python-format
+msgid "Quest %(number)d (%(name)s) is not valid: %(errors)s"
+msgstr "La misión %(number)d (%(name)s) no es válida: %(errors)s"
+
+#: adventures/importing.py
+msgid "an option is not valid."
+msgstr "una opción no es válida."
+
+#: adventures/importing.py
+msgid "Mark one option, and only one, as the correct one."
+msgstr "Marca una opción, y solo una, como la correcta."
+
+#: adventures/importing.py
+msgid "adventure.json is not valid JSON."
+msgstr "adventure.json no es un JSON válido."
+
+#: adventures/importing.py
+msgid "adventure.json is not a GeoAdventures adventure."
+msgstr "adventure.json no es una aventura de GeoAdventures."
+
+#: adventures/importing.py
+#, python-format
+msgid "This version of the format is not supported: %(version)s"
+msgstr "Esta versión del formato no está soportada: %(version)s"
+
+#: adventures/importing.py
+msgid "The quests are not valid."
+msgstr "Las misiones no son válidas."

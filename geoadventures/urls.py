@@ -8,6 +8,7 @@ from accounts.views import home, user_settings
 from adventures.views import (
     adventure_delete,
     adventure_edit,
+    adventure_import,
     adventure_play,
     adventure_progress_delete,
     adventures_map,
@@ -25,6 +26,8 @@ urlpatterns = [
     path("adventures/", adventures_map, name="adventures"),
     path("guest/migrate/", guest_migrate, name="guest-migrate"),
     path("adventures/new/", adventure_edit, name="adventure-create"),
+    # Hidden: no page links to it.
+    path("adventures/import/", adventure_import, name="adventure-import"),
     path("adventures/<int:pk>/edit/", adventure_edit, name="adventure-edit"),
     path("adventures/<int:pk>/delete/", adventure_delete, name="adventure-delete"),
     path("adventures/<int:pk>/play/", adventure_play, name="adventure-play"),

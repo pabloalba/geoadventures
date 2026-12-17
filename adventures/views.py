@@ -10,9 +10,11 @@ from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonRespo
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import AdventureForm, QuestForm, option_formset
+from .importing import InvalidZip, import_adventure
 from .models import TAG_ICONS, TAGS, Adventure, Attempt, Invitation, Playthrough, Quest
 
 
@@ -400,6 +402,25 @@ def adventure_edit(request, pk=None):
             "players": player_count(adventure, request.user) if adventure.pk else 0,
         },
     )
+
+
+@login_required
+def adventure_import(request):
+    """Create an adventure from a zip (see adventures/importing.py). Not linked from any
+    page: only those who know its URL use it."""
+    error = None
+    if request.method == "POST":
+        uploaded = request.FILES.get("file")
+        if uploaded is None:
+            error = _("Choose a zip file.")
+        else:
+            try:
+                adventure = import_adventure(uploaded, request.user)
+            except InvalidZip as invalid:
+                error = str(invalid)
+            else:
+                return redirect(reverse("quests", args=[adventure.pk]) + "?saved=1")
+    return render(request, "adventure_import.html", {"error": error})
 
 
 @login_required

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Import adventure" %} · GeoAdventures{% endblock %}
+{% block head %}
+  {# Hidden page: no link leads here, and search engines shouldn't list it. #}
+  <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+{% block main_class %}page{% endblock %}
+
+{% block content %}
+<h1>{% translate "Import adventure" %}</h1>
+<form class="settings" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="field">
+    <label class="field__label" for="import-file">{% translate "Zip file" %} <span class="field__required" aria-hidden="true">*</span></label>
+    <input class="field__input" type="file" name="file" id="import-file" accept=".zip,application/zip" required
+           aria-describedby="import-help{% if error %} import-error{% endif %}"
+           {% if error %}aria-invalid="true"{% endif %}>
+    {% if error %}<p class="field__error" id="import-error">{{ error }}</p>{% endif %}
+    <p class="field__help" id="import-help">{% translate "A zip with an adventure.json and its images. The adventure is created as private: make it public when it is ready." %}</p>
+  </div>
+
+  <div class="form-actions">
+    <a class="button button--secondary" href="{% url 'adventures' %}?tab=created">{% translate "Cancel" %}</a>
+    <button class="button button--wide" type="submit">{% translate "Import" %}</button>
+  </div>
+</form>
+{% endblock %}

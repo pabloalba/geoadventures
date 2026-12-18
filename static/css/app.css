@@ -666,6 +666,16 @@ button.segmented__option {
   color: var(--forest);
 }
 
+.page .settings__legal {
+  margin: 2rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.settings__legal a {
+  display: inline-block;
+  padding: 0.6rem 0.25rem;
+}
+
 /* Privacy policy: long running text, so headings and lists get room. */
 .legal h2 {
   margin: 2rem 0 0.5rem;

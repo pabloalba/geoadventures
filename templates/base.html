@@ -33,8 +33,6 @@
       <p class="app-menu__user">{{ user }}</p>
       <hr class="app-menu__separator">
       <a class="app-menu__item" href="{% url 'settings' %}">{% translate "Settings" %}</a>
-      <a class="app-menu__item" href="{% url 'privacy' %}">{% translate "Privacy policy" %}</a>
-      <a class="app-menu__item" href="{% url 'terms' %}">{% translate "Terms of service" %}</a>
       <hr class="app-menu__separator">
       <form method="post" action="{% url 'account_logout' %}">
         {% csrf_token %}
@@ -47,9 +45,6 @@
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <button class="app-menu__item" type="submit">{% translate "Log in with Google" %}</button>
       </form>
-      <hr class="app-menu__separator">
-      <a class="app-menu__item" href="{% url 'privacy' %}">{% translate "Privacy policy" %}</a>
-      <a class="app-menu__item" href="{% url 'terms' %}">{% translate "Terms of service" %}</a>
       {% endif %}
     </nav>
   </header>

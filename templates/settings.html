@@ -30,4 +30,8 @@
   <button class="button button--wide" type="submit">{% translate "Save changes" %}</button>
   {% if saved %}<p class="settings__status" role="status">{% translate "Changes saved." %}</p>{% endif %}
 </form>
+<p class="settings__legal">
+  <a href="{% url 'privacy' %}">{% translate "Privacy policy" %}</a> ·
+  <a href="{% url 'terms' %}">{% translate "Terms of service" %}</a>
+</p>
 {% endblock %}

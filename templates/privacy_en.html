@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy policy · GeoAdventures{% endblock %}
+{% block main_class %}page legal{% endblock %}
+{% block login_prompt %}{% endblock %}
+
+{% block content %}
+<h1>Privacy policy</h1>
+<p class="legal__updated">Last updated: 18 December 2026</p>
+
+<p>GeoAdventures is a web app to play and create treasure hunts in the real world. This
+policy explains which personal data we process, why, and what rights you have, in line with
+Regulation (EU) 2016/679 (GDPR), Spanish Organic Law 3/2018 on data protection (LOPDGDD) and
+Law 34/2002 on information society services (LSSI-CE).</p>
+
+<h2>1. Who is responsible</h2>
+<ul>
+  <li><strong>Controller:</strong> {{ controller.name }}</li>
+  {% if controller.tax_id %}<li><strong>Tax ID:</strong> {{ controller.tax_id }}</li>{% endif %}
+  {% if controller.address %}<li><strong>Address:</strong> {{ controller.address }}</li>{% endif %}
+  <li><strong>Contact:</strong> {{ controller.email }}</li>
+</ul>
+
+<h2>2. What data we process and why</h2>
+<p><strong>If you play as a guest</strong>, we do not ask for or store any personal data on
+our servers. Your progress is kept only in your browser (see section 6).</p>
+<p><strong>If you log in with Google</strong>, Google tells us your name, your email address
+and your Google account's language. We use them to create and recognise your account, to
+show your name, and to let you see the private adventures you are invited to (invitations
+are matched by email address). We never receive your Google password and we do not ask for
+access to any other Google data.</p>
+<p>Once you have an account we also store:</p>
+<ul>
+  <li><strong>Your settings:</strong> the name and language you choose.</li>
+  <li><strong>Your play:</strong> the adventures you have started or finished and the answers
+    you gave to each quest, with their date.</li>
+  <li><strong>What you create:</strong> adventures, quests, questions, answers, descriptions,
+    photos and the map position of each quest, and the email addresses you invite to a
+    private adventure. Public adventures can be seen by anyone, even without an account. Do
+    not put in them personal data of other people. Photos are stored with a random file name,
+    but a JPEG that is already small enough is kept as it is, with its metadata (such as the
+    place where it was taken): remove it before uploading if you do not want it published.</li>
+  <li><strong>Technical data:</strong> your session, so you stay logged in, and the usual
+    server logs (IP address, date and requested page), kept for security.</li>
+</ul>
+<p>If you invite someone to a private adventure, you give us their email address. You must
+have a reason to do so (for example, they are your friend or your student). We use it only
+to show them that adventure when they log in, and we do not send them any message.</p>
+
+<h2>3. Your location</h2>
+<p>When you play, the app asks your browser for your device's location, to tell you how far
+you are from a quest and to unlock it. The browser asks for your permission, and you can
+refuse or withdraw it at any time in its settings (you will then not be able to unlock
+quests that require being nearby). <strong>Your location is processed only in your
+device: it is never sent to our servers or stored in our database.</strong></p>
+
+<h2>4. Legal basis</h2>
+<ul>
+  <li>Creating and running your account, saving your progress and your adventures, and
+    showing the adventures you create or are invited to: performance of the service you ask
+    for (art. 6.1.b GDPR).</li>
+  <li>Using your device's location: your consent, given in your browser (art. 6.1.a GDPR).</li>
+  <li>Server logs and keeping the service safe: our legitimate interest in security
+    (art. 6.1.f GDPR).</li>
+</ul>
+
+<h2>5. Who receives your data</h2>
+<p>We do not sell your data nor use it for advertising or profiling. We do not use
+analytics or advertising cookies. It is communicated only to:</p>
+<ul>
+  <li><strong>Google</strong>, to log you in. Google's own policy applies to that step:
+    <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+    The use of the information received from Google is limited to providing and improving the
+    features described here, and it is never transferred to others nor used for advertising.</li>
+  <li><strong>Map providers.</strong> To draw the maps, your browser downloads map tiles from
+    OpenStreetMap (tile.openstreetmap.org), OpenStreetMap France (openstreetmap.fr) and
+    OpenTopoMap (opentopomap.org), depending on the map type you choose. Like any web server,
+    they receive your IP address and the area of the map you look at, but no account data.
+    See <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap's
+    privacy policy</a>.</li>
+  <li><strong>Our hosting provider</strong>, as data processor, to run the service.</li>
+  <li>Public authorities, when the law requires it.</li>
+</ul>
+<p>Anyone can see the adventures you make public. People you invite to a private adventure see
+it with your name as its creator. Nobody sees your play (your progress and answers) except you.</p>
+
+<h2>6. Cookies and local storage</h2>
+<p>GeoAdventures only uses what is strictly necessary to provide the service you ask for,
+which under art. 22.2 LSSI-CE does not require consent. We have no analytics or advertising
+cookies, and therefore no cookie banner.</p>
+<ul>
+  <li><strong>Cookies:</strong> a session cookie that keeps you logged in, and a security
+    (CSRF) cookie that protects the forms against forgery.</li>
+  <li><strong>Browser storage:</strong> your progress as a guest, the map type you chose, and
+    temporary data of the visit (last known position, filters and view of the map), which
+    disappear when you close the tab.</li>
+</ul>
+<p>You can delete all of this from your browser's settings. Guest progress is lost if you do
+so before logging in.</p>
+
+<h2>7. How long we keep it</h2>
+<p>We keep your data while your account exists. When you delete it, we remove your account,
+your play and everything you created, except what we must keep to comply with legal
+obligations. Server logs are kept only as long as needed for security.</p>
+
+<h2>8. Your rights</h2>
+<p>You can exercise your rights of access, rectification, erasure, restriction of processing,
+objection and data portability, and withdraw your consent, by writing to
+<a href="mailto:{{ controller.email }}">{{ controller.email }}</a>. You can change your name
+and language yourself in Settings. To delete your account and all its data, ask us by
+email from the address of your account. We will answer within one month.</p>
+<p>If you consider that we do not process your data properly, you can lodge a complaint with
+the Spanish Data Protection Agency (AEPD), <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.</p>
+
+<h2>9. Minors</h2>
+<p>In Spain, minors under 14 need the consent of their parents or legal guardians to give
+personal data (art. 7 LOPDGDD). GeoAdventures is not aimed at children under 14, who should
+not create an account without that consent. If you think a child has given us data without
+it, write to us and we will delete it.</p>
+
+<h2>10. Security</h2>
+<p>All connections use HTTPS. We apply technical and organisational measures to protect your
+data from loss, misuse and unauthorised access.</p>
+
+<h2>11. Changes</h2>
+<p>We may update this policy. The date at the top shows the last change, and if it is
+important we will warn you in the app.</p>
+{% endblock %}

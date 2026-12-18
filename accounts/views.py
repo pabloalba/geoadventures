@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -9,6 +10,17 @@ def home(request):
     if request.user.is_authenticated:
         return redirect("adventures")
     return render(request, "home.html")
+
+
+def privacy(request):
+    # One template per language: a legal text reads better whole than split into strings.
+    template = "privacy_es.html" if request.LANGUAGE_CODE == "es" else "privacy_en.html"
+    return render(request, template, {"controller": settings.PRIVACY_CONTROLLER})
+
+
+def terms(request):
+    template = "terms_es.html" if request.LANGUAGE_CODE == "es" else "terms_en.html"
+    return render(request, template, {"controller": settings.PRIVACY_CONTROLLER})
 
 
 @login_required

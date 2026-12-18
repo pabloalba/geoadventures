@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
-from accounts.views import home, user_settings
+from accounts.views import home, privacy, terms, user_settings
 from adventures.views import (
     adventure_delete,
     adventure_edit,
@@ -55,6 +55,8 @@ urlpatterns = [
         quest_challenge,
         name="quest-challenge",
     ),
+    path("privacy/", privacy, name="privacy"),
+    path("terms/", terms, name="terms"),
     path("settings/", user_settings, name="settings"),
     path(
         "manifest.webmanifest",

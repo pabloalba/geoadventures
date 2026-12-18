@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Términos del servicio · GeoAdventures{% endblock %}
+{% block main_class %}page legal{% endblock %}
+{% block login_prompt %}{% endblock %}
+
+{% block content %}
+<h1>Términos del servicio</h1>
+<p class="legal__updated">Última actualización: 18 de diciembre de 2026</p>
+
+<p>Estos términos regulan el uso de GeoAdventures, una aplicación web para jugar y crear
+búsquedas del tesoro en el mundo real. Al usarla los aceptas. Si no estás de acuerdo, por
+favor no la uses.</p>
+
+<h2>1. Quiénes somos</h2>
+<p>El servicio lo presta:</p>
+<ul>
+  <li><strong>Nombre:</strong> {{ controller.name }}</li>
+  {% if controller.tax_id %}<li><strong>NIF:</strong> {{ controller.tax_id }}</li>{% endif %}
+  {% if controller.address %}<li><strong>Domicilio:</strong> {{ controller.address }}</li>{% endif %}
+  <li><strong>Contacto:</strong> <a href="mailto:{{ controller.email }}">{{ controller.email }}</a></li>
+</ul>
+
+<h2>2. El servicio</h2>
+<p>GeoAdventures es gratuito. Puedes jugar aventuras públicas como invitado. Si inicias sesión
+con Google, también puedes guardar tu progreso en todos tus dispositivos, crear aventuras y
+jugar las aventuras privadas a las que te inviten. Cómo tratamos tus datos se explica en la
+<a href="{% url 'privacy' %}">política de privacidad</a>.</p>
+
+<h2>3. Tu cuenta</h2>
+<ul>
+  <li>Inicias sesión con tu cuenta de Google. Eres responsable de lo que ocurra con ella.</li>
+  <li>Debes tener al menos 14 años o contar con el consentimiento de tus padres o tutores.</li>
+  <li>Avísanos si crees que otra persona usa tu cuenta.</li>
+  <li>Puedes pedirnos que eliminemos tu cuenta en cualquier momento, como explica la política
+    de privacidad.</li>
+</ul>
+
+<h2>4. Juega con seguridad</h2>
+<p>Las aventuras se juegan al aire libre, caminando, y las crean otros usuarios. <strong>Juegas
+bajo tu propio riesgo y responsabilidad.</strong> Presta atención al tráfico y a tu entorno, no
+mires el móvil al cruzar una calle ni al conducir, respeta la propiedad privada, las zonas
+cerradas y las normas de cada lugar, y cuida de tu seguridad y la de los niños o personas que
+te acompañen. Que una misión aparezca en el mapa no significa que el lugar sea accesible ni
+seguro. No entres en ningún lugar donde no esté permitido ni asumas riesgos para completar una
+misión.</p>
+
+<h2>5. Lo que creas</h2>
+<p>Eres responsable de las aventuras, misiones, textos y fotos que publiques. Debes tener los
+derechos sobre ellos y no puedes publicar contenido que:</p>
+<ul>
+  <li>sea ilegal o vulnere derechos de otras personas (propiedad intelectual, honor,
+    intimidad, imagen);</li>
+  <li>sea ofensivo, discriminatorio, que incite al odio, sexual o violento, o dirigido de forma
+    inapropiada a menores;</li>
+  <li>contenga datos personales de otras personas sin su permiso;</li>
+  <li>lleve a los jugadores a lugares peligrosos, a propiedad privada o a sitios donde no
+    esté permitido entrar, o fomente conductas peligrosas o ilegales;</li>
+  <li>sea spam, una estafa o software malicioso.</li>
+</ul>
+<p>Coloca las misiones en lugares públicos a los que se pueda llegar de forma segura y legal.</p>
+<p>Tu contenido sigue siendo tuyo. Al publicarlo nos concedes una licencia gratuita y no
+exclusiva para almacenarlo y mostrarlo a quienes pueden verlo (cualquiera, si la aventura es
+pública; las personas invitadas, si es privada), mientras lo mantengas en la aplicación y solo
+para prestar el servicio. Puedes editarlo o borrarlo cuando quieras.</p>
+<p>No revisamos las aventuras antes de que se publiquen ni las respaldamos. Si encuentras
+contenido que incumple estos términos, escríbenos y, en cuanto tengamos conocimiento, lo
+retiraremos si es claramente ilegal o contrario a estos términos.</p>
+
+<h2>6. Qué no puedes hacer</h2>
+<ul>
+  <li>Usar el servicio para nada ilegal, ni para acosar o perjudicar a otras personas.</li>
+  <li>Intentar dañar o sobrecargar el servicio, o acceder sin autorización a él o a otras
+    cuentas.</li>
+  <li>Copiar automáticamente los datos del servicio (scraping) de forma que lo perjudique.</li>
+  <li>Falsear tu ubicación para alterar los resultados de otros jugadores o engañar al sistema
+    de maneras que perjudiquen a otros.</li>
+</ul>
+<p>Si incumples estos términos, podremos retirar contenido o suspender tu cuenta, indicándote el
+motivo cuando sea posible.</p>
+
+<h2>7. Propiedad intelectual</h2>
+<p>La aplicación, su diseño, nombre y logotipo pertenecen al responsable o a sus licenciantes, y
+el código fuente está bajo la licencia de su repositorio. Los datos de los mapas proceden de
+OpenStreetMap y otros, bajo sus propias licencias: © colaboradores de OpenStreetMap.</p>
+
+<h2>8. Disponibilidad y responsabilidad</h2>
+<p>Hacemos todo lo posible por mantener el servicio en funcionamiento, pero se ofrece «tal cual»,
+sin garantía de continuidad: puede interrumpirse, cambiar o cesar. La precisión del GPS depende
+de tu dispositivo y de tu entorno, y puede impedir desbloquear una misión.</p>
+<p>No somos responsables del contenido publicado por los usuarios, de los accidentes o daños que
+ocurran mientras juegas, ni de los lugares o sitios de terceros que visites. Nada en estos
+términos limita la responsabilidad que la ley no permita limitar, ni tus derechos como
+consumidor.</p>
+
+<h2>9. Cambios</h2>
+<p>Podemos cambiar estos términos o el servicio. La fecha de arriba indica el último cambio. Si
+sigues usando el servicio después de un cambio relevante, aceptas los nuevos términos.</p>
+
+<h2>10. Ley aplicable y tribunales</h2>
+<p>Estos términos se rigen por la ley española. Si eres consumidor, conservas los derechos que te
+reconozca la ley imperativa de tu país de residencia y puedes acudir a los tribunales de tu
+domicilio. En otro caso, serán competentes los tribunales que determine la ley. También puedes escribirnos antes a
+<a href="mailto:{{ controller.email }}">{{ controller.email }}</a> para resolver cualquier
+problema.</p>
+{% endblock %}

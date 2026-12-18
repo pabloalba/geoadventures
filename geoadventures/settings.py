@@ -138,3 +138,12 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Who answers for the personal data, shown on the privacy policy and the terms. The tax ID
+# and the address are optional: leave them empty to keep them off the public pages.
+PRIVACY_CONTROLLER = {
+    "name": os.environ.get("PRIVACY_CONTROLLER_NAME", "[name of the controller]"),
+    "tax_id": os.environ.get("PRIVACY_CONTROLLER_TAX_ID", ""),
+    "address": os.environ.get("PRIVACY_CONTROLLER_ADDRESS", ""),
+    "email": os.environ.get("PRIVACY_CONTACT_EMAIL", "[contact email]"),
+}

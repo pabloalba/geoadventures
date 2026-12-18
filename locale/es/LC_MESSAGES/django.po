@@ -1301,3 +1301,11 @@ msgstr "Esta versión del formato no está soportada: %(version)s"
 #: adventures/importing.py
 msgid "The quests are not valid."
 msgstr "Las misiones no son válidas."
+
+#: templates/base.html templates/home.html
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#: templates/base.html templates/home.html
+msgid "Terms of service"
+msgstr "Términos del servicio"

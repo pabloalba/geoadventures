@@ -40,6 +40,7 @@ uv run manage.py compilemessages --ignore=.venv
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated.              |
 | `GOOGLE_CLIENT_ID`     | empty                 | Google OAuth client (login).  |
 | `GOOGLE_CLIENT_SECRET` | empty                 | Google OAuth client (login).  |
+| `PRIVACY_CONTROLLER_NAME`, `PRIVACY_CONTROLLER_TAX_ID`, `PRIVACY_CONTROLLER_ADDRESS`, `PRIVACY_CONTACT_EMAIL` | empty (name and email: bracketed placeholders) | Who the privacy policy and terms (`/privacy/`, `/terms/`) name as data controller. Set the name and email before going public; the tax ID and address are optional and are left off the pages when empty. |
 
 ## Deployment
 

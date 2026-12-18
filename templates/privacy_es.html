@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Política de privacidad · GeoAdventures{% endblock %}
+{% block main_class %}page legal{% endblock %}
+{% block login_prompt %}{% endblock %}
+
+{% block content %}
+<h1>Política de privacidad</h1>
+<p class="legal__updated">Última actualización: 18 de diciembre de 2026</p>
+
+<p>GeoAdventures es una aplicación web para jugar y crear búsquedas del tesoro en el mundo
+real. Esta política explica qué datos personales tratamos, para qué y qué derechos tienes,
+conforme al Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 de Protección de Datos
+Personales y garantía de los derechos digitales (LOPDGDD) y la Ley 34/2002 de servicios de la
+sociedad de la información y de comercio electrónico (LSSI-CE).</p>
+
+<h2>1. Responsable del tratamiento</h2>
+<ul>
+  <li><strong>Responsable:</strong> {{ controller.name }}</li>
+  {% if controller.tax_id %}<li><strong>NIF:</strong> {{ controller.tax_id }}</li>{% endif %}
+  {% if controller.address %}<li><strong>Domicilio:</strong> {{ controller.address }}</li>{% endif %}
+  <li><strong>Contacto:</strong> {{ controller.email }}</li>
+</ul>
+
+<h2>2. Qué datos tratamos y para qué</h2>
+<p><strong>Si juegas como invitado</strong>, no pedimos ni guardamos ningún dato personal en
+nuestros servidores. Tu progreso se guarda solo en tu navegador (ver el apartado 6).</p>
+<p><strong>Si inicias sesión con Google</strong>, Google nos comunica tu nombre, tu dirección
+de correo electrónico y el idioma de tu cuenta de Google. Los usamos para crear y reconocer
+tu cuenta, mostrar tu nombre y permitirte ver las aventuras privadas a las que te han
+invitado (las invitaciones se asocian por correo electrónico). Nunca recibimos tu contraseña
+de Google ni pedimos acceso a ningún otro dato de Google.</p>
+<p>Cuando tienes una cuenta, también guardamos:</p>
+<ul>
+  <li><strong>Tus ajustes:</strong> el nombre y el idioma que eliges.</li>
+  <li><strong>Tu juego:</strong> las aventuras que has empezado o terminado y las respuestas
+    que diste en cada misión, con su fecha.</li>
+  <li><strong>Lo que creas:</strong> aventuras, misiones, preguntas, respuestas,
+    descripciones, fotos y la posición en el mapa de cada misión, y los correos electrónicos
+    que invitas a una aventura privada. Las aventuras públicas las puede ver cualquiera, aunque
+    no tenga cuenta. No incluyas en ellas datos personales de otras personas. Las fotos se
+    guardan con un nombre de archivo aleatorio, pero un JPEG que ya es lo bastante pequeño se
+    conserva tal cual, con sus metadatos (como el lugar donde se tomó): bórralos antes de
+    subirla si no quieres que se publiquen.</li>
+  <li><strong>Datos técnicos:</strong> tu sesión, para que sigas conectado, y los registros
+    habituales del servidor (dirección IP, fecha y página solicitada), que se guardan por
+    seguridad.</li>
+</ul>
+<p>Si invitas a alguien a una aventura privada, nos facilitas su correo electrónico. Debes
+tener un motivo legítimo para ello (por ejemplo, que sea tu amigo o tu alumno). Lo usamos
+solo para mostrarle esa aventura cuando inicie sesión, y no le enviamos ningún mensaje.</p>
+
+<h2>3. Tu ubicación</h2>
+<p>Al jugar, la aplicación pide a tu navegador la ubicación de tu dispositivo, para indicarte
+a qué distancia estás de una misión y desbloquearla. El navegador te pide permiso, y puedes
+denegarlo o retirarlo en cualquier momento en sus ajustes (entonces no podrás desbloquear las
+misiones que exigen estar cerca). <strong>Tu ubicación se trata únicamente en tu dispositivo:
+nunca se envía a nuestros servidores ni se guarda en nuestra base de datos.</strong></p>
+
+<h2>4. Base jurídica</h2>
+<ul>
+  <li>Crear y gestionar tu cuenta, guardar tu progreso y tus aventuras, y mostrarte las
+    aventuras que creas o a las que te invitan: ejecución del servicio que solicitas
+    (art. 6.1.b RGPD).</li>
+  <li>Usar la ubicación de tu dispositivo: tu consentimiento, que das en tu navegador
+    (art. 6.1.a RGPD).</li>
+  <li>Registros del servidor y seguridad del servicio: nuestro interés legítimo en la
+    seguridad (art. 6.1.f RGPD).</li>
+</ul>
+
+<h2>5. Destinatarios de tus datos</h2>
+<p>No vendemos tus datos ni los usamos para publicidad ni para elaborar perfiles. No usamos
+cookies de analítica ni de publicidad. Solo se comunican a:</p>
+<ul>
+  <li><strong>Google</strong>, para iniciar tu sesión. En ese paso se aplica la política de
+    Google: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+    El uso de la información recibida de Google se limita a ofrecer y mejorar las
+    funciones descritas aquí, y nunca se cede a terceros ni se usa para publicidad.</li>
+  <li><strong>Proveedores de mapas.</strong> Para dibujar los mapas, tu navegador descarga
+    teselas de OpenStreetMap (tile.openstreetmap.org), OpenStreetMap Francia
+    (openstreetmap.fr) y OpenTopoMap (opentopomap.org), según el tipo de mapa que elijas.
+    Como cualquier servidor web, reciben tu dirección IP y la zona del mapa que miras, pero
+    ningún dato de tu cuenta. Consulta la
+    <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">política de privacidad de OpenStreetMap</a>.</li>
+  <li><strong>Nuestro proveedor de alojamiento</strong>, como encargado del tratamiento, para
+    prestar el servicio.</li>
+  <li>Las autoridades públicas, cuando la ley lo exija.</li>
+</ul>
+<p>Cualquiera puede ver las aventuras que publicas. Las personas a las que invitas a una
+aventura privada la ven con tu nombre como creador. Nadie ve tu juego (tu progreso y tus
+respuestas) salvo tú.</p>
+
+<h2>6. Cookies y almacenamiento local</h2>
+<p>GeoAdventures solo usa lo estrictamente necesario para prestar el servicio que solicitas,
+lo que según el art. 22.2 de la LSSI-CE no requiere consentimiento. No tenemos cookies de
+analítica ni de publicidad, y por eso no mostramos un aviso de cookies.</p>
+<ul>
+  <li><strong>Cookies:</strong> una cookie de sesión que te mantiene conectado y una cookie de
+    seguridad (CSRF) que protege los formularios frente a falsificaciones.</li>
+  <li><strong>Almacenamiento del navegador:</strong> tu progreso como invitado, el tipo de
+    mapa que elegiste y datos temporales de la visita (última posición conocida, filtros y
+    vista del mapa), que desaparecen al cerrar la pestaña.</li>
+</ul>
+<p>Puedes borrar todo esto desde los ajustes de tu navegador. El progreso de invitado se
+pierde si lo haces antes de iniciar sesión.</p>
+
+<h2>7. Cuánto tiempo conservamos los datos</h2>
+<p>Conservamos tus datos mientras exista tu cuenta. Cuando la elimines, borraremos tu cuenta,
+tu juego y todo lo que hayas creado, salvo lo que debamos conservar para cumplir obligaciones
+legales. Los registros del servidor se conservan solo el tiempo necesario por seguridad.</p>
+
+<h2>8. Tus derechos</h2>
+<p>Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación del
+tratamiento, oposición y portabilidad, y retirar tu consentimiento, escribiendo a
+<a href="mailto:{{ controller.email }}">{{ controller.email }}</a>. Tu nombre y tu idioma
+puedes cambiarlos tú mismo en Ajustes. Para eliminar tu cuenta y todos sus datos, solicítalo
+por correo desde la dirección de tu cuenta. Responderemos en el plazo de un mes.</p>
+<p>Si consideras que no tratamos bien tus datos, puedes presentar una reclamación ante la
+Agencia Española de Protección de Datos (AEPD), <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.</p>
+
+<h2>9. Menores de edad</h2>
+<p>En España, los menores de 14 años necesitan el consentimiento de sus padres o tutores para
+facilitar datos personales (art. 7 LOPDGDD). GeoAdventures no se dirige a menores de 14 años,
+que no deben crear una cuenta sin ese consentimiento. Si crees que un menor nos ha dado datos
+sin él, escríbenos y los eliminaremos.</p>
+
+<h2>10. Seguridad</h2>
+<p>Todas las conexiones usan HTTPS. Aplicamos medidas técnicas y organizativas para proteger
+tus datos frente a pérdida, uso indebido y acceso no autorizado.</p>
+
+<h2>11. Cambios</h2>
+<p>Podemos actualizar esta política. La fecha de arriba indica el último cambio y, si es
+importante, te avisaremos en la aplicación.</p>
+{% endblock %}

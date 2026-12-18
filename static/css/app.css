@@ -666,6 +666,31 @@ button.segmented__option {
   color: var(--forest);
 }
 
+/* Privacy policy: long running text, so headings and lists get room. */
+.legal h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.legal ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.legal li {
+  margin-bottom: 0.4rem;
+}
+
+.legal a {
+  overflow-wrap: anywhere;
+}
+
+.legal__updated {
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
 /* Text for screen readers only. */
 .visually-hidden {
   position: absolute;
@@ -3076,6 +3101,16 @@ body.full-screen {
 
 .hero p {
   max-width: var(--measure);
+}
+
+.hero .hero__legal {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.hero__legal a {
+  display: inline-block;
+  padding: 0.6rem 0.25rem;
 }
 
 .way {

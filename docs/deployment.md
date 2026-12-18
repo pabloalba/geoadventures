@@ -49,12 +49,18 @@ DJANGO_ALLOWED_HOSTS=geoadventures.example.com
 GOOGLE_CLIENT_ID=<client id>
 GOOGLE_CLIENT_SECRET=<client secret>
 DJANGO_MEDIA_ROOT=/srv/geoadventures/media
+PRIVACY_CONTROLLER_NAME=<full name or company name>
+# Optional, shown publicly when set:
+#PRIVACY_CONTROLLER_TAX_ID=<NIF/CIF>
+#PRIVACY_CONTROLLER_ADDRESS=<postal address>
+PRIVACY_CONTACT_EMAIL=<contact email>
 EOF
 chmod 600 ~/geoadventures.env
 ```
 
 The Google values come from the OAuth client in Google Cloud Console (Google Auth Platform →
-Clients). Its authorized redirect URIs must include
+Clients). The `PRIVACY_*` values identify the data controller on the public privacy policy
+(`/privacy/`), the URL to give Google on the OAuth consent screen. Its authorized redirect URIs must include
 `https://geoadventures.example.com/accounts/google/login/callback/`.
 
 ## 5. Database, static files and admin user
